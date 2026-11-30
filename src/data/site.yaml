@@ -288,7 +288,7 @@ youtubeChannels:
     name: Our Jamaah
     description: A volunteer-run community channel. Bringing Muslims together, one jamaah at a time.
     branding:
-      logoSrc: 'IslamicTampaTV Logo.png'
+      logoSrc: OurJamaah-avatar.png
       accentColor: '#776a32'
       darkAccentColor: '#d9c56c'
       cardBackground: '#fbf8ef'
