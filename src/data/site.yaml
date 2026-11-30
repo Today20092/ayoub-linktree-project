@@ -179,8 +179,8 @@ actionLinks:
     darkColor2: '#8f3f37'
     darkColor3: '#211211'
   - id: youtube-islamic
-    label: Islamic Tampa TV
-    url: https://www.youtube.com/@islamicTampaTV
+    label: Our Jamaah
+    url: https://www.youtube.com/@ourjamaah
     icon: simple-icons:youtube
     group: youtube
     color: '#776a32'
@@ -284,9 +284,9 @@ youtubeChannels:
       logoPaddingClass: ''
   - id: islamic-tampa-tv
     channelId: UCw7ZJOSz1GuYbRGKBu2tFfw
-    videosUrl: https://www.youtube.com/@islamicTampaTV
-    name: Islamic Tampa TV
-    description: Tampa's Islamic community events and news.
+    videosUrl: https://www.youtube.com/@ourjamaah
+    name: Our Jamaah
+    description: A volunteer-run community channel. Bringing Muslims together, one jamaah at a time.
     branding:
       logoSrc: 'IslamicTampaTV Logo.png'
       accentColor: '#776a32'
