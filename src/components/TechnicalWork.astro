@@ -4,8 +4,11 @@ import simpleIcons from '@iconify-json/simple-icons/icons.json'
 import { ArrowUpRight, Download, Play } from 'lucide-react'
 
 import ayoubabedShot from '@/assets/technical-work/ayoubabed-site.png'
+import bayaanShot from '@/assets/technical-work/bayaan-academy-site.png'
 import lutBuilderShot from '@/assets/technical-work/lut-builder.png'
 import rateControlShot from '@/assets/technical-work/rate-control.png'
+import masjidsShot from '@/assets/technical-work/tampa-bay-masjids.png'
+import waftShot from '@/assets/technical-work/waft-site.png'
 import yahalaShot from '@/assets/technical-work/yahala-site.png'
 import { buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -25,12 +28,20 @@ const cleanSlate = {
 // Projects with a page to look at get a screenshot; the rest are a plain list.
 const featured = [
   {
+    name: 'Waft',
+    kind: 'Open-source app',
+    line: 'Send files straight to your devices and people nearby. Encrypted, no account. Windows, macOS, Linux, Android and web, with iPhone and app stores next.',
+    url: 'https://usewaft.app',
+    image: waftShot,
+    alt: 'Waft homepage: a laptop sends trip photos to a phone, with a Download for Windows button',
+  },
+  {
     name: 'yahalausa.net',
     kind: 'Client website',
     line: 'Media hub for Ya Hala. Views and episodes update on their own.',
     url: 'https://www.yahalausa.net',
     image: yahalaShot,
-    alt: 'Ya Hala USA homepage with the show banner and a total views counter',
+    alt: 'Ya Hala USA homepage with the Ya Hala with Haithum banner and the headline Arab-American stories, coast to coast',
   },
   {
     name: 'ayoubabed.xyz',
@@ -39,6 +50,22 @@ const featured = [
     url: 'https://github.com/Today20092/ayoub-linktree-project',
     image: ayoubabedShot,
     alt: 'Event galleries page on ayoubabed.xyz with photo cards and dates',
+  },
+  {
+    name: 'Tampa Bay Masjids',
+    kind: 'Our Jamaah',
+    line: 'Daily and Jumu‘ah times for local masjids, with search, a map, and directions.',
+    url: 'https://masjids.ourjamaah.org',
+    image: masjidsShot,
+    alt: 'Tampa Bay Masjids page with a prayer-time arc and a table of Jumu‘ah times',
+  },
+  {
+    name: 'Bayaan Academy',
+    kind: 'In progress',
+    line: 'New website for a K–12 Islamic school, now in review with the school board.',
+    url: 'https://bayaanacademy.org',
+    image: bayaanShot,
+    alt: 'Preview of the new Bayaan Academy homepage reading Qur’an and academics, together',
   },
   {
     name: 'lut_builder',
@@ -78,9 +105,26 @@ const tools = [
     url: 'https://github.com/Today20092/Davinci-Resolve-TimeTracker',
   },
   {
+    name: 'croc-app',
+    kind: 'Android',
+    line: 'A mobile-first Android client for croc file transfers.',
+    url: 'https://croc-app.github.io/',
+  },
+  {
+    name: 'Agent skills',
+    kind: 'Open source',
+    line: 'Skills I write for coding agents, including Everything file search on Windows.',
+    url: 'https://github.com/Today20092/skills',
+  },
+  {
+    name: 'Sierra’s Bake Shop',
+    kind: 'In progress',
+    line: 'Website for my wife’s bakery, waiting on final photos.',
+  },
+  {
     name: 'Dashbeam',
     kind: 'Open source',
-    line: '2 merged PRs to a file-sharing app: receive links and Android share batches.',
+    line: '3 merged PRs to a file-sharing app: receive links, Android share batches, and a selection review. It led me to build Waft.',
     url: 'https://github.com/tonyantony300/dashbeam/pulls?q=is%3Apr+author%3AToday20092+is%3Amerged',
   },
 ]
@@ -279,28 +323,33 @@ const textLink =
     More tools and contributions
   </h3>
   <ul class="divide-border border-border mt-3 divide-y border-y">
-    {tools.map((tool) => (
-      <li>
-        <a
-          href={tool.url}
-          target="_blank"
-          rel="noopener noreferrer"
-          class:list={[
-            'group hover:bg-muted/50 grid min-h-11 gap-x-6 gap-y-1 px-2 py-3 transition-colors sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:items-baseline',
-            focusRing,
-          ]}
-        >
-          <strong class="text-foreground text-sm font-bold wrap-anywhere underline decoration-transparent underline-offset-4 group-hover:decoration-current">
-            {tool.name}
-          </strong>
-          <span class="text-muted-foreground text-sm leading-6">
-            {tool.line}
-          </span>
-          <small class="text-muted-foreground text-xs font-semibold tracking-wider uppercase sm:text-right">
-            {tool.kind}
-          </small>
-        </a>
-      </li>
-    ))}
+    {tools.map((tool) => {
+      const Row = tool.url ? 'a' : 'div'
+      return (
+        <li>
+          <Row
+            {...(tool.url && {
+              href: tool.url,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+            })}
+            class:list={[
+              'group grid min-h-11 gap-x-6 gap-y-1 px-2 py-3 transition-colors sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:items-baseline',
+              tool.url && ['hover:bg-muted/50', focusRing],
+            ]}
+          >
+            <strong class="text-foreground text-sm font-bold wrap-anywhere underline decoration-transparent underline-offset-4 group-hover:decoration-current">
+              {tool.name}
+            </strong>
+            <span class="text-muted-foreground text-sm leading-6">
+              {tool.line}
+            </span>
+            <small class="text-muted-foreground text-xs font-semibold tracking-wider uppercase sm:text-right">
+              {tool.kind}
+            </small>
+          </Row>
+        </li>
+      )
+    })}
   </ul>
 </section>
