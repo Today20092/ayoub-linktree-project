@@ -67,6 +67,7 @@ const portfolio = defineCollection({
       summary: z.string(),
       featuredImage: portfolioDisplayImage,
       thumbnail: portfolioDisplayImage.optional(),
+      thumbnailAlt: z.string().optional(),
       heroImage: portfolioDisplayImage.optional(),
       heroVideo: z.string().optional(),
       imageAlt: z.string(),

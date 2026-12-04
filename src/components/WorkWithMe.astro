@@ -1,0 +1,50 @@
+---
+import { ArrowRight } from 'lucide-react'
+
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+
+// Closing prompt for the homepage, the portfolio index, and project pages.
+const { class: className } = Astro.props
+---
+
+<section
+  aria-labelledby="work-with-me-title"
+  class:list={[
+    'border-border mt-16 border-t pt-10 text-left lg:mt-24',
+    className,
+  ]}
+  data-reveal="fade"
+>
+  <h2
+    id="work-with-me-title"
+    class="font-heading text-foreground text-2xl font-extrabold tracking-tight text-balance sm:text-3xl"
+  >
+    Have a project in mind?
+  </h2>
+  <p class="text-muted-foreground mt-3 max-w-prose text-base leading-7">
+    Tell me what you want to film, photograph, record, or build. I’ll reply with
+    ideas and a quote.
+  </p>
+  <div class="mt-6 flex flex-wrap items-center gap-3">
+    <a
+      href="/contact/"
+      class={cn(
+        buttonVariants({ size: 'lg' }),
+        'min-h-12 rounded-sm px-5 text-base font-bold',
+      )}
+    >
+      Get a quote
+      <ArrowRight data-icon="inline-end" aria-hidden="true" />
+    </a>
+    <a
+      href="/services/"
+      class={cn(
+        buttonVariants({ variant: 'outline', size: 'lg' }),
+        'min-h-12 rounded-sm px-5 text-base font-bold',
+      )}
+    >
+      See services
+    </a>
+  </div>
+</section>

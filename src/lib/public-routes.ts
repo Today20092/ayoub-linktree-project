@@ -38,6 +38,18 @@ export const publicRoutes: readonly PublicRoute[] = [
     },
   },
   {
+    path: '/portfolio/',
+    label: 'Portfolio',
+    footer: true,
+    sitemap: true,
+    cache: true,
+    keyPage: {
+      label: 'All projects',
+      description:
+        'Every photography, video, podcast, and software project, with filters.',
+    },
+  },
+  {
     path: '/galleries/',
     label: 'Galleries',
     nav: 'galleries',

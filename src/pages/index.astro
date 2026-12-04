@@ -4,18 +4,17 @@ import '../styles.css'
 // Host-based middleware routes the payments subdomain before rendering this page.
 export const prerender = false
 
-import type { ImageMetadata } from 'astro'
-import { getCollection } from 'astro:content'
 import { getImage } from 'astro:assets'
 
 import MotionPreview from '../components/MotionPreview.astro'
 import TechnicalWork from '../components/TechnicalWork.astro'
+import WorkWithMe from '../components/WorkWithMe.astro'
 import HomeElsewhere from '../components/sections/home/HomeElsewhere.astro'
 import HomeIntro from '../components/sections/home/HomeIntro.astro'
 import HomeSupport from '../components/sections/home/HomeSupport.astro'
 import HomeWork from '../components/sections/home/HomeWork.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
-import { sortPortfolioProjects } from '../lib/portfolio-order'
+import { getPortfolioCards } from '../lib/portfolio-cards'
 import { personEntity } from '../lib/service-offer'
 import { getBaseUrl, resolveSiteAsset, siteConfig } from '../lib/site-config'
 
@@ -49,60 +48,22 @@ const profileImageUrl = new URL(
   Astro.site,
 ).toString()
 const primaryLinks = actionLinks.filter((link) => link.group === 'primary')
-const supportLinks = actionLinks.filter((link) => link.group === 'support')
 const sameAsUrls = socialLinks.map((link) => link.url)
-const portfolioProjects = (await getCollection('portfolio'))
-  .sort(sortPortfolioProjects)
-  .map((entry) => {
-    const thumbnailAsset = entry.data.thumbnail ?? entry.data.featuredImage
-    const thumbnail =
-      typeof thumbnailAsset === 'object' &&
-      thumbnailAsset !== null &&
-      'filename' in thumbnailAsset
-        ? thumbnailAsset.src
-        : (thumbnailAsset as ImageMetadata | string)
-    const thumbnailAlt =
-      typeof thumbnailAsset === 'object' &&
-      thumbnailAsset !== null &&
-      'alt' in thumbnailAsset
-        ? thumbnailAsset.alt
-        : entry.data.imageAlt
-    const thumbnailWidth =
-      typeof thumbnailAsset === 'object' &&
-      thumbnailAsset !== null &&
-      'width' in thumbnailAsset
-        ? thumbnailAsset.width
-        : entry.data.imageWidth
-    const thumbnailHeight =
-      typeof thumbnailAsset === 'object' &&
-      thumbnailAsset !== null &&
-      'height' in thumbnailAsset
-        ? thumbnailAsset.height
-        : entry.data.imageHeight
+const portfolioProjects = await getPortfolioCards()
+// Hand-picked so the first row reads as the range of work; the rest live on /portfolio/.
+const featuredSlugs = [
+  'al-forno-lebanese-grill-utc',
+  'ya-hala',
+  'chop-shop-show-podcast',
+  'omar-erchid-law-firm',
+  'bayaan-academy',
+  'results-after-work-podcast',
+]
+const featuredProjects = featuredSlugs.flatMap(
+  (slug) => portfolioProjects.find((project) => project.slug === slug) ?? [],
+)
 
-    return {
-      slug: entry.id,
-      title: entry.data.title,
-      category: entry.data.category,
-      filters: [
-        /photograph|portrait/i.test(entry.data.category) && 'photography',
-        (Boolean(entry.data.heroVideo) ||
-          /video|documentary storytelling|field production/i.test(
-            entry.data.category,
-          )) &&
-          'video',
-        /podcast/i.test(entry.data.category) && 'podcasts',
-      ]
-        .filter(Boolean)
-        .join(' '),
-      thumbnail,
-      imageAlt: thumbnailAlt,
-      imageWidth: thumbnailWidth,
-      imageHeight: thumbnailHeight,
-    }
-  })
-
-const firstProject = portfolioProjects[0]
+const firstProject = featuredProjects[0]
 const firstPreview = firstProject
   ? await getImage({
       src: firstProject.thumbnail,
@@ -187,9 +148,13 @@ const structuredData = {
       shareUrl={canonicalUrl}
       primaryLinks={primaryLinks}
     />
-    <HomeWork projects={portfolioProjects} />
+    <HomeWork
+      projects={featuredProjects}
+      totalCount={portfolioProjects.length}
+    />
     <TechnicalWork />
     <HomeElsewhere channels={youtubeChannels} socialLinks={socialLinks} />
-    <HomeSupport supportLinks={supportLinks} currentYear={currentYear} />
+    <WorkWithMe />
+    <HomeSupport currentYear={currentYear} />
   </main>
 </BaseLayout>

@@ -7,6 +7,7 @@ summary: A short description used on the portfolio page and in search metadata.
 featuredImage: ../../assets/client-work/project-name.webp
 # Optional overrides when the landing card or detail hero should differ:
 # thumbnail: ../../assets/client-work/project-name-card.webp
+# thumbnailAlt: Alt text for the card image when it differs from imageAlt
 # heroImage: ../../assets/client-work/project-name-hero.webp
 # Optional YouTube video ID. When present, this replaces the detail-page hero image.
 # heroVideo: dQw4w9WgXcQ
