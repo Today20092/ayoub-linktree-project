@@ -1,0 +1,45 @@
+---
+import '../styles.css'
+
+import MotionPreview from '../components/MotionPreview.astro'
+import WorkWithMe from '../components/WorkWithMe.astro'
+import HomeWork from '../components/sections/home/HomeWork.astro'
+import BaseLayout from '../layouts/BaseLayout.astro'
+import { getPortfolioCards } from '../lib/portfolio-cards'
+import { personEntity } from '../lib/service-offer'
+
+const title = 'Portfolio | Ayoub Abedrabbo'
+const description =
+  'Photography, video, podcast, and software projects by Ayoub Abedrabbo for businesses, schools, and community organizations in Tampa.'
+const canonicalUrl = new URL('/portfolio/', Astro.site).toString()
+const projects = await getPortfolioCards()
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  structuredData={{
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: title,
+    description,
+    url: canonicalUrl,
+    author: personEntity(Astro.site!),
+  }}
+>
+  <main
+    id="main-content"
+    class="mx-auto w-full max-w-screen-2xl px-4 py-6 text-left sm:px-6 sm:py-8 lg:px-8"
+  >
+    <MotionPreview />
+    <h1 class="font-heading text-foreground text-3xl font-extrabold tracking-tight sm:text-4xl">
+      Portfolio
+    </h1>
+    <p class="text-muted-foreground mt-3 max-w-prose text-base leading-7">
+      Video, photography, podcasts, and the software I build along the way.
+    </p>
+    <HomeWork projects={projects} title="All projects" />
+    <WorkWithMe />
+  </main>
+</BaseLayout>

@@ -9,6 +9,7 @@ import PortfolioLocation from '../../components/PortfolioLocation.astro'
 import MotionPreview from '../../components/MotionPreview.astro'
 import UpcomingVideo from '../../components/UpcomingVideo'
 import YouTubeEmbed from '../../components/YouTubeEmbed.astro'
+import WorkWithMe from '../../components/WorkWithMe.astro'
 import ProjectComparison from '../../components/sections/portfolio/ProjectComparison.astro'
 import ProjectGallery from '../../components/sections/portfolio/ProjectGallery.astro'
 import ProjectMilestones from '../../components/sections/portfolio/ProjectMilestones.astro'
@@ -190,7 +191,7 @@ const hasDetails = Boolean(
         <BreadcrumbList className="gap-x-3 gap-y-2">
           <BreadcrumbItem>
             <BreadcrumbLink
-              href="/#portfolio"
+              href="/portfolio/"
               className="link-quiet inline-flex min-h-11 items-center"
             >
               Portfolio
@@ -560,6 +561,7 @@ const hasDetails = Boolean(
           </nav>
         </>
       )}
+      <WorkWithMe class="mx-auto max-w-4xl" />
     </article>
   </main>
 </BaseLayout>

@@ -4,7 +4,7 @@
 
 Edit `src/data/site.yaml` for profile information, social and contact links, YouTube channels, and support links. `src/lib/site-config.ts` reads the configuration. `src/pages/index.astro` loads portfolio cards and lists the homepage bands in `src/components/sections/home/`.
 
-The homepage Support links use one link per row below 640px so the longer Patreon label does not crowd Ko-fi. At wider widths they wrap across rows. Link labels can wrap with enlarged text; icons keep their size and each link stays within its container.
+The homepage shows six hand-picked projects, listed in `featuredSlugs` in `src/pages/index.astro`, and links to `/portfolio/`, which lists every project with filters. `src/lib/portfolio-cards.ts` builds the cards and the filter tags for both pages; a project can set `thumbnail` and `thumbnailAlt` when its card image should differ from `featuredImage`. The homepage footer links to `/payments/` instead of listing each support link. `src/components/WorkWithMe.astro` is the closing "Get a quote" prompt on the homepage, `/portfolio/`, and every project page.
 
 Run `pnpm run update:youtube` to refresh `src/data/latest-youtube-videos.json`. The updater uses cached data when YouTube cannot be reached. Portfolio videos are entered separately in each project's MDX frontmatter.
 
@@ -46,7 +46,7 @@ To add a case study:
 2. Fill in its frontmatter and write the case study below it. Choose its display order using existing projects as a reference.
 3. Put local media in `src/assets/client-work/` and reference it relative to the MDX file, such as `../../assets/client-work/example.webp`.
 4. Format the changed file and run `pnpm run verify`.
-5. Check the homepage card and `/portfolio/<filename>/` page, including images, links, and mobile layout.
+5. Check the `/portfolio/` card (and the homepage card, if the project is in `featuredSlugs`) and the `/portfolio/<filename>/` page, including images, links, and mobile layout.
 
 The filename determines the route slug. Preserve existing slugs, or add redirects when a URL change is intended. Edit the MDX file for one project's content; edit the shared template when the change applies to every case study.
 
