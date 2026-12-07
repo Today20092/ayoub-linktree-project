@@ -75,11 +75,17 @@ const socialGroups = [
                       height={117}
                       class="size-5"
                     />
-                  ) : (
+                  ) : simpleIconBody(link.icon) ? (
                     <svg
                       class="size-5"
                       viewBox="0 0 24 24"
                       set:html={simpleIconBody(link.icon)}
+                    />
+                  ) : (
+                    // No simple-icons id: use the site's own icon as a mask tinted with currentColor.
+                    <span
+                      class="size-5 bg-current"
+                      style={`mask: url(https://favicons.page/mono/${new URL(link.url).hostname}) center / contain no-repeat`}
                     />
                   )}
                 </span>
