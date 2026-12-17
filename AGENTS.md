@@ -20,6 +20,7 @@ This repository contains Ayoub Abedrabbo's Astro website and link hub, MDX portf
 - For payment destinations or payment-host routing, read `docs/payments.md`.
 - For the barber field tracker, read `docs/barber-tracker.md`.
 - For face search, SFace indexing, or browser face models, read `docs/sface-gallery-workflow.md`. The legacy Human indexer remains in `docs/event-galleries.md`.
+- `public/AGENTS.md` is published website content for visitors and AI readers. Keep repository instructions, deployment details and private workspace information out of it.
 
 Keep this file focused on working rules and task-specific pointers. Put operator instructions in the relevant guide, and update its README pointer when adding a new workflow. Verify documented behavior against the implementation; research and design notes do not establish release status.
 
@@ -51,8 +52,10 @@ Keep this file focused on working rules and task-specific pointers. Put operator
 
 ## Verification and formatting
 
-- Website code or content: run `pnpm run verify` before review. It checks formatting, barber tracker, face and gallery tests, Astro types, and the build; it does not run Android checks or the gallery-prune tests.
+- Website code or content requires `pnpm run verify` before review. `package.json` defines its exact coverage. Run any additional checks listed for the affected feature in [the verification map](docs/agents/verification.md). Android checks run separately.
 - During development, run the relevant suite: `pnpm run test:galleries`, `pnpm run test:faces`, `pnpm run test:barber-tracker`, `pnpm run test:structure`, or `pnpm run test:gallery-prune`. For one TypeScript test file, use `pnpm exec tsx --test src/lib/gallery-sharing.test.ts`, substituting the affected file.
+- For shared UI, service offers and design-system changes, use `pnpm run test:ui`, `pnpm run test:offers` and `pnpm run test:design-system` respectively.
+- For built-Worker regression checks, follow `docs/production-audit.md`. Use isolated local fixtures and report any integration tests skipped because their prerequisites were unavailable.
 - Android changes: follow [Android build checks](android/README.md#github-builds-and-signing) and `.github/workflows/android.yml` for unit tests, lint, APK builds, and emulator tests. Website verification does not cover Android. Report physical-device checks separately from emulator results.
 - Documentation-only changes: format the changed Markdown and verify referenced paths and heading anchors. A website build is not required solely for documentation edits.
 - Format explicit changed paths with Prettier; use `--check` on the same paths to confirm. For example:
@@ -66,6 +69,7 @@ Report checks run and any failures or checks left unrun; a focused suite does no
 
 ## Agent skills
 
+- For concurrent sessions, follow [parallel work](docs/agents/parallel-work.md) before claiming a task or starting a preview.
 - Branches, worktrees, pull requests or merging: read [the Git workflow](docs/branch-workflow.md).
 - Version selection, release-status wording, or release preparation: read [the versioning policy](docs/releasing.md).
 - Issue work: read `docs/agents/issue-tracker.md` for GitHub issue operations and the external-PR triage boundary.
@@ -77,6 +81,7 @@ Report checks run and any failures or checks left unrun; a focused suite does no
 - GitHub is the source of truth. Local uncommitted code never goes to production.
 - Branch roles, integration, and promotion: [the Git workflow](docs/branch-workflow.md). Version and release preparation: [the versioning policy](docs/releasing.md).
 - End every code task with a commit and a pull request to `master`, then queue auto-merge as [the Git workflow](docs/branch-workflow.md#merging) describes. Tag or deploy only when the user explicitly asks.
+- For Android or Android workflow changes, wait for the Android checks to pass before queuing auto-merge. GitHub's required `verify` check covers the website only.
 - When a commit is requested, leave out `.env`, `.env.production`, `.dev.vars`, `.gallery-prune.local.json`, and Android signing files. Keep signing material outside the repo, as described in `android/README.md`.
 - Production deploy only from clean `master`: `pnpm run deploy:prod`.
 - Default deploy is preview-safe: `pnpm run deploy` (alias of `pnpm run deploy:preview`).
