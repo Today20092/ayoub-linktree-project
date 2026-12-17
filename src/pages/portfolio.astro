@@ -1,6 +1,7 @@
 ---
 import '../styles.css'
 
+import TechnicalWork from '@/components/TechnicalWork.astro'
 import MotionPreview from '../components/MotionPreview.astro'
 import WorkWithMe from '../components/WorkWithMe.astro'
 import HomeWork from '../components/sections/home/HomeWork.astro'
@@ -16,6 +17,7 @@ const projects = await getPortfolioCards()
 ---
 
 <BaseLayout
+  activeNav="work"
   title={title}
   description={description}
   canonicalUrl={canonicalUrl}
@@ -38,8 +40,12 @@ const projects = await getPortfolioCards()
     </h1>
     <p class="text-muted-foreground mt-3 max-w-prose text-base leading-7">
       Video, photography, podcasts, and the software I build along the way.
+      <a class="link" href="#technical-work">
+        Jump to websites and apps
+      </a>
     </p>
     <HomeWork projects={projects} title="All projects" />
+    <TechnicalWork />
     <WorkWithMe />
   </main>
 </BaseLayout>

@@ -1,0 +1,63 @@
+---
+import { Share2 } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
+interface Props {
+  shareUrl: string
+  shareTitle: string
+  shareText: string
+}
+const { shareTitle, shareText, shareUrl } = Astro.props
+---
+
+<div class="flex shrink-0 flex-col items-end">
+  <button
+    id="share-site"
+    type="button"
+    data-share-title={shareTitle}
+    data-share-text={shareText}
+    data-share-url={shareUrl}
+    class={cn(
+      buttonVariants({ variant: 'ghost', size: 'lg' }),
+      'min-h-11 rounded-sm px-3 text-sm font-bold',
+    )}
+  >
+    <Share2 data-icon="inline-start" aria-hidden="true" />
+    <span>Share</span>
+  </button>
+  <span
+    id="share-status"
+    class="text-muted-foreground text-xs empty:hidden"
+    aria-live="polite"
+  ></span>
+</div>
+<script>
+  const shareButton = document.querySelector<HTMLButtonElement>('#share-site')
+  const shareStatus = document.querySelector<HTMLElement>('#share-status')
+
+  shareButton?.addEventListener('click', async () => {
+    const shareData = {
+      title: shareButton.dataset.shareTitle ?? document.title,
+      text: shareButton.dataset.shareText ?? '',
+      url: shareButton.dataset.shareUrl ?? window.location.href,
+    }
+
+    shareStatus?.replaceChildren()
+
+    if (navigator.share) {
+      try {
+        await navigator.share(shareData)
+        return
+      } catch (error) {
+        if (error instanceof DOMException && error.name === 'AbortError') return
+      }
+    }
+
+    try {
+      await navigator.clipboard.writeText(shareData.url)
+      shareStatus?.append('Link copied.')
+    } catch {
+      shareStatus?.append(shareData.url)
+    }
+  })
+</script>

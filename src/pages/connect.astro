@@ -1,0 +1,97 @@
+---
+import '@/styles.css'
+import { Image } from 'astro:assets'
+import portrait from '@/assets/ayoub-portrait.jpg'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageContainer from '@/components/layout/PageContainer.astro'
+import HomeElsewhere from '@/components/sections/home/HomeElsewhere.astro'
+import ShareSite from '@/components/ShareSite.astro'
+import { siteConfig } from '@/lib/site-config'
+import { inquiryEmail } from '@/lib/service-offer'
+import QRCode from 'qrcode'
+const canonicalUrl = new URL('/connect/', Astro.site).href
+const title = 'Connect with Ayoub Abedrabbo'
+const { socialLinks, youtubeChannels, actionLinks } = siteConfig
+const sms = actionLinks.find((a) => a.id === 'sms')!.url
+const number = sms.slice(4).split('?')[0]
+const qr = await QRCode.toString(canonicalUrl, { type: 'svg', margin: 4 })
+---
+
+<BaseLayout
+  title={title}
+  description="Save my contact card, send me a message or find my social channels."
+  canonicalUrl={canonicalUrl}
+  activeNav="connect"
+>
+  <PageContainer>
+    <div class="flex items-center gap-5">
+      <Image
+        src={portrait}
+        width={192}
+        height={192}
+        alt=""
+        class="rounded-full size-20 object-cover"
+      />
+      <div>
+        <h1 class="text-2xl font-bold tracking-tight sm:text-4xl">
+          Ayoub Abedrabbo
+        </h1>
+        <p class="text-muted-foreground mt-1">
+          Film, photography & software<span class="block">Tampa, Florida</span>
+        </p>
+      </div>
+    </div>
+    <a
+      href="/AyoubA-Contact-Card.vcf"
+      class="mt-7 block bg-primary text-primary-foreground py-4 text-center rounded-sm font-bold"
+    >
+      Save contact card
+    </a>
+    <nav
+      class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3"
+      aria-label="Reach me"
+    >
+      {[
+        ['Call', 'tel:' + number],
+        ['Text', sms],
+        ['WhatsApp', 'https://wa.me/' + number.slice(1)],
+        ['Email', 'mailto:' + inquiryEmail],
+      ].map(([name, url]) => (
+        <a
+          href={url}
+          class="bg-secondary hover:underline text-center py-3 rounded-sm"
+        >
+          {name}
+        </a>
+      ))}
+    </nav>
+    <div class="mt-5 flex flex-wrap items-start justify-between gap-3">
+      <details>
+        <summary class="cursor-pointer py-3">Show QR code</summary>
+        <div
+          role="img"
+          aria-label="Scan to open my Connect page"
+          class="w-48"
+          set:html={qr}
+        />
+      </details>
+      <ShareSite
+        shareTitle={title}
+        shareText="My contact card and social profiles"
+        shareUrl={canonicalUrl}
+      />
+    </div>
+    <nav aria-label="More links" class="flex flex-wrap gap-5 mt-5">
+      <a class="link" href="/portfolio/">
+        Explore my work
+      </a>
+      <a class="link" href="/contact/">
+        Project inquiries
+      </a>
+      <a class="link" href="/payments/">
+        Payments
+      </a>
+    </nav>
+    <HomeElsewhere channels={youtubeChannels} socialLinks={socialLinks} />
+  </PageContainer>
+</BaseLayout>

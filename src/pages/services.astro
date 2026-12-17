@@ -1,6 +1,67 @@
 ---
-import { eventPortraitPath } from '../lib/event-portrait-offer'
-
-// Legacy URL: redirect to the event photography page; restore an index when video prices are published.
-return Astro.redirect(eventPortraitPath, 301)
+import '@/styles.css'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageContainer from '@/components/layout/PageContainer.astro'
+import { Image } from 'astro:assets'
+import podcast from '@/assets/client-work/ya-hala-the-joe-show/youssef-hussein-close-up.jpg'
+import event from '@/assets/client-work/bayaan-academy/graduate-portrait-blue.webp'
+import video from '@/assets/client-work/ya-hala-the-joe-show/joe-and-haithum-wide.jpg'
+import web from '@/assets/technical-work/waft-site.png'
+const services = [
+  {
+    slug: 'podcast-production',
+    title: 'Podcast production',
+    line: 'Compare packages and plan a recording month.',
+    image: podcast,
+  },
+  {
+    slug: 'event-portraits',
+    title: 'Event photography',
+    line: 'See coverage options and starting prices.',
+    image: event,
+  },
+  {
+    slug: 'video-production',
+    title: 'Video production',
+    line: 'Plan an interview or a location shoot.',
+    image: video,
+  },
+  {
+    slug: 'web-development',
+    title: 'Websites & apps',
+    line: 'Explore my software and discuss a project.',
+    image: web,
+  },
+]
 ---
+
+<BaseLayout
+  title="Services | Ayoub Abedrabbo"
+  description="Tampa podcast production, event photography, video production and software development."
+  canonicalUrl={new URL('/services/', Astro.site).href}
+  activeNav="services"
+>
+  <PageContainer width="wide" class="py-12">
+    <h1 class="display-hero">Services</h1>
+    <div class="grid sm:grid-cols-2 gap-x-5 gap-y-10 mt-9">
+      {services.map(({ slug, title, line, image }) => (
+        <a href={'/services/' + slug + '/'} class="group">
+          <Image
+            src={image}
+            alt=""
+            widths={[400, 720, 1200]}
+            sizes="(min-width:640px) 47vw, 94vw"
+            class="w-full aspect-[2.2] object-cover object-[50%_30%]"
+          />
+          <h2 class="text-2xl font-semibold mt-4 group-hover:underline">
+            {title} →
+          </h2>
+          <p class="text-muted-foreground mt-2">{line}</p>
+        </a>
+      ))}
+    </div>
+    <a class="link inline-block mt-10" href="/galleries/">
+      Looking for your event photos?
+    </a>
+  </PageContainer>
+</BaseLayout>

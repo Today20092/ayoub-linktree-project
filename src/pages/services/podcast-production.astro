@@ -132,6 +132,9 @@ const stats = [
           <a href="#pricing" class={buttonVariants({ size: 'lg' })}>
             See packages
           </a>
+          <a href="#estimate" class="link text-sm font-medium">
+            Estimate my podcast
+          </a>
           <a href={caseStudy} class="link text-sm font-medium">
             Read the Chop Shop Show case study ↗
           </a>
@@ -288,7 +291,7 @@ const stats = [
         are per episode. Add a livestream in the calculator below. For multiple
         camera angles or live switching, ask for a custom quote.
       </p>
-      <PodcastPricing client:visible />
+      <PodcastPricing client:load />
       <Alert className="mt-10">
         <ShieldCheckIcon />
         <AlertTitle>On-time guarantee</AlertTitle>

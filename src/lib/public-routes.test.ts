@@ -10,7 +10,6 @@ import { publicRoutes } from './public-routes'
 // by the scan below.
 const excludedPages = new Set([
   '404.astro',
-  'services.astro', // 301 to the event photography page
   'payments.astro', // payments.ayoubabed.xyz only
   'portfolio/alphabravomedia.astro', // 301 to alphabravomedia.co
 ])

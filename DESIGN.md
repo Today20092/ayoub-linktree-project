@@ -4,24 +4,24 @@ Durable visual decisions for the website. Product truth lives in [PRODUCT.md](PR
 
 ## World
 
-A personal portfolio, not an agency. Warm-neutral paper, near-black ink, and one emerald accent. Real photographs carry the color; the interface stays quiet around them.
+A cinematic personal portfolio. Pair a widescreen interview still with real software screenshots. Lead with the work, then offer quick contact actions. Use the same cool dark backgrounds, seafoam accents and Jakarta typography throughout. Gallery controls keep their existing placement. Dark is the initial theme, with Light and System available.
 
 ## Tokens
 
 Source: `src/styles.css` (shadcn tokens, OKLCH).
 
-- Ground: `--background` white (light) / warm near-black `oklch(0.147 0.004 49.25)` (dark).
+- Ground: `--background` white (light) / cool near-black (dark).
 - Ink: `--foreground`; secondary text `--muted-foreground` only. Do not use grey text on photos.
-- Accent: `--primary` emerald `oklch(0.696 0.17 162.48)`. Use it for the primary action and inline links only. Never use it for a decorative fill or section background.
-- Status and overlays: colour tokens live in `src/tokens.css` and are listed in [the design system](docs/design-system.md). Use `--success` for confirmations (a check icon, not a fill) and `--scrim` / `--scrim-foreground` for scrims and controls over photo or video (black in both themes on purpose; e.g. `bg-scrim/80`). Never write `text-emerald-*`, `bg-black`, `text-white`, or raw `rgb()`/hex in components; `pnpm run check:design-system` enforces this.
+- Accent: `--primary` seafoam `oklch(0.82 0.08 182)`. Use it for the primary action and inline links only. Never use it for a decorative fill or section background.
+- Status and overlays: colour tokens live in `src/tokens.css` and are listed in [the design system](docs/design-system.md). Use `--success` for confirmations (a check icon, not a fill) and `--scrim` / `--scrim-foreground` for scrims and controls over photo or video (black in both themes on purpose; e.g. `bg-scrim/80`). Never write `text-seafoam-*`, `bg-black`, `text-white`, or raw `rgb()`/hex in components; `pnpm run check:design-system` enforces this.
 - Surfaces: `--muted` for quiet rows and selected-state fills. `--border` for hairlines.
 - Radius: `--radius` 0.5rem. Photos use `rounded-2xl` (`rounded-sm` for the editorial photos on the event photography page); controls use `rounded-xl`.
 
 ## Type
 
 - Two heading roles, each defined once in `src/styles.css` or a layout module:
-  - Page headings (`PageHeader`, portfolio, prose): `font-heading` (Zodiak, serif), `font-extrabold`, `tracking-tight`, `text-balance`. Every h1 outside the service pages is extrabold.
-  - Marketing display headings (service pages, via `display-hero` for the h1 and `ServiceSection` for h2): Plus Jakarta Sans medium with tight tracking, plus an optional Zodiak accent line written as `<em>` inside the heading. Never restyle headings or `em` in page CSS.
+  - Page headings (`PageHeader`, portfolio, prose): `font-heading` (Plus Jakarta Sans), `font-extrabold`, `tracking-tight`, `text-balance`. The homepage uses a medium two-line headline.
+  - Marketing display headings (service pages, via `display-hero` for the h1 and `ServiceSection` for h2): Plus Jakarta Sans medium with tight tracking, plus an optional italic accent line written as `<em>` inside the heading. Never restyle headings or `em` in page CSS.
 - Eyebrow labels: the `eyebrow` utility (`text-xs`, semibold, tracked, uppercase, muted). Add the margin at the call site.
 - Body and UI: `font-sans` (Plus Jakarta Sans). It is the incumbent face; keep it.
 - Prices: body face, `font-bold tabular-nums`, so the columns align.

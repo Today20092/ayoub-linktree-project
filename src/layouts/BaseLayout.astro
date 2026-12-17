@@ -114,7 +114,7 @@ if (Astro.csp) {
     <meta
       name="theme-color"
       content={
-        '#1c1917' /* design-system-allow: browser metadata requires a literal color */
+        '#080f13' /* design-system-allow: browser metadata requires a literal color */
       }
       media="(prefers-color-scheme: dark)"
     />
@@ -134,7 +134,7 @@ if (Astro.csp) {
       <link rel="preconnect" href={href} />
     ))}
     <Font cssVariable="--font-jakarta" preload={[{ style: 'normal' }]} />
-    <Font cssVariable="--font-zodiak" preload={[{ style: 'normal' }]} />
+
     <slot name="head" />
 
     <meta property="og:title" content={ogTitle} />
@@ -183,7 +183,9 @@ if (Astro.csp) {
           .map((route) => (
             <a
               class="link-quiet inline-flex min-h-11 items-center px-2"
-              href={route.path}
+              href={
+                route.nav === 'services' ? '/services/?view=all' : route.path
+              }
             >
               {route.label}
             </a>

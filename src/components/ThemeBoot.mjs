@@ -1,6 +1,6 @@
 export const themeScript = `;(() => {
   const key = 'theme'
-  const colors = { light: '#ffffff', dark: '#1c1917' } // design-system-allow: browser theme-color metadata requires literal colors
+  const colors = { light: '#ffffff', dark: '#080f13' } // design-system-allow: browser theme-color metadata requires literal colors
   const media = window.matchMedia('(prefers-color-scheme: dark)')
   const root = document.documentElement
   let transientPreference
@@ -10,7 +10,7 @@ export const themeScript = `;(() => {
     if (transientPreference) return transientPreference
     try {
       const value = localStorage.getItem(key)
-      return value === 'light' || value === 'dark' ? value : 'system'
+      return value === 'light' || value === 'dark' || value === 'system' ? value : 'dark'
     } catch {
       return 'system'
     }
@@ -40,8 +40,7 @@ export const themeScript = `;(() => {
   const set = (preference) => {
     transientPreference = undefined
     try {
-      if (preference === 'system') localStorage.removeItem(key)
-      else localStorage.setItem(key, preference)
+      localStorage.setItem(key, preference)
     } catch {
       transientPreference = preference
     }

@@ -4,7 +4,15 @@ import { podcastOffer } from './podcast-offer'
 // The one list of static public pages. Dynamic routes (portfolio entries,
 // galleries) are generated where they are served; see docs/website-content.md.
 export type NavKey =
-  'home' | 'galleries' | 'event-photography' | 'podcasts' | 'about' | 'contact'
+  | 'work'
+  | 'services'
+  | 'connect'
+  | 'home'
+  | 'galleries'
+  | 'event-photography'
+  | 'podcasts'
+  | 'about'
+  | 'contact'
 
 export type PublicRoute = {
   /** Public path, with leading and trailing slash. */
@@ -28,7 +36,7 @@ export const publicRoutes: readonly PublicRoute[] = [
   {
     path: '/',
     label: 'Home',
-    nav: 'home',
+
     sitemap: true,
     cache: true,
     keyPage: {
@@ -40,6 +48,8 @@ export const publicRoutes: readonly PublicRoute[] = [
   {
     path: '/portfolio/',
     label: 'Portfolio',
+    nav: 'work',
+    navLabel: 'Work',
     footer: true,
     sitemap: true,
     cache: true,
@@ -50,7 +60,37 @@ export const publicRoutes: readonly PublicRoute[] = [
     },
   },
   {
+    path: '/services/',
+    label: 'Services',
+    nav: 'services',
+    footer: true,
+    sitemap: true,
+    cache: true,
+  },
+  {
+    path: '/services/video-production/',
+    label: 'Video production',
+    footer: true,
+    sitemap: true,
+    cache: true,
+  },
+  {
+    path: '/services/web-development/',
+    label: 'Websites & apps',
+    footer: true,
+    sitemap: true,
+    cache: true,
+  },
+  {
+    path: '/connect/',
+    label: 'Connect',
+    footer: true,
+    sitemap: true,
+    cache: true,
+  },
+  {
     path: '/galleries/',
+    footer: true,
     label: 'Galleries',
     nav: 'galleries',
     sitemap: true,
@@ -63,7 +103,7 @@ export const publicRoutes: readonly PublicRoute[] = [
     path: eventPortraitOffer.path,
     label: eventPortraitOffer.name,
     navLabel: 'Events',
-    nav: 'event-photography',
+
     footer: true,
     sitemap: true,
     cache: true,
@@ -71,7 +111,7 @@ export const publicRoutes: readonly PublicRoute[] = [
   {
     path: podcastOffer.path,
     label: 'Podcasts',
-    nav: 'podcasts',
+
     footer: true,
     sitemap: true,
     cache: true,
@@ -88,6 +128,7 @@ export const publicRoutes: readonly PublicRoute[] = [
   {
     path: '/contact/',
     label: 'Contact',
+    navLabel: 'Project inquiries',
     nav: 'contact',
     footer: true,
     sitemap: true,

@@ -1,4 +1,4 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useState } from 'react'
 import { CheckIcon, MailIcon, MinusIcon } from 'lucide-react'
 import {
   Accordion,
@@ -72,6 +72,80 @@ export default function PodcastPricing() {
   const livestream = addOns.includes('livestream')
   const [episodes, setEpisodes] = useState(1)
   const [paired, setPaired] = useState(false)
+  const [ready, setReady] = useState(false)
+  const [copyStatus, setCopyStatus] = useState('')
+  useEffect(() => {
+    const query = new URLSearchParams(window.location.search)
+    const selected = podcastPackages.find((p) => p.id === query.get('package'))
+    if (selected) {
+      setPackageId(selected.id)
+      const count = Number(query.get('episodes'))
+      if ([1, 2, 3, 4].includes(count)) setEpisodes(count)
+      const hours = Number(query.get('hours'))
+      const platforms = Number(query.get('platforms'))
+      if ([0, 1, 2].includes(hours)) setExtraHours(hours)
+      if ([0, 1, 2].includes(platforms)) setExtraPlatforms(platforms)
+      setPaired(query.get('paired') === '1')
+      setMistakeCuts(query.get('cuts') === '1')
+      const extras = query.getAll('extra')
+      setAddOns(
+        podcastAddOns
+          .filter(
+            (a) =>
+              extras.includes(a.id) &&
+              a.id !== 'platform' &&
+              !(a.id === 'site' && extras.includes('landing')),
+          )
+          .map((a) => a.id),
+      )
+    }
+    setReady(true)
+  }, [])
+  useEffect(() => {
+    if (!ready) return
+    const url = new URL(window.location.href)
+    const q = url.searchParams
+    if (
+      !q.has('package') &&
+      packageId === 'growth' &&
+      episodes === 1 &&
+      !paired &&
+      !mistakeCuts &&
+      !extraHours &&
+      !extraPlatforms &&
+      !addOns.length
+    )
+      return
+    q.set('package', packageId)
+    q.set('episodes', String(episodes))
+    q.set('hours', String(extraHours))
+    q.set('platforms', String(extraPlatforms))
+    q.set('paired', paired ? '1' : '0')
+    q.set('cuts', mistakeCuts ? '1' : '0')
+    q.delete('extra')
+    addOns.forEach((id) => q.append('extra', id))
+    window.history.replaceState(window.history.state, '', url)
+    setCopyStatus('')
+  }, [
+    ready,
+    packageId,
+    episodes,
+    paired,
+    mistakeCuts,
+    extraHours,
+    extraPlatforms,
+    addOns,
+  ])
+  async function copyPlan() {
+    const url = new URL(location.href)
+    url.hash = 'estimate'
+    try {
+      await navigator.clipboard.writeText(url.href)
+      setCopyStatus('Plan link copied.')
+    } catch {
+      setCopyStatus(url.href)
+    }
+  }
   const { setup, monthly, perEpisode, bundled } = podcastPlan(
     {
       packageId,
@@ -282,11 +356,7 @@ export default function PodcastPricing() {
             </label>
           )}
           {(['episode', 'once', 'monthly'] as const).map((group) => (
-            <details
-              key={group}
-              className="border-t pt-4"
-              open={group === 'episode'}
-            >
+            <details key={group} className="border-t pt-4">
               <summary className="cursor-pointer font-semibold">
                 {group === 'episode'
                   ? 'Per episode'
@@ -463,7 +533,17 @@ export default function PodcastPricing() {
               is due at delivery.
             </p>
           </CardContent>
-          <CardFooter>
+          <CardFooter className="flex-col gap-2">
+            <button
+              type="button"
+              className={buttonVariants({ variant: 'outline' })}
+              onClick={copyPlan}
+            >
+              Copy plan link
+            </button>
+            <span className="text-sm break-all" role="status">
+              {copyStatus}
+            </span>
             <a
               href={mailto}
               className={cn(buttonVariants({ size: 'lg' }), 'w-full')}
