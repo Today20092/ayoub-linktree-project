@@ -39,14 +39,16 @@ export const podcastPackages: PodcastPackage[] = [
     id: 'growth',
     name: 'Growth',
     startingPrice: 750,
-    tagline: 'One recording becomes dozens of chances to be discovered.',
+    tagline: 'Give new listeners a way into the conversation.',
     delivery: '3 days',
     featured: true,
     features: [
       'Everything in Record & Polish',
       '3 titles and 3 thumbnails for YouTube testing',
-      '25–50 AI shorts from OpusClip',
-      'Shorts auto-published to YouTube, Instagram, and Facebook',
+      '3 custom animated shorts per episode',
+      'On-screen graphics using existing templates',
+      'Publishing to YouTube, Instagram and Facebook',
+      'Monthly performance summary',
     ],
   },
   {
@@ -56,9 +58,9 @@ export const podcastPackages: PodcastPackage[] = [
     tagline: 'Know exactly what is working after every episode.',
     delivery: '72 hours',
     features: [
-      'Everything in Growth',
+      'Everything in Growth, with 6 shorts total',
       'Analytics report after every episode',
-      'YouTube, Facebook, and Instagram compared with the last period',
+      'Dedicated analytics dashboard and monthly strategy call',
       'Recommended next steps in every report',
     ],
   },
@@ -69,8 +71,10 @@ export type PodcastComparisonRow = {
   values: Record<PodcastPackage['id'], boolean | string>
 }
 
-// Shared by the comparison table and the add-on so the two prices can't drift.
-const shortsPackPrice = 150
+export const podcastBundles = [
+  'Two Record & Polish episodes for $800 in one visit. Up to one hour each, with the same location and setup.',
+  'Two Growth episodes for $1,400 per month, including six shorts total. Available after a paid pilot.',
+]
 
 export const podcastComparison: PodcastComparisonRow[] = [
   {
@@ -98,15 +102,19 @@ export const podcastComparison: PodcastComparisonRow[] = [
     values: { record: false, growth: true, full: true },
   },
   {
-    name: '25–50 AI shorts, auto-published',
-    values: {
-      record: `+${formatUsd(shortsPackPrice)}`,
-      growth: true,
-      full: true,
-    },
+    name: 'Custom animated shorts',
+    values: { record: false, growth: '3', full: '6' },
   },
   {
-    name: 'Analytics report',
+    name: 'Template graphics and social publishing',
+    values: { record: false, growth: true, full: true },
+  },
+  {
+    name: 'Reporting',
+    values: { record: false, growth: 'Monthly', full: 'Each episode' },
+  },
+  {
+    name: 'Dashboard and monthly strategy call',
     values: { record: false, growth: false, full: true },
   },
   {
@@ -127,11 +135,10 @@ export type PodcastAddOn = {
 export const podcastAddOns: PodcastAddOn[] = [
   {
     id: 'shorts',
-    label: 'AI shorts pack',
-    price: shortsPackPrice,
+    label: 'One additional animated short',
+    price: 125,
     description:
-      '25–50 OpusClip shorts, auto-published. Included in Growth and Full Service.',
-    onlyFor: ['record'],
+      'One custom vertical clip beyond your package. Ask for a quote for more.',
   },
   {
     id: 'livestream',
@@ -148,11 +155,11 @@ export const podcastAddOns: PodcastAddOn[] = [
   },
   {
     id: 'graphics',
-    label: 'Show graphics',
-    price: 200,
-    unit: 'one time',
+    label: 'Custom show graphics',
+    price: 300,
+    unit: 'starting price',
     description:
-      'Host name titles and an animated sponsor carousel, reused on every livestream.',
+      'One-time design of reusable name titles and sponsor graphics. Typically $300–500.',
   },
   {
     id: 'rush',
@@ -186,7 +193,12 @@ export const podcastFaqs = [
   {
     question: 'How are the shorts made?',
     answer:
-      'OpusClip finds the strongest moments and produces 25–50 shorts depending on episode length. They are auto-published without manual review. Volume is the strategy: the platforms only push the clips that land, so a few breakout shorts make the batch worth it.',
+      'I select moments that stand on their own and edit each vertical clip with captions and animation. Growth includes three per episode and Full Service includes six. Publishing requires access to your accounts.',
+  },
+  {
+    question: 'What about corrections and storage?',
+    answer:
+      'One round of title or thumbnail corrections is included where applicable. Long-term storage and backups are excluded. Request raw files before recording if you want your own archive.',
   },
   {
     question: 'What is in the analytics report?',
@@ -205,7 +217,7 @@ export const podcastFaqs = [
   {
     question: 'How do booking and payment work?',
     answer:
-      'Half up front reserves your date and the rest is due at delivery. Booking four or more episodes, or coming back as a repeat client, earns a discount. Recordings longer than 2 hours are $100 per extra hour.',
+      'Half up front reserves your date and the rest is due at delivery. Recordings longer than 2 hours are $100 per extra hour.',
   },
 ]
 
@@ -234,8 +246,9 @@ export const podcastOffer: ServiceOffer = {
   ],
   facts: [
     'Who: Ayoub Abedrabbo, mobile podcast producer in Tampa, Florida',
-    'Mobile 4K video podcast production: gear brought to your location, color-graded video, mastered audio, and AI shorts.',
+    'Mobile 4K video podcast production: gear brought to your location, color-graded video, mastered audio, and optional custom shorts.',
     `Add-ons: ${podcastAddOns.map((a) => `${a.label} ${formatUsd(a.price)}`).join(', ')}`,
+    ...podcastBundles,
     `Area: ${podcastTravelNote}`,
   ],
   inquiry: {
@@ -252,7 +265,7 @@ export const podcastOffer: ServiceOffer = {
   ],
 }
 
-export const podcastDescription = `Mobile 4K video podcast production in Tampa. I bring the gear, record on location, and deliver a color-graded, audio-mastered episode with AI shorts. From ${formatUsd(headlineStartingPrice(podcastOffer))} per episode.`
+export const podcastDescription = `Mobile 4K video podcast production in Tampa. I bring the gear, record on location, and deliver a color-graded, audio-mastered episode with optional custom shorts. From ${formatUsd(headlineStartingPrice(podcastOffer))} per episode.`
 
 export type PodcastEstimateInput = {
   packageId: PodcastPackage['id']

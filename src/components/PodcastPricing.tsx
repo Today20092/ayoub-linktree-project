@@ -31,6 +31,7 @@ import { cn } from '@/lib/utils'
 import {
   estimatePodcastPrice,
   podcastAddOns,
+  podcastBundles,
   podcastComparison,
   podcastExtraHour,
   podcastExtraPlatformPrice,
@@ -196,6 +197,16 @@ export default function PodcastPricing() {
         </Card>
       </section>
 
+      <div>
+        <h3 className="font-heading text-xl font-semibold">
+          Recording two episodes?
+        </h3>
+        {podcastBundles.map((offer) => (
+          <p key={offer} className="mt-2">
+            {offer}
+          </p>
+        ))}
+      </div>
       <section
         id="estimate"
         aria-labelledby={`${id}-estimate`}
@@ -210,7 +221,8 @@ export default function PodcastPricing() {
               Build your episode
             </h3>
             <p className="text-muted-foreground mt-1 text-sm">
-              Pick a package and add what your show needs.
+              Estimate one episode here. For a two-episode offer, mention it in
+              your email.
             </p>
           </div>
           <ToggleGroup
@@ -376,8 +388,8 @@ export default function PodcastPricing() {
             )}
             <Separator />
             <p className="text-muted-foreground text-xs leading-5">
-              {podcastTravelNote} Half up front reserves your date. Four or more
-              episodes, or repeat bookings, get a discount.
+              {podcastTravelNote} Half up front reserves your date. The balance
+              is due at delivery.
             </p>
           </CardContent>
           <CardFooter>
