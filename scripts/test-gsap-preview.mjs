@@ -19,9 +19,21 @@ try {
         await page.locator('html').getAttribute('data-motion'),
         mode === 'off' ? 'off' : 'gsap',
       )
+      const animated = mode === 'gsap'
       assert.equal(
-        (await page.locator('#main-content [data-reveal]').count()) > 0,
-        mode === 'off',
+        await page
+          .locator('.viewfinder')
+          .evaluate((el) => getComputedStyle(el).animationName !== 'none'),
+        animated,
+      )
+      await page.locator('#portfolio > a').last().click()
+      await page.waitForSelector('[data-portfolio-filters]')
+      assert.equal(
+        await page
+          .locator('#portfolio article img')
+          .first()
+          .evaluate((el) => getComputedStyle(el).animationTimeline !== 'auto'),
+        animated,
       )
       const card = page.locator('#portfolio article').last()
       await card.locator('a').focus()
@@ -64,7 +76,7 @@ try {
       await page.waitForFunction(() => {
         const card = document.querySelector('#portfolio article:last-child')
         return (
-          getComputedStyle(card.querySelector('img')).clipPath === 'none' &&
+          !card.hidden &&
           getComputedStyle(card.querySelector('a > span')).opacity === '1'
         )
       })
@@ -76,50 +88,33 @@ try {
         new URL(projectURL, baseURL).searchParams.get('motion'),
         mode === 'off' ? 'off' : null,
       )
-      if (mode === 'gsap') {
-        await Promise.all([
-          page.waitForSelector('[data-photo-transition]', {
-            state: 'attached',
-          }),
-          page.locator('#portfolio article a').first().click(),
-        ])
-        await page.waitForSelector('[data-photo-transition]', {
-          state: 'detached',
-        })
-      } else await page.locator('#portfolio article a').first().click()
+      await page.evaluate(() => {
+        window.addEventListener(
+          'pageswap',
+          () => {
+            sessionStorage.setItem(
+              'departingPhoto',
+              document.querySelector('#portfolio article img').style
+                .viewTransitionName,
+            )
+          },
+          { once: true },
+        )
+      })
+      await page.locator('#portfolio article a').first().click()
       await page.waitForSelector('html[data-motion]')
-      await page.locator('[data-motion-group] h1').scrollIntoViewIfNeeded()
-      await page.waitForFunction(
-        () =>
-          getComputedStyle(document.querySelector('[data-motion-group] h1'))
-            .opacity === '1',
+      assert.equal(
+        await page.evaluate(() => sessionStorage.getItem('departingPhoto')),
+        animated ? 'project-photo' : '',
       )
-      await page.goto(
-        `${baseURL}/services?motion=${mode === 'off' ? 'off' : 'gsap'}`,
-      )
-      await page.waitForSelector('#outcomes')
-      assert.equal(await page.locator('#outcomes > section').count(), 4)
-      await page.locator('#av h2').scrollIntoViewIfNeeded()
-      await page.waitForFunction(
-        () =>
-          getComputedStyle(document.querySelector('#av h2')).opacity === '1',
+      await page.locator('[data-motion-hero]').waitFor({ state: 'attached' })
+      assert.equal(
+        await page
+          .locator('[data-motion-hero]')
+          .evaluate((el) => getComputedStyle(el).viewTransitionName),
+        animated ? 'project-photo' : 'none',
       )
       assert.deepEqual(errors, [])
-      await page
-        .locator('#production-walkthrough ol li')
-        .last()
-        .scrollIntoViewIfNeeded()
-      if (mode === 'gsap') {
-        await page.waitForFunction(() =>
-          document
-            .querySelector('[data-walkthrough-label]')
-            .textContent.includes('03'),
-        )
-      } else
-        assert.equal(
-          await page.locator('[data-walkthrough-progress]').isVisible(),
-          false,
-        )
       await page.goto(
         `${baseURL}/portfolio/konan-bbq-podcast/?motion=${mode === 'off' ? 'off' : 'gsap'}`,
       )
