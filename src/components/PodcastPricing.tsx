@@ -375,7 +375,6 @@ export default function PodcastPricing() {
                       >
                         <Checkbox
                           id={`${id}-${a.id}`}
-                          // Base UI renders a span role="checkbox"; a wrapping <label> doesn't name it.
                           aria-labelledby={`${id}-${a.id}-name`}
                           checked={addOns.includes(a.id)}
                           onCheckedChange={() => toggle(a.id)}

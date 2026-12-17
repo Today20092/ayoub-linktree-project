@@ -11,7 +11,7 @@ A page loads route data, sets metadata and lists its bands in order. A layout ow
 | `src/components/layout/`      | Page frame pieces: `PageContainer`, `PageHeader`, `ServiceSection`, upload shell   |
 | `src/components/sections/<p>` | One page band each, grouped by page area: `home`, `portfolio`, `gallery`, services |
 | `src/components/`             | Pieces used by several bands or pages, and the React tools (gallery, upload, face) |
-| `src/components/ui/`          | Generic shadcn/Base UI primitives                                                  |
+| `src/components/ui/`          | Generic shadcn/UI SDK primitives                                                   |
 | `src/lib/`, `src/data/`       | Plain TypeScript and static data                                                   |
 
 ## What may import what

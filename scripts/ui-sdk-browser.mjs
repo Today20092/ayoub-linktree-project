@@ -13,16 +13,16 @@ await build({
   resolve: { alias: { '@': resolve('src') } },
   define: { 'process.env.NODE_ENV': JSON.stringify('production') },
   build: {
-    outDir: '.wrangler/base-ui-fixture',
+    outDir: '.wrangler/ui-sdk-fixture',
     lib: {
-      entry: 'scripts/fixtures/base-ui.tsx',
+      entry: 'scripts/fixtures/ui-sdk.tsx',
       name: 'MigrationFixture',
       formats: ['iife'],
       fileName: () => 'fixture.js',
     },
   },
 })
-const js = await readFile('.wrangler/base-ui-fixture/fixture.js', 'utf8')
+const js = await readFile('.wrangler/ui-sdk-fixture/fixture.js', 'utf8')
 const cssFiles = (await readdir('dist/client/_astro')).filter((file) =>
   file.endsWith('.css'),
 )
@@ -35,12 +35,13 @@ const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const browser = await chromium.launch({ channel: 'msedge', headless: true })
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' })
+  page.setDefaultTimeout(5000)
   const errors = []
   page.on('pageerror', (error) => errors.push(error.message))
   await page.route('http://migration.test/**', (route) =>
     route.fulfill({
       contentType: 'text/html',
-      body: `<html><head><style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`,
+      body: `<!doctype html><html><head><style>${css}</style></head><body><div id="root"></div><script>${js}</script></body></html>`,
     }),
   )
   await page.goto('http://migration.test/')
@@ -130,9 +131,20 @@ try {
       .getAttribute('aria-valuenow'),
     '37',
   )
+  const opener = page.getByRole('button', { name: 'Choose date' })
+  await opener.click()
+  const dialog = page.getByRole('dialog')
+  await dialog.getByText('15', { exact: true }).click()
+  await dialog.getByRole('button', { name: 'Show date' }).click()
+  await page.getByText('2026-11-15', { exact: true }).waitFor()
+  await page.keyboard.press('Escape')
+  await dialog.waitFor({ state: 'hidden' })
+  await page.waitForFunction(
+    () => document.activeElement?.textContent === 'Choose date',
+  )
   assert.deepEqual(errors, [])
   console.log(
-    'Passed Base UI forms, native links, checkbox labels/keyboard, accordion states, disabled appearance, menu keyboard/typeahead/submenu, focus return, and progress semantics',
+    'Passed UI SDK forms, native links, checkbox labels/keyboard, accordion states, disabled appearance, menu keyboard/typeahead/submenu, progress semantics, calendar selection, toast, and dialog focus return',
   )
 } finally {
   await browser.close()

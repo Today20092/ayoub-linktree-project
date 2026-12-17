@@ -23,10 +23,6 @@ import { Input } from '@/components/ui/input'
 import { Textarea } from '@/components/ui/textarea'
 import type { GalleryStatus } from '@/lib/gallery-data'
 
-function isoDate(date: Date | undefined) {
-  return date?.toISOString().slice(0, 10) ?? ''
-}
-
 function formatTime(value: string) {
   if (!value) return ''
   const [hour = '0', minute = '00'] = value.split(':')
@@ -59,7 +55,7 @@ async function responseError(response: Response) {
 }
 
 export default function AdminEventCreator() {
-  const [date, setDate] = React.useState<Date>()
+  const [date, setDate] = React.useState('')
   const [startTime, setStartTime] = React.useState('')
   const [endTime, setEndTime] = React.useState('')
   const [visibilityStatus, setVisibilityStatus] =
@@ -75,7 +71,7 @@ export default function AdminEventCreator() {
     setError('')
     const form = event.currentTarget
     const formData = new FormData(form)
-    formData.set('eventDate', isoDate(date))
+    formData.set('eventDate', date)
     formData.set('eventTime', timeRange(startTime, endTime))
     formData.set('visibilityStatus', visibilityStatus)
     formData.set(
@@ -140,14 +136,16 @@ export default function AdminEventCreator() {
               <div className="border-border w-fit max-w-full overflow-x-auto rounded-2xl border">
                 <Calendar
                   mode="single"
-                  selected={date}
-                  onSelect={setDate}
+                  value={date || null}
+                  onValueChange={(value) =>
+                    setDate(typeof value === 'string' ? value : '')
+                  }
                   captionLayout="dropdown"
                 />
               </div>
               <FieldDescription>
                 <CalendarDays aria-hidden="true" />
-                {date ? isoDate(date) : 'No date selected'}
+                {date || 'No date selected'}
               </FieldDescription>
             </Field>
             <div className="grid gap-4 sm:grid-cols-2">
