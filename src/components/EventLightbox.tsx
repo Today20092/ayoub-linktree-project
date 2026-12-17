@@ -8,7 +8,6 @@ import {
   X,
 } from 'lucide-react'
 import { downloadZip } from 'client-zip'
-import { toast } from 'sonner'
 
 import { Button, buttonVariants } from '@/components/ui/button'
 import { cn } from '@/lib/utils'
@@ -28,7 +27,7 @@ import {
   type GallerySelectionRequest,
 } from '@/lib/gallery-selection'
 import { Progress } from '@/components/ui/progress'
-import { Toaster } from '@/components/ui/sonner'
+import { Toaster, toast } from '@/components/ui/toast'
 
 type GalleryImage = {
   src: string
@@ -703,17 +702,19 @@ export default function EventLightbox({
         </a>
       )}
 
-      <Toaster position="bottom-center" />
+      <Toaster className="sm:inset-x-4 sm:mx-auto" />
 
       <Dialog
         open={open}
-        onOpenChange={handleOpenChange}
-        disablePointerDismissal
+        onOpenChange={(nextOpen, details) => {
+          if (details.reason === 'outside-press') return details.cancel()
+          handleOpenChange(nextOpen)
+        }}
       >
         <DialogContent
           showCloseButton={false}
           className="gallery-viewer bg-background text-foreground left-0 flex h-dvh max-h-none w-screen max-w-none translate-x-0 flex-col gap-0 rounded-none p-0 shadow-none ring-0 sm:max-w-none"
-          finalFocus={() => getLastFocusedOpener() ?? true}
+          finalFocus={getLastFocusedOpener}
           onKeyDown={(event) => {
             if (event.key === 'ArrowLeft') navigatePhoto(-1)
             if (event.key === 'ArrowRight') navigatePhoto(1)
@@ -837,7 +838,7 @@ export default function EventLightbox({
 
       <Dialog
         open={downloadDialogOpen}
-        disablePointerDismissal={downloadStatus === 'preparing'}
+        dismissible={downloadStatus !== 'preparing'}
         onOpenChange={(nextOpen, details) => {
           if (!nextOpen && downloadStatus === 'preparing') {
             details.cancel()

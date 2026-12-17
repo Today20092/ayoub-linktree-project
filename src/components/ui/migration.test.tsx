@@ -53,8 +53,11 @@ test('checkbox retains its label association and disabled checked form value', (
     </>,
   )
   assert.match(html, /<label[^>]*for="consent"/)
-  assert.match(html, /<input[^>]*id="consent"/)
+  assert.match(html, /<button[^>]*id="consent"[^>]*role="checkbox"/)
   assert.match(html, /aria-checked="true"/)
   assert.match(html, /data-disabled/)
-  assert.match(html, /type="checkbox"/)
+  assert.match(
+    html,
+    /<input[^>]*type="checkbox"[^>]*disabled[^>]*name="consent"[^>]*checked/,
+  )
 })

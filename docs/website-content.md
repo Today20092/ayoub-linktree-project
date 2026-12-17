@@ -65,12 +65,7 @@ The portfolio was migrated from a TypeScript array to content collections. Keep 
 Gallery sort and layout controls use Cnippet's `@cnippet/toggle-group` and
 `@cnippet/toggle`, retrieved through the shadcn CLI on November 7, 2026 from
 `https://ui.cnippet.dev/r/{name}.json`. Cnippet identifies its collection as
-[MIT licensed](https://ui.cnippet.dev/). The Cnippet controls are used in
-`GalleryPreferences.tsx`. Shared interactive primitives now use Base UI, and
-`components.json` selects `base-rhea` for future shadcn additions. The registry's
-existing separator was skipped during the initial Cnippet installation and
-subsequently migrated with the shared primitives. Migration behavior and checks
-are recorded in [the project migration report](../.migration/project.md).
+[MIT licensed](https://ui.cnippet.dev/). The original gallery controls have since been migrated to UI SDK with the other shared primitives. Use the `ui-sdk-rhea` style in `components.json` for new shadcn components. Keep `@layer ui-sdk` before the Tailwind imports in `src/styles.css` and use the local `@/lib/utils` helper for class merging.
 Local adaptations use the site's semantic colors, 44px control heights, and
 the existing gallery events for remembered layout and asynchronous ordering.
 

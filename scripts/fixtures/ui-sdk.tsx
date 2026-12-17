@@ -23,7 +23,17 @@ import {
 } from '../../src/components/ui/dropdown-menu'
 import { Progress } from '../../src/components/ui/progress'
 
+import { Calendar } from '../../src/components/ui/calendar'
+import {
+  Dialog,
+  DialogTrigger,
+  DialogContent,
+  DialogTitle,
+} from '../../src/components/ui/dialog'
+import { Toaster, toast } from '../../src/components/ui/toast'
+
 function Fixture() {
+  const [date, setDate] = React.useState('2026-11-10')
   const [submitted, setSubmitted] = React.useState(false)
   const [checked, setChecked] = React.useState(false)
   const [pinned, setPinned] = React.useState(false)
@@ -47,7 +57,7 @@ function Fixture() {
         <Checkbox
           id="fixture-checkbox"
           checked={checked}
-          onCheckedChange={setChecked}
+          onCheckedChange={(value) => setChecked(value === true)}
         />
       </div>
       <Accordion>
@@ -90,6 +100,21 @@ function Fixture() {
         </DropdownMenuContent>
       </DropdownMenu>
       <Progress value={37} aria-label="Fixture progress" />
+      <Dialog>
+        <DialogTrigger render={<Button />}>Choose date</DialogTrigger>
+        <DialogContent>
+          <DialogTitle>Event date</DialogTitle>
+          <Calendar
+            captionLayout="dropdown"
+            value={date}
+            onValueChange={(value) => {
+              if (typeof value === 'string') setDate(value)
+            }}
+          />
+          <Button onClick={() => toast.success(date)}>Show date</Button>
+        </DialogContent>
+      </Dialog>
+      <Toaster />
     </main>
   )
 }
