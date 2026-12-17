@@ -24,9 +24,7 @@ const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${longitude
   class="border-border mx-auto max-w-4xl border-t py-8 sm:py-10"
   aria-labelledby="location-title"
 >
-  <div
-    class="bg-muted/35 ring-border/70 grid overflow-hidden ring-1 md:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]"
-  >
+  <div class="bg-muted/35 ring-border/70 grid overflow-hidden ring-1 md:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
     <div class="bg-muted relative min-h-72 overflow-hidden md:min-h-80">
       <iframe
         title={`Map showing ${title}`}
@@ -39,9 +37,7 @@ const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${longitude
       </iframe>
     </div>
 
-    <div
-      class="bg-card/85 flex flex-col justify-between gap-10 px-6 py-8 sm:px-8 sm:py-10"
-    >
+    <div class="bg-card/85 flex flex-col justify-between gap-10 px-6 py-8 sm:px-8 sm:py-10">
       <div>
         <div class="text-link mb-5 flex items-center gap-2">
           <MapPin className="size-4" aria-hidden="true" />
@@ -55,17 +51,13 @@ const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${longitude
         >
           {title}
         </h2>
-        <address
-          class="text-foreground mt-5 max-w-[28ch] text-lg leading-7 font-medium not-italic"
-        >
+        <address class="text-foreground mt-5 max-w-[28ch] text-lg leading-7 font-medium not-italic">
           <span class="block">{streetAddress}</span>
-          {
-            locality && (
-              <span class="text-muted-foreground mt-1 block text-base font-normal">
-                {locality}
-              </span>
-            )
-          }
+          {locality && (
+            <span class="text-muted-foreground mt-1 block text-base font-normal">
+              {locality}
+            </span>
+          )}
         </address>
         <p class="text-muted-foreground mt-5 text-xs leading-5">
           <span class="block font-semibold tracking-wider uppercase">
@@ -83,8 +75,7 @@ const mapSrc = `https://www.openstreetmap.org/export/embed.html?bbox=${longitude
         class={buttonVariants({
           variant: 'outline',
           size: 'lg',
-          className:
-            'h-10 w-fit rounded-none px-4 font-semibold shadow-none',
+          className: 'h-10 w-fit rounded-none px-4 font-semibold shadow-none',
         })}
       >
         Open in Google Maps

@@ -11,6 +11,3 @@ pnpm-lock.yaml
 android/.gradle/
 android/**/build/
 android/gradlew.bat
-
-# prettier-plugin-astro 0.14.1 is non-idempotent on this component.
-src/components/PortfolioLocation.astro
