@@ -1,6 +1,8 @@
 ---
 import '../styles.css'
 
+import { ArrowRight, Mail, IdCard } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageContainer from '../components/layout/PageContainer.astro'
 import PageHeader from '../components/layout/PageHeader.astro'
@@ -29,54 +31,84 @@ const canonicalUrl = new URL('/contact/', Astro.site).toString()
 >
   <PageContainer>
     <PageHeader
-      eyebrow="Contact"
+      eyebrow="Project inquiries"
       title="Let’s talk about your project"
-      data-reveal="up"
     >
       <Fragment slot="lead">
-        Tell me what you’re planning, where it will happen and when you need it.
-        I work in video, photography, podcasts and software.
+        Tell me what you have in mind, where it’s happening and when you need
+        it. I’ll reply with ideas and a quote.
       </Fragment>
-      <p class="mt-4 leading-7">
-        <a class="link" href="/services/podcast-production/#estimate">
-          Estimate my podcast
-        </a>
-        <br />
-        Planning an event?{' '}
-        <a class="link-quiet font-bold" href={eventPortraitPath}>
-          See starting prices and send an inquiry
-        </a>
-      </p>
     </PageHeader>
-    <address class="mt-10 not-italic" data-reveal="up">
-      <ul class="grid gap-4 sm:grid-cols-2">
-        <li class="border-border rounded-xl border p-5">
-          <a class="link-quiet font-bold" href={`mailto:${inquiryEmail}`}>
-            Email Ayoub
-          </a>
-          <p class="text-muted-foreground mt-2 text-sm leading-6">
-            {inquiryEmail}
-          </p>
-        </li>
-        <li class="border-border rounded-xl border p-5">
-          <a class="link-quiet font-bold" href="/AyoubA-Contact-Card.vcf">
-            Save contact card
-          </a>
-          <p class="text-muted-foreground mt-2 text-sm leading-6">
-            Tampa, Florida
-          </p>
-        </li>
-      </ul>
+    <address class="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3 not-italic">
+      <a
+        class={buttonVariants({
+          size: 'lg',
+          className: 'min-h-12 rounded-sm px-5 text-base',
+        })}
+        href={'mailto:' + inquiryEmail}
+      >
+        <Mail aria-hidden="true" />
+        Email Ayoub
+      </a>
+      <span class="text-muted-foreground select-all">{inquiryEmail}</span>
     </address>
-    <p class="text-muted-foreground mt-6 leading-7">
-      <a class="link" href="/connect/">
-        Find my social profiles
+    <section class="mt-12 sm:mt-16" aria-labelledby="pricing-heading">
+      <h2 id="pricing-heading" class="text-xl font-semibold tracking-tight">
+        Explore pricing
+      </h2>
+      <ul class="mt-4 border-y border-border divide-y divide-border">
+        {[
+          {
+            href: '/services/podcast-production/#estimate',
+            name: 'Podcast production',
+            action: 'Estimate monthly cost',
+          },
+          {
+            href: eventPortraitPath,
+            name: 'Event photography',
+            action: 'See rates and request coverage',
+          },
+        ].map(({ href, name, action }) => (
+          <li>
+            <a
+              href={href}
+              class="group flex items-center justify-between gap-4 py-5 focus-visible:ring-2 focus-visible:ring-ring"
+            >
+              <span class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
+                <span class="font-medium">{name}</span>
+                <span class="text-link text-sm group-hover:underline underline-offset-4">
+                  {action}
+                </span>
+              </span>
+              <ArrowRight className="size-5 text-link" aria-hidden="true" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+    <nav
+      aria-label="Personal links"
+      class="mt-6 flex flex-wrap items-center gap-x-4 sm:gap-x-6 text-sm text-muted-foreground"
+    >
+      <a
+        class="inline-flex min-h-11 items-center gap-2 hover:text-foreground hover:underline underline-offset-4"
+        href="/AyoubA-Contact-Card.vcf"
+      >
+        <IdCard className="size-4" aria-hidden="true" />
+        Save contact
       </a>
-      or learn
-      <a href="/about/" class="link">
-        about Ayoub's background and media work
+      <a
+        class="inline-flex min-h-11 items-center hover:text-foreground hover:underline underline-offset-4"
+        href="/connect/"
+      >
+        Socials
       </a>
-      before planning your project.
-    </p>
+      <a
+        class="inline-flex min-h-11 items-center hover:text-foreground hover:underline underline-offset-4"
+        href="/about/"
+      >
+        About me
+      </a>
+    </nav>
   </PageContainer>
 </BaseLayout>

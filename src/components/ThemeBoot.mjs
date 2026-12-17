@@ -1,6 +1,6 @@
 export const themeScript = `;(() => {
   const key = 'theme'
-  const colors = { light: '#ffffff', dark: '#080f13' } // design-system-allow: browser theme-color metadata requires literal colors
+  const colors = { light: '#ffffff', dark: '#101216' } // design-system-allow: browser theme-color metadata requires literal colors
   const media = window.matchMedia('(prefers-color-scheme: dark)')
   const root = document.documentElement
   let transientPreference

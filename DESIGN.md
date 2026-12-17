@@ -10,9 +10,9 @@ A cinematic personal portfolio. Pair a widescreen interview still with real soft
 
 Source: `src/styles.css` (shadcn tokens, OKLCH).
 
-- Ground: `--background` white (light) / cool near-black (dark).
+- Ground: `--background` white (light) / charcoal (dark).
 - Ink: `--foreground`; secondary text `--muted-foreground` only. Do not use grey text on photos.
-- Accent: `--primary` seafoam `oklch(0.82 0.08 182)`. Use it for the primary action and inline links only. Never use it for a decorative fill or section background.
+- Accent: `--primary` deep teal in light mode and seafoam in dark mode. Use it for the primary action and inline links only. Never use it for a decorative fill or section background.
 - Status and overlays: colour tokens live in `src/tokens.css` and are listed in [the design system](docs/design-system.md). Use `--success` for confirmations (a check icon, not a fill) and `--scrim` / `--scrim-foreground` for scrims and controls over photo or video (black in both themes on purpose; e.g. `bg-scrim/80`). Never write `text-seafoam-*`, `bg-black`, `text-white`, or raw `rgb()`/hex in components; `pnpm run check:design-system` enforces this.
 - Surfaces: `--muted` for quiet rows and selected-state fills. `--border` for hairlines.
 - Radius: `--radius` 0.5rem. Photos use `rounded-2xl` (`rounded-sm` for the editorial photos on the event photography page); controls use `rounded-xl`.
@@ -20,7 +20,7 @@ Source: `src/styles.css` (shadcn tokens, OKLCH).
 ## Type
 
 - Two heading roles, each defined once in `src/styles.css` or a layout module:
-  - Page headings (`PageHeader`, portfolio, prose): `font-heading` (Plus Jakarta Sans), `font-extrabold`, `tracking-tight`, `text-balance`. The homepage uses a medium two-line headline.
+  - PageHeader uses semibold type and 1.12 line height. Portfolio and prose headings use `font-heading` (Plus Jakarta Sans), `font-extrabold`, `tracking-tight`, `text-balance`. The homepage uses a medium two-line headline.
   - Marketing display headings (service pages, via `display-hero` for the h1 and `ServiceSection` for h2): Plus Jakarta Sans medium with tight tracking, plus an optional italic accent line written as `<em>` inside the heading. Never restyle headings or `em` in page CSS.
 - Eyebrow labels: the `eyebrow` utility (`text-xs`, semibold, tracked, uppercase, muted). Add the margin at the call site.
 - Body and UI: `font-sans` (Plus Jakarta Sans). It is the incumbent face; keep it.
