@@ -34,10 +34,14 @@ const canonicalUrl = new URL('/contact/', Astro.site).toString()
       data-reveal="up"
     >
       <Fragment slot="lead">
-        Reach Ayoub Abedrabbo for photography, video, podcast production, and
-        other digital media work in the Tampa area.
+        Tell me what you’re planning, where it will happen and when you need it.
+        I work in video, photography, podcasts and software.
       </Fragment>
       <p class="mt-4 leading-7">
+        <a class="link" href="/services/podcast-production/#estimate">
+          Estimate my podcast
+        </a>
+        <br />
         Planning an event?{' '}
         <a class="link-quiet font-bold" href={eventPortraitPath}>
           See starting prices and send an inquiry
@@ -65,7 +69,10 @@ const canonicalUrl = new URL('/contact/', Astro.site).toString()
       </ul>
     </address>
     <p class="text-muted-foreground mt-6 leading-7">
-      Learn
+      <a class="link" href="/connect/">
+        Find my social profiles
+      </a>
+      or learn
       <a href="/about/" class="link">
         about Ayoub's background and media work
       </a>

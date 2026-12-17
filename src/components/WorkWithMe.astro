@@ -26,6 +26,7 @@ const { class: className } = Astro.props
     Tell me what you want to film, photograph, record, or build. I’ll reply with
     ideas and a quote.
   </p>
+  <slot />
   <div class="mt-6 flex flex-wrap items-center gap-3">
     <a
       href="/contact/"
@@ -34,11 +35,11 @@ const { class: className } = Astro.props
         'min-h-12 rounded-sm px-5 text-base font-bold',
       )}
     >
-      Get a quote
+      Contact Ayoub
       <ArrowRight data-icon="inline-end" aria-hidden="true" />
     </a>
     <a
-      href="/services/"
+      href="/services/?view=all"
       class={cn(
         buttonVariants({ variant: 'outline', size: 'lg' }),
         'min-h-12 rounded-sm px-5 text-base font-bold',

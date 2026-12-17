@@ -1,174 +1,120 @@
 ---
-import { ArrowRight, IdCard, MessageSquareText, Share2 } from 'lucide-react'
-
-import { buttonVariants } from '@/components/ui/button'
-import type { ActionLink } from '@/lib/site-config'
-import { cn } from '@/lib/utils'
-
-type Props = {
+import { Image } from 'astro:assets'
+import face from '@/assets/client-work/ya-hala-the-joe-show/youssef-hussein-close-up.jpg'
+import site from '@/assets/technical-work/yahala-site.png'
+import waft from '@/assets/technical-work/waft-site.png'
+import ShareSite from '@/components/ShareSite.astro'
+import { simpleIconBody } from '@/lib/simple-icons'
+import type { ActionLink, SocialLink } from '@/lib/site-config'
+interface Props {
+  shareUrl: string
   shareTitle: string
   shareText: string
-  shareUrl: string
   primaryLinks: ActionLink[]
+  socialLinks: SocialLink[]
 }
-
-const { shareTitle, shareText, shareUrl, primaryLinks } = Astro.props
+const { primaryLinks, socialLinks, ...share } = Astro.props
+const work = [
+  {
+    src: face,
+    name: 'Ya Hala USA × Joe Show',
+    role: 'Podcast production',
+    url: '/portfolio/ya-hala-the-joe-show/',
+  },
+  {
+    src: site,
+    name: 'Ya Hala USA',
+    role: 'Website',
+    url: '/portfolio/ya-hala/',
+  },
+  { src: waft, name: 'Waft', role: 'Software', url: 'https://usewaft.app' },
+]
 ---
 
-<header class="border-border border-b pb-8 lg:pb-12">
-  <div class="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-start lg:gap-12">
-    <div class="min-w-0 lg:col-span-7" data-reveal="fade">
-      <div class="flex flex-wrap items-start justify-between gap-3">
-        <h1 class="font-heading text-foreground min-w-0 text-2xl leading-tight font-extrabold wrap-break-word sm:text-4xl">
-          Ayoub Abedrabbo
-        </h1>
-        <div class="flex shrink-0 flex-col items-end">
-          <button
-            id="share-site"
-            type="button"
-            data-share-title={shareTitle}
-            data-share-text={shareText}
-            data-share-url={shareUrl}
-            class={cn(
-              buttonVariants({ variant: 'ghost', size: 'lg' }),
-              'min-h-11 rounded-sm px-3 text-sm font-bold',
-            )}
-          >
-            <Share2 data-icon="inline-start" aria-hidden="true" />
-            <span>Share</span>
-          </button>
-          <span
-            id="share-status"
-            class="text-muted-foreground mt-1 min-h-4 text-xs"
-            aria-live="polite"
-          ></span>
-        </div>
-      </div>
-      <p class="text-foreground mt-3 max-w-xl text-base leading-7 sm:text-lg sm:leading-8">
-        I’m based in Tampa. I{' '}
-        <a href="/services/podcast-production/" class="link">
-          produce podcasts
-        </a>{' '}
-        from the first recording through publishing. I also film, photograph
-        events and build websites and custom apps for businesses, schools and
-        community groups.{' '}
-        <a href="/about/" class="link">
-          More about my background.
-        </a>
-      </p>
-      <nav
-        aria-label="Explore my website"
-        class="mt-4 flex flex-wrap gap-x-5 gap-y-1"
-      >
-        <a
-          href="#portfolio"
-          class="link-quiet text-foreground inline-flex min-h-11 items-center text-sm font-bold"
-        >
-          Selected work
-        </a>
-        <a
-          href="#technical-work"
-          class="link-quiet text-foreground inline-flex min-h-11 items-center text-sm font-bold"
-        >
-          Websites & apps
-        </a>
-        <a
-          href="#elsewhere"
-          class="link-quiet text-foreground inline-flex min-h-11 items-center text-sm font-bold"
-        >
-          Channels & social
-        </a>
-      </nav>
-    </div>
-
-    <nav
-      id="contact"
-      class="scroll-mt-20 lg:col-span-5"
-      aria-label="Work with me"
-      data-reveal="up"
-      style="--reveal-delay: 140ms"
-    >
-      <h2 class="font-heading text-foreground text-xl font-extrabold">
-        Work with me
-      </h2>
-      <p class="text-muted-foreground mt-1 text-sm leading-5">
-        Video, photos, podcasts, and websites. Tell me about your project.
-      </p>
+<header>
+  <p class="text-link font-medium text-sm mt-2 mb-3">Tampa, Florida</p>
+  <h1 class="text-[clamp(1.75rem,6.1vw,5.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
+    I film conversations.
+    <br />I build software.
+  </h1>
+  <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-[3fr_2fr] md:mt-9">
+    {work.map(({ src, name, role, url }, i) => (
       <a
-        href="/contact/"
-        class={cn(
-          buttonVariants({ size: 'lg' }),
-          'focus-visible:ring-offset-background mt-3 h-auto min-h-12 w-full justify-between gap-3 rounded-sm px-3 py-2.5 text-base leading-5 font-bold focus-visible:ring-offset-2',
-        )}
+        href={url}
+        class:list={[
+          'group flex flex-col gap-2 min-w-0',
+          i === 0 && 'col-span-2 md:col-span-1 md:row-span-2',
+        ]}
       >
-        Get a quote
-        <ArrowRight data-icon="inline-end" aria-hidden="true" />
+        <div
+          class:list={[
+            'relative overflow-hidden',
+            i === 0 ? 'aspect-video md:aspect-auto md:flex-1' : 'aspect-[1.9]',
+          ]}
+        >
+          <Image
+            src={src}
+            alt=""
+            widths={i === 0 ? [480, 800, 1200, 1800] : [240, 480, 720, 1080]}
+            sizes={
+              i === 0
+                ? '(min-width: 768px) 58vw, 100vw'
+                : '(min-width: 768px) 39vw, 48vw'
+            }
+            loading="eager"
+            fetchpriority={i === 0 ? 'high' : 'auto'}
+            class="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+          />
+        </div>
+        <span class="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-semibold sm:text-base">
+          {name}
+          <span class="text-link text-xs sm:text-sm font-normal">
+            {role}
+            {url.startsWith('https:') ? ' ↗' : ''}
+          </span>
+        </span>
       </a>
-      <p class="text-muted-foreground mt-5 text-sm leading-5">
-        Met me in person? Save my contact, then text me your name.
-      </p>
-      <ol class="mt-3 flex w-full flex-col gap-3">
-        {primaryLinks.map((link, index) => (
-          <li>
-            <a
-              href={link.url}
-              class={cn(
-                buttonVariants({
-                  variant: 'outline',
-                  size: 'lg',
-                }),
-                'focus-visible:ring-offset-background h-auto min-h-12 w-full justify-start gap-3 rounded-sm px-3 py-2.5 text-base leading-5 font-bold whitespace-normal focus-visible:ring-offset-2',
-              )}
-            >
-              {link.id === 'contact' ? (
-                <IdCard data-icon="inline-start" aria-hidden="true" />
-              ) : (
-                <MessageSquareText
-                  data-icon="inline-start"
-                  aria-hidden="true"
-                />
-              )}
-              <span class="min-w-0">{link.label}</span>
-            </a>
-            <p class="text-muted-foreground mt-1 px-3 text-xs leading-5">
-              {index === 0
-                ? 'Phone, email, and website.'
-                : 'So I can save your number too.'}
-            </p>
-          </li>
-        ))}
-      </ol>
-    </nav>
+    ))}
   </div>
+  <nav
+    id="contact"
+    aria-label="Connect with Ayoub"
+    class="border-y border-border mt-7 flex flex-wrap items-center gap-x-5 py-3 text-sm"
+  >
+    <a href="/contact/" class="link font-bold">
+      Project inquiries
+    </a>
+    {primaryLinks.map((link) => (
+      <a class="link-quiet inline-flex items-center min-h-11" href={link.url}>
+        {link.id === 'contact' ? 'Save contact card' : 'Text me'}
+      </a>
+    ))}
+    <div class="flex items-center sm:ml-auto">
+      {socialLinks
+        .filter(
+          (link) =>
+            ['instagram', 'github', 'linkedin'].includes(link.id) &&
+            simpleIconBody(link.icon),
+        )
+        .map((link) => (
+          <a
+            href={link.url}
+            aria-label={link.label}
+            title={link.label}
+            class="size-11 inline-grid place-items-center hover:text-link"
+          >
+            <svg
+              aria-hidden="true"
+              class="size-5"
+              viewBox="0 0 24 24"
+              set:html={simpleIconBody(link.icon)}
+            />
+          </a>
+        ))}
+    </div>
+    <a href="#elsewhere" class="link-quiet inline-flex items-center min-h-11">
+      All channels
+    </a>
+    <ShareSite {...share} />
+  </nav>
 </header>
-
-<script>
-  const shareButton = document.querySelector<HTMLButtonElement>('#share-site')
-  const shareStatus = document.querySelector<HTMLElement>('#share-status')
-
-  shareButton?.addEventListener('click', async () => {
-    const shareData = {
-      title: shareButton.dataset.shareTitle ?? document.title,
-      text: shareButton.dataset.shareText ?? '',
-      url: shareButton.dataset.shareUrl ?? window.location.href,
-    }
-
-    shareStatus?.replaceChildren()
-
-    if (navigator.share) {
-      try {
-        await navigator.share(shareData)
-        return
-      } catch (error) {
-        if (error instanceof DOMException && error.name === 'AbortError') return
-      }
-    }
-
-    try {
-      await navigator.clipboard.writeText(shareData.url)
-      shareStatus?.append('Link copied.')
-    } catch {
-      shareStatus?.append('Share ayoubabed.xyz')
-    }
-  })
-</script>

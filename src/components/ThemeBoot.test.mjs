@@ -86,13 +86,16 @@ test('boot applies stored theme before paint and keeps reveal ready', () => {
   assert.equal(app.root.dataset.revealReady, 'true')
   assert.deepEqual(
     app.metas.map((meta) => meta.content),
-    ['#1c1917', '#1c1917'],
+    ['#080f13', '#080f13'],
   )
   assert.equal(app.buttons[2]['aria-pressed'], 'true')
 })
 
 test('system follows changes, explicit choices persist, and storage events sync', () => {
   const app = boot()
+  assert.equal(app.root.dataset.themePreference, 'dark')
+  app.click('system')
+  assert.equal(app.classes.has('dark'), false)
   app.media.matches = true
   app.listeners.media()
   assert.equal(app.classes.has('dark'), true)
@@ -106,7 +109,7 @@ test('system follows changes, explicit choices persist, and storage events sync'
   assert.equal(app.classes.has('dark'), true)
   assert.deepEqual(
     app.metas.map((meta) => meta.content),
-    ['#ffffff', '#1c1917'],
+    ['#ffffff', '#080f13'],
   )
 })
 

@@ -4,8 +4,6 @@ import '../styles.css'
 // Host-based middleware routes the payments subdomain before rendering this page.
 export const prerender = false
 
-import { getImage } from 'astro:assets'
-
 import MotionPreview from '../components/MotionPreview.astro'
 import TechnicalWork from '../components/TechnicalWork.astro'
 import WorkWithMe from '../components/WorkWithMe.astro'
@@ -63,24 +61,6 @@ const featuredProjects = featuredSlugs.flatMap(
   (slug) => portfolioProjects.find((project) => project.slug === slug) ?? [],
 )
 
-const firstProject = featuredProjects[0]
-const firstPreview = firstProject
-  ? await getImage({
-      src: firstProject.thumbnail,
-      width: Math.min(firstProject.imageWidth, 960),
-      height: Math.round(
-        (firstProject.imageHeight * Math.min(firstProject.imageWidth, 960)) /
-          firstProject.imageWidth,
-      ),
-      widths: [480, 720, 960],
-      sizes: '(min-width: 1280px) 30vw, (min-width: 768px) 48vw, 100vw',
-      layout: 'constrained',
-      fit: 'cover',
-      position: 'center',
-      quality: 80,
-    })
-  : undefined
-
 const structuredData = {
   '@context': 'https://schema.org',
   '@type': 'ProfilePage',
@@ -124,18 +104,6 @@ const structuredData = {
   structuredData={structuredData}
   activeNav="home"
 >
-  {firstPreview && (
-    <link
-      slot="head"
-      rel="preload"
-      as="image"
-      href={firstPreview.src}
-      imagesrcset={firstPreview.srcSet.attribute}
-      imagesizes={firstPreview.attributes.sizes}
-      media="(min-width: 768px)"
-      fetchpriority="high"
-    />
-  )}
   <main
     id="main-content"
     data-motion-home
@@ -147,14 +115,44 @@ const structuredData = {
       shareText={shareText}
       shareUrl={canonicalUrl}
       primaryLinks={primaryLinks}
+      socialLinks={socialLinks}
     />
     <HomeWork
       projects={featuredProjects}
       totalCount={portfolioProjects.length}
     />
+    <WorkWithMe>
+      <nav
+        aria-label="Services"
+        class="mt-5 flex flex-wrap gap-x-6 text-sm font-semibold"
+      >
+        {[
+          ['podcast-production', 'Podcasts'],
+          ['event-portraits', 'Event photography'],
+          ['video-production', 'Video production'],
+          ['web-development', 'Websites & apps'],
+        ].map(([slug, label]) => (
+          <a
+            class="link inline-flex min-h-11 items-center"
+            href={'/services/' + slug + '/'}
+          >
+            {label}
+          </a>
+        ))}
+      </nav>
+    </WorkWithMe>
     <TechnicalWork />
     <HomeElsewhere channels={youtubeChannels} socialLinks={socialLinks} />
-    <WorkWithMe />
+    <section class="mt-12 border-t border-border pt-8">
+      <h2 class="text-3xl font-bold">About me</h2>
+      <p class="mt-4 max-w-prose leading-7">
+        I’m Ayoub Abedrabbo. I produce podcasts, photograph events and build
+        websites and apps for businesses, schools and community groups in Tampa.
+        <a class="link" href="/about/">
+          More about my background
+        </a>
+      </p>
+    </section>
     <HomeSupport currentYear={currentYear} />
   </main>
 </BaseLayout>
