@@ -141,7 +141,7 @@ const stats = [
         </div>
         <div class="mt-6 flex flex-wrap gap-2">
           <Badge variant="secondary">
-            From{formatUsd(headlineStartingPrice(podcastOffer))}/ episode
+            {`From ${formatUsd(headlineStartingPrice(podcastOffer))} per episode`}
           </Badge>
           <Badge variant="secondary">Travel within 30 miles included</Badge>
           <Badge variant="secondary">Next-day delivery available</Badge>
@@ -197,7 +197,8 @@ const stats = [
 
     <ServiceSection titleId="graphics-title" eyebrow="02 / Motion graphics">
       <Fragment slot="title">
-        Show what you’re<em>talking about.</em>
+        {'Show what you’re '}
+        <em>talking about.</em>
       </Fragment>
       <p slot="lead">
         A diagram can make a complicated process clear. A translation can bring
@@ -266,7 +267,7 @@ const stats = [
         />
         <figcaption class="text-muted-foreground mt-3 text-sm leading-6">
           Part of a real client report. Platform audiences overlap, and figures
-          from summaries or screenshots are labeled unverified.
+          from summaries or screenshots are labeled unverified.{' '}
           <a href={caseStudy} class="link font-medium">
             See the full case study
           </a>
