@@ -2,25 +2,25 @@
 
 :root {
   --palette-1: oklch(1 0 0);
-  --palette-2: oklch(0.163 0.015 234);
-  --palette-3: oklch(0.82 0.08 182);
+  --palette-2: oklch(0.181 0.009 255);
+  --palette-3: oklch(0.84 0.099 174);
   --palette-4: oklch(0.262 0.051 172.552);
-  --palette-5: oklch(0.52 0.12 162.48);
+  --palette-5: oklch(0.465 0.088 182);
   --palette-6: oklch(0.97 0.001 106.424);
-  --palette-7: oklch(0.216 0.016 228);
-  --palette-8: oklch(0.48 0.013 58.071);
+  --palette-7: oklch(0.226 0.011 251);
+  --palette-8: oklch(0.46 0.018 251);
   --palette-9: oklch(0.577 0.245 27.325);
-  --palette-10: oklch(0.923 0.003 48.717);
+  --palette-10: oklch(0.885 0.009 251);
   --palette-11: oklch(0.785 0.115 274.713);
   --palette-12: oklch(0.585 0.233 277.117);
   --palette-13: oklch(0.511 0.262 276.966);
   --palette-14: oklch(0.457 0.24 277.023);
   --palette-15: oklch(0.398 0.195 277.366);
-  --palette-16: oklch(0.985 0.001 106.423);
-  --palette-17: oklch(0.268 0.018 222);
-  --palette-18: oklch(0.78 0.014 220);
+  --palette-16: oklch(0.97 0.005 90);
+  --palette-17: oklch(0.28 0.014 251);
+  --palette-18: oklch(0.795 0.012 250);
   --palette-19: oklch(0.704 0.191 22.216);
-  --palette-20: oklch(1 0 0 / 10%);
+  --palette-20: oklch(1 0 0 / 16%);
   --palette-21: oklch(1 0 0 / 15%);
   --palette-black: #000000;
   --palette-white: #ffffff;
@@ -52,8 +52,8 @@
   --card-foreground: var(--palette-2);
   --popover: var(--palette-1);
   --popover-foreground: var(--palette-2);
-  --primary: var(--palette-3);
-  --primary-foreground: var(--palette-4);
+  --primary: var(--palette-5);
+  --primary-foreground: var(--palette-1);
   --link: var(--palette-5);
   --secondary: var(--palette-6);
   --secondary-foreground: var(--palette-7);

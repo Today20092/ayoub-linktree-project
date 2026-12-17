@@ -46,8 +46,7 @@ const ogImage = gallery.flyer?.src ?? gallery.featuredImageSrc
     title={`Share photos for ${eventTitle}`}
   >
     <Fragment slot="lead">
-      This upload link is assigned to{invite.guest_name}. Photos publish to the
-      gallery after upload.
+      {`This upload link is assigned to ${invite.guest_name}. Photos publish to the gallery after upload.`}
     </Fragment>
     <Fragment slot="details">
       {summary && <p class="text-muted-foreground mt-3 text-sm">{summary}</p>}

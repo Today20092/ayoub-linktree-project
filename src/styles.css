@@ -8,7 +8,7 @@
 
 /* The one text-link style. `link` is accent-coloured; `link-quiet` inherits the surrounding colour. */
 @utility link-quiet {
-  @apply focus-visible:ring-ring focus-visible:ring-offset-background rounded-sm underline underline-offset-4 outline-hidden focus-visible:ring-3 focus-visible:ring-offset-2;
+  @apply focus-visible:ring-ring focus-visible:ring-offset-background rounded-sm underline decoration-current/55 underline-offset-4 outline-hidden hover:decoration-current focus-visible:ring-3 focus-visible:ring-offset-2;
 }
 
 @utility link {
@@ -20,27 +20,27 @@
   @apply text-muted-foreground text-xs font-semibold tracking-[0.15em] uppercase;
 }
 
-/* Marketing display headings (service pages): sans medium, with an optional serif <em> accent line. */
+/* Marketing display headings (service pages): sans medium, with an optional italic <em> accent line. */
 @utility display-title {
   @apply font-sans font-medium text-balance;
   font-size: clamp(1.75rem, 3.1vw, 2.75rem);
-  letter-spacing: -0.05em;
+  letter-spacing: -0.035em;
   line-height: 1.15;
   & em {
     @apply font-heading block font-normal;
-    letter-spacing: -0.05em;
+    letter-spacing: -0.035em;
   }
 }
 
 @utility display-hero {
   @apply font-sans font-medium text-balance;
   font-size: clamp(2.5rem, 4.6vw, 4.5rem);
-  letter-spacing: -0.06em;
+  letter-spacing: -0.035em;
   line-height: 1.1;
   & em {
     @apply font-heading block font-normal;
     font-size: 0.8em;
-    letter-spacing: -0.055em;
+    letter-spacing: -0.035em;
   }
 }
 

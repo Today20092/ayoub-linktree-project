@@ -9,7 +9,7 @@ const { activeNav } = Astro.props as Props
 const linkClass = (isActive: boolean) => [
   'inline-flex min-h-11 items-center px-3 text-sm font-bold tracking-wide decoration-dotted transition-colors',
   isActive
-    ? 'text-foreground underline underline-offset-8 decoration-2 decoration-solid'
+    ? 'text-foreground underline decoration-primary underline-offset-8 decoration-2 decoration-solid'
     : 'text-muted-foreground hover:bg-accent hover:text-accent-foreground hover:decoration-solid',
 ]
 
