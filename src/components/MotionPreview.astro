@@ -1,6 +1,4 @@
 <script>
-  import gsap from 'gsap'
-  import { ScrollTrigger } from 'gsap/ScrollTrigger'
   import { initializeMotionExperiments } from '../scripts/motion-experiments'
 
   const mode =
@@ -22,94 +20,11 @@
       link.href = url.href
     }
   })
-
   initializeMotionExperiments(mode === 'gsap')
-  if (mode === 'gsap') {
-    gsap.registerPlugin(ScrollTrigger)
-    const main = document.querySelector<HTMLElement>('#main-content')!
-    const reveals = Array.from(
-      main.querySelectorAll<HTMLElement>('[data-reveal]'),
-    )
-    const introduction = reveals.filter(
-      (item) =>
-        item.closest('[data-motion-home] > header') && item.id !== 'contact',
-    )
-    reveals.forEach((item) => item.removeAttribute('data-reveal'))
-
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      const animations = new Map<Element, gsap.core.Animation>()
-      const defaults = { duration: 0.85, ease: 'power3.out' }
-      const entrance = { opacity: 0, y: 28, clearProps: 'opacity,transform' }
-      if (introduction.length) {
-        const intro = gsap
-          .timeline({ defaults })
-          .from(introduction, { ...entrance, stagger: 0.12 })
-        introduction.forEach((item) => animations.set(item, intro))
-      }
-      reveals.forEach((item) => {
-        if (
-          introduction.includes(item) ||
-          item.id === 'portfolio' ||
-          item.getAttribute('aria-labelledby') === 'comparison-title' ||
-          item.hasAttribute('data-comparison-panel')
-        )
-          return
-        const timeline = gsap.timeline({
-          defaults,
-          scrollTrigger: { trigger: item, start: 'top 92%', once: true },
-        })
-        const photo = item.matches('#portfolio article')
-          ? item.querySelector('img')
-          : null
-        if (photo) {
-          timeline
-            .from(photo, {
-              clipPath: 'inset(0% 0% 100% 0%)',
-              duration: 1.1,
-              clearProps: 'clipPath',
-            })
-            .from(
-              item.querySelector('a > span'),
-              { ...entrance, y: 14, duration: 0.6 },
-              '-=0.45',
-            )
-        } else if (item.hasAttribute('data-motion-hero')) {
-          timeline.from(item, {
-            clipPath: 'inset(0% 0% 100% 0%)',
-            duration: 1.1,
-            clearProps: 'clipPath',
-          })
-        } else if (item.id === 'contact') {
-          timeline.from(item.querySelectorAll(':scope > p, li'), {
-            ...entrance,
-            y: 18,
-            stagger: 0.12,
-          })
-        } else if (item.hasAttribute('data-motion-group')) {
-          timeline.from(Array.from(item.children), {
-            ...entrance,
-            stagger: 0.1,
-          })
-        } else {
-          timeline.from(item, entrance)
-        }
-        animations.set(item, timeline)
-      })
-      const revealFocus = (event: FocusEvent) => {
-        // Pointer focus must not move a button between pointerdown and click.
-        if (
-          !(event.target instanceof HTMLElement) ||
-          !event.target.matches(':focus-visible')
-        )
-          return
-        animations.forEach((animation, element) => {
-          if (element.contains(event.target as Node)) animation.progress(1)
-        })
-      }
-      main.addEventListener('focusin', revealFocus)
-      return () => main.removeEventListener('focusin', revealFocus)
-    })
-  }
+  // These pages use local motion instead of the layout's section reveals.
+  document
+    .querySelectorAll('#main-content [data-reveal]')
+    .forEach((item) => item.removeAttribute('data-reveal'))
 </script>
 
 <style is:global>
@@ -122,21 +37,162 @@
   [data-comparison-panel][hidden] {
     display: none !important;
   }
-  @media (prefers-reduced-motion: reduce), (hover: none) {
-    html[data-motion='gsap'] #portfolio article img {
-      transform: none;
+
+  .viewfinder {
+    opacity: 0;
+    color: var(--scrim-foreground);
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @view-transition {
+      navigation: auto;
+    }
+
+    html[data-motion='gsap'] {
+      --arrive: cubic-bezier(0.16, 1, 0.3, 1);
+      --snap: var(--arrive);
+      @supports (transition-timing-function: linear(0, 1)) {
+        /* Near-critical spring with just 1.6% overshoot on release. */
+        --snap: linear(
+          0,
+          0.105,
+          0.316,
+          0.535,
+          0.716,
+          0.846,
+          0.931,
+          0.982,
+          1.007,
+          1.016,
+          1.014,
+          1.009,
+          1.004,
+          1
+        );
+      }
+
+      [data-motion-hero] {
+        view-transition-name: project-photo;
+      }
+      [data-motion-home] > header {
+        > h1,
+        > div > a,
+        > nav {
+          animation: compose 480ms var(--arrive) backwards;
+        }
+        > div > a:first-child {
+          animation-delay: 45ms;
+        }
+        > div > a:nth-child(2) {
+          animation-delay: 90ms;
+        }
+        > div > a:nth-child(3) {
+          animation-delay: 135ms;
+        }
+        > nav {
+          animation-delay: 160ms;
+        }
+        .viewfinder {
+          animation: focus-frame 760ms var(--arrive) both;
+        }
+        > div > a:first-child img {
+          animation: focus-shot 680ms var(--arrive);
+        }
+        > div > a img {
+          transition: scale 420ms var(--arrive);
+        }
+      }
+
+      #main-content
+        :is(
+          [data-filter],
+          #contact a,
+          #portfolio article a,
+          [data-motion-home] > header > div > a,
+          #contact svg,
+          #portfolio strong
+        ) {
+        transition:
+          scale 320ms var(--snap),
+          translate 320ms var(--snap),
+          color 140ms,
+          background-color 140ms;
+      }
+      #main-content :is(button, a):active {
+        scale: 0.98;
+        transition-duration: 100ms;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        [data-motion-home] > header > div > a:hover img {
+          scale: 1.025;
+        }
+        #contact a:hover svg {
+          translate: 0 -2px;
+        }
+        #portfolio article a:hover strong {
+          translate: 3px 0;
+        }
+      }
+
+      @supports (animation-timeline: view()) and (animation-range: entry) {
+        #portfolio article img {
+          animation: frame-project linear both;
+          animation-timeline: view();
+          animation-range: entry 0% entry 65%;
+        }
+        #portfolio article:focus-within img {
+          animation: none;
+        }
+      }
+    }
+    ::view-transition-group(root) {
+      animation-duration: 240ms;
+    }
+    ::view-transition-group(project-photo) {
+      animation-duration: 440ms;
+      animation-timing-function: cubic-bezier(0.22, 0.78, 0.23, 1);
+    }
+    ::view-transition-old(project-photo),
+    ::view-transition-new(project-photo) {
+      height: 100%;
+      object-fit: cover;
     }
   }
-  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-    html[data-motion='gsap'] #portfolio article strong {
-      transition: transform 300ms ease;
+  @keyframes compose {
+    from {
+      opacity: 0.72;
+      translate: 0 10px;
     }
-    html[data-motion='gsap']
-      #portfolio
-      article
-      a:is(:hover, :focus-visible)
-      strong {
-      transform: translateX(4px);
+  }
+  @keyframes focus-shot {
+    from {
+      transform: scale(1.045);
+    }
+  }
+  @keyframes focus-frame {
+    0% {
+      opacity: 0;
+      scale: 1.65;
+    }
+    28% {
+      opacity: 0.85;
+    }
+    60% {
+      opacity: 0.85;
+      scale: 1;
+    }
+    100% {
+      opacity: 0;
+      scale: 1;
+    }
+  }
+  @keyframes frame-project {
+    from {
+      clip-path: inset(4% 2%);
+    }
+    to {
+      clip-path: inset(0);
     }
   }
 </style>

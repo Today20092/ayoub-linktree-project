@@ -54,7 +54,7 @@ Use the installed shadcn primitives in `src/components/ui/`: `button` (`buttonVa
 
 ## Motion
 
-Keep motion minimal. Hover and focus transitions only, and they must respect `prefers-reduced-motion`. Persuade pages do not use scroll-jacking or walkthrough animation.
+Keep motion minimal. The homepage and portfolio allow a brief viewfinder entrance, a subtle scroll-linked crop on project images, shared photo transitions and spring feedback. Keep the work visible throughout. Respect `prefers-reduced-motion` and `?motion=off`. Persuade pages do not use scroll-jacking or walkthrough animation.
 
 ## Accessibility floor
 

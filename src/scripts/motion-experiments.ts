@@ -18,10 +18,6 @@ export function initializeMotionExperiments(enabled: boolean) {
     .forEach((button) => {
       button.addEventListener('click', () => {
         filtering?.progress(1)
-        ScrollTrigger.getAll().forEach((trigger) => {
-          if (cards.includes(trigger.trigger as HTMLElement))
-            trigger.animation?.progress(1)
-        })
         const state = enabled && !reduced.matches ? Flip.getState(cards) : null
         cards.forEach((card) => {
           card.hidden =
@@ -39,8 +35,8 @@ export function initializeMotionExperiments(enabled: boolean) {
           `${cards.filter((card) => !card.hidden).length} projects`
         if (state) {
           filtering = Flip.from(state, {
-            duration: 0.65,
-            ease: 'power2.inOut',
+            duration: 0.42,
+            ease: 'power3.out',
             scale: true,
             onEnter: (elements) =>
               gsap.fromTo(
@@ -164,117 +160,23 @@ export function initializeMotionExperiments(enabled: boolean) {
     })
   }
 
-  // Native navigation still works if session storage is unavailable.
-  const storageKey = 'portfolio-photo-transition'
-  try {
-    const raw = sessionStorage.getItem(storageKey)
-    sessionStorage.removeItem(storageKey)
-    const saved = raw ? JSON.parse(raw) : null
-    const hero = document.querySelector<HTMLElement>('[data-motion-hero]')
-    if (
-      enabled &&
-      !reduced.matches &&
-      hero &&
-      saved &&
-      saved.path === location.pathname &&
-      Date.now() - saved.time < 10000 &&
-      saved.viewport === innerWidth &&
-      [saved.x, saved.y, saved.width, saved.height].every(Number.isFinite) &&
-      saved.width > 0 &&
-      saved.height > 0 &&
-      /^https?:\/\//.test(saved.src)
-    ) {
-      hero.removeAttribute('data-reveal')
-      const bounds = hero.getBoundingClientRect()
-      const photo = document.createElement('div')
-      photo.setAttribute('aria-hidden', 'true')
-      photo.dataset.photoTransition = 'true'
-      Object.assign(photo.style, {
-        position: 'fixed',
-        zIndex: '100',
-        pointerEvents: 'none',
-        backgroundImage: `url(${JSON.stringify(saved.src)})`,
-        backgroundSize: 'cover',
-        backgroundPosition: 'center',
-      })
-      document.body.appendChild(photo)
-      const animation = gsap.fromTo(
-        photo,
-        {
-          left: saved.x,
-          top: saved.y,
-          width: saved.width,
-          height: saved.height,
-        },
-        {
-          left: bounds.x,
-          top: bounds.y,
-          width: bounds.width,
-          height: bounds.height,
-          duration: 0.7,
-          ease: 'power3.inOut',
-          onComplete: () => {
-            gsap.to(photo, {
-              opacity: 0,
-              duration: 0.2,
-              onComplete: () => photo.remove(),
-            })
-          },
-        },
-      )
-      addEventListener(
-        'pagehide',
-        () => {
-          animation.kill()
-          photo.remove()
-        },
-        { once: true },
-      )
-      reduced.addEventListener(
-        'change',
-        () => {
-          animation.kill()
-          photo.remove()
-        },
-        { once: true },
-      )
-    }
-  } catch {
-    /* Storage is optional; continue with the normal page entrance. */
-  }
-  cards.forEach((card) => {
-    card.querySelector('a')?.addEventListener('click', (event) => {
-      if (
-        !enabled ||
-        reduced.matches ||
-        event.button !== 0 ||
-        event.metaKey ||
-        event.ctrlKey ||
-        event.shiftKey ||
-        event.altKey
-      )
-        return
-      const image = card.querySelector('img')
-      if (!image) return
-      const rect = image.getBoundingClientRect()
-      try {
-        sessionStorage.setItem(
-          storageKey,
-          JSON.stringify({
-            path: new URL((event.currentTarget as HTMLAnchorElement).href)
-              .pathname,
-            src: image.currentSrc,
-            x: rect.x,
-            y: rect.y,
-            width: rect.width,
-            height: rect.height,
-            viewport: innerWidth,
-            time: Date.now(),
-          }),
-        )
-      } catch {
-        /* Do not delay navigation when storage is blocked. */
-      }
-    })
+  // Name only the departing photograph. Clear it on back/forward cache restore.
+  window.addEventListener('pageswap', (event) => {
+    const transition = event.viewTransition
+    if (!transition) return
+    if (!enabled || reduced.matches) return transition.skipTransition()
+    const destination = event.activation?.entry?.url
+    const image = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>(
+        '[data-project-filters] a, [data-motion-home] > header > div > a',
+      ),
+    )
+      .find((link) => link.href === destination)
+      ?.querySelector('img')
+    if (!image) return
+    image.style.viewTransitionName = 'project-photo'
+    transition.finished.finally(() =>
+      image.style.removeProperty('view-transition-name'),
+    )
   })
 }

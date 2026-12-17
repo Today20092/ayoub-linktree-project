@@ -63,8 +63,21 @@ const work = [
             }
             loading="eager"
             fetchpriority={i === 0 ? 'high' : 'auto'}
-            class="absolute inset-0 size-full object-cover motion-safe:transition-transform motion-safe:duration-500 motion-safe:group-hover:scale-105"
+            class="absolute inset-0 size-full object-cover"
           />
+          {i === 0 && (
+            <svg
+              aria-hidden="true"
+              class="viewfinder absolute inset-0 m-auto size-20 pointer-events-none"
+              viewBox="0 0 80 80"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="2"
+            >
+              <path d="M4 24V4H24 M56 4H76V24 M76 56V76H56 M24 76H4V56" />
+              <path d="M35 40H45 M40 35V45" />
+            </svg>
+          )}
         </div>
         <span class="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-semibold sm:text-base">
           {name}
