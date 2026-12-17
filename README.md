@@ -108,6 +108,9 @@ Follow [AGENTS.md](AGENTS.md) for deployment authorization. Android signing inst
 
 ## Documentation map
 
+- [Verification by feature](docs/agents/verification.md)
+- [Parallel work and preview ports](docs/agents/parallel-work.md)
+
 [Website analytics](docs/website-analytics.md) covers automatic Cloudflare injection, private-page exclusions, report access, and rollback.
 
 | When you need to…                                                  | Read                                                                          |

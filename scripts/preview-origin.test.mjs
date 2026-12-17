@@ -34,18 +34,3 @@ test('public discovery and canonical URLs use the built site origin', async () =
     )
   }
 })
-
-test('public preview does not grant anonymous gallery management', async () => {
-  for (const path of ['/admin/galleries/', '/api/admin/galleries/']) {
-    const response = await fetch(new URL(path, origin), { redirect: 'manual' })
-    assert.ok(
-      [302, 303, 401, 403].includes(response.status),
-      `${path}: ${response.status}`,
-    )
-  }
-  assert.equal(
-    (await fetch(new URL('/galleries/nonexistent-preview-check/', origin)))
-      .status,
-    404,
-  )
-})

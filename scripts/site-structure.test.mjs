@@ -1,4 +1,5 @@
 // Import direction from docs/site-structure.md.
+import { execFileSync } from 'node:child_process'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync } from 'node:fs'
 import { posix } from 'node:path'
@@ -97,5 +98,62 @@ test('src follows the import direction', () => {
       violations(file, readFileSync(posix.join(root, file), 'utf8')),
     ),
     [],
+  )
+})
+
+const paths = execFileSync(
+  'git',
+  ['ls-files', '--cached', '--others', '--exclude-standard', '-z'],
+  { encoding: 'utf8' },
+).split('\0')
+
+test('each test file belongs to verify or a named integration suite', () => {
+  const { scripts } = JSON.parse(readFileSync('package.json', 'utf8'))
+  const suites = [
+    'verify',
+    'test:rendered',
+    'test:worker',
+    'test:preview-access',
+    'test:pagination',
+    'test:images',
+  ]
+  const assigned = new Set()
+  for (const name of suites) {
+    const command = scripts[name]
+    assert.ok(command, 'Restore the missing script ' + name)
+    for (const match of command.matchAll(/pnpm run ([\w:-]+)/g)) {
+      if (!suites.includes(match[1])) suites.push(match[1])
+    }
+    for (const token of command.split(/\s+/)) assigned.add(token)
+  }
+  const missing = paths.filter(
+    (file) => /\.(test|spec)\.[cm]?[jt]sx?$/.test(file) && !assigned.has(file),
+  )
+  assert.deepEqual(
+    missing,
+    [],
+    'Add these tests to a suite run by verify or a documented integration suite in package.json',
+  )
+})
+
+test('templates use Astro Image for image tags', () => {
+  const violations = []
+  for (const file of paths) {
+    if (
+      !/^src\/.*\.(astro|mdx?|html|[jt]sx?)$/.test(file) ||
+      /\.(test|spec)\./.test(file)
+    )
+      continue
+    const source = readFileSync(file, 'utf8')
+    for (const match of source.matchAll(/<img(?=[\s/>])/gi)) {
+      violations.push(
+        file + ':' + source.slice(0, match.index).split('\n').length,
+      )
+    }
+  }
+  assert.deepEqual(
+    violations,
+    [],
+    'Replace raw img tags with Image from astro:assets',
   )
 })

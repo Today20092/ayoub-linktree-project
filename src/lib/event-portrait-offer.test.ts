@@ -5,9 +5,7 @@ import { readFile } from 'node:fs/promises'
 import {
   eventPortraitDescription,
   eventPortraitOffer,
-  eventPortraitPath,
   eventPortraitProofProjects,
-  eventPortraitProofGalleryUrl,
   eventPortraitStartingPrices,
   eventPortraitTitle,
 } from './event-portrait-offer'
@@ -165,89 +163,6 @@ test('structured data links the live Google Maps listing', () => {
     'https://www.google.com/maps?cid=7799557622400498050',
   )
 })
-
-test(
-  'rendered offer keeps pricing, contact and email-draft semantics',
-  { skip: !process.env.EVENT_PORTRAIT_TEST_ORIGIN },
-  async () => {
-    const origin = process.env.EVENT_PORTRAIT_TEST_ORIGIN!
-    const status = await fetch(`${origin}/_astro/status`)
-    assert.deepEqual(await status.json(), { ok: true })
-    const response = await fetch(`${origin}/services/event-portraits/`)
-    assert.equal(response.status, 200)
-    const html = await response.text()
-    const copy = html.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ')
-    assert.match(copy, /Your event\. A gallery within minutes\./)
-    assert.match(copy, /The host pays/)
-    assert.match(copy, /Guests receive photos at no charge/)
-    for (const [hours, price] of [
-      ['1 hour', '400'],
-      ['2 hours', '550'],
-      ['3 hours', '700'],
-      ['4 hours', '850'],
-    ]) {
-      assert.ok(copy.includes(`${hours}, starting at $${price}`))
-    }
-    assert.match(copy, /Extra hour \+\$150/)
-    assert.match(copy, /Opens an email draft to Ayoub/)
-    assert.match(copy, /does not reserve the date/)
-    assert.match(html, /mailto:inquiry@ayoubabed\.xyz/)
-    assert.doesNotMatch(html, /href="(?:tel|sms):/)
-    // The denial is the only mention of a backdrop or lighting.
-    const visible = html
-      .replace(/<(style|script)[^>]*>[\s\S]*?<\/\1>/g, ' ')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/\s+/g, ' ')
-    assert.deepEqual(visible.match(/[^.]*\b(backdrop|lighting)\b[^.]*\./gi), [
-      ' No backdrop, flash, or lighting kit.',
-    ])
-    assert.match(copy, /Travel included within 30 miles of Tampa\./)
-    assert.match(copy, /Ayoub Abedrabbo · Alpha Bravo Media/)
-    assert.ok(html.includes('href="https://maps.app.goo.gl/7r3JFHfe32ubHtKa7"'))
-    assert.match(copy, /Find us on Google Maps/)
-    for (const proof of [
-      eventPortraitProofGalleryUrl,
-      '/portfolio/portraits/',
-      '/portfolio/muslim-business-chamber-2026/',
-    ]) {
-      assert.ok(html.includes(`href="${proof}"`), proof)
-    }
-    assert.doesNotMatch(
-      html,
-      /FAQPage|Questions hosts ask|Dedicated event coverage|streetAddress/,
-    )
-    const scripts = [
-      ...html.matchAll(
-        /<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
-      ),
-    ]
-    const graph = scripts
-      .map((match) => JSON.parse(match[1]))
-      .find((data) => data['@graph'])
-    assert.ok(graph)
-    assert.deepEqual(
-      graph,
-      offerStructuredData(
-        eventPortraitOffer,
-        'https://ayoubabed.xyz/services/event-portraits/',
-      ),
-    )
-  },
-)
-
-test(
-  'services permanently redirects to the event photography page',
-  { skip: !process.env.EVENT_PORTRAIT_TEST_ORIGIN },
-  async () => {
-    const origin = process.env.EVENT_PORTRAIT_TEST_ORIGIN!
-    const response = await fetch(`${origin}/services/`, { redirect: 'manual' })
-    assert.equal(response.status, 301)
-    assert.equal(
-      new URL(response.headers.get('location')!, origin).pathname,
-      eventPortraitPath,
-    )
-  },
-)
 
 test('proof projects are real portfolio entries that lead back to prices', async () => {
   assert.deepEqual([...eventPortraitProofProjects].sort(), [

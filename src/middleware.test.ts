@@ -1,7 +1,21 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import type { APIContext } from 'astro'
-import { onRequest } from './middleware'
+import { registerHooks } from 'node:module'
+
+// Public routes need no bindings. Keep the real middleware and admin gate.
+const hooks = registerHooks({
+  resolve(specifier, context, next) {
+    if (specifier === 'cloudflare:workers')
+      return {
+        shortCircuit: true,
+        url: 'data:text/javascript,export const env = {}',
+      }
+    return next(specifier, context)
+  },
+})
+const { onRequest } = await import('./middleware')
+hooks.deregister()
 
 test('only the payments host root rewrites; assets and main site pass through', async () => {
   for (const [url, expectedPath, noindex] of [
@@ -18,7 +32,11 @@ test('only the payments host root rewrites; assets and main site pass through', 
       return new Response('page')
     }
     const response = await onRequest(
-      { url: new URL(url), rewrite: respond } as APIContext,
+      {
+        request: new Request(url),
+        url: new URL(url),
+        rewrite: respond,
+      } as APIContext,
       () => respond(),
     )
     assert.ok(called, url)
