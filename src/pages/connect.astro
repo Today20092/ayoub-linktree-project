@@ -8,6 +8,17 @@ import HomeElsewhere from '@/components/sections/home/HomeElsewhere.astro'
 import ShareSite from '@/components/ShareSite.astro'
 import { siteConfig } from '@/lib/site-config'
 import { inquiryEmail } from '@/lib/service-offer'
+import {
+  ArrowRight,
+  Mail,
+  MessageCircle,
+  MessageSquare,
+  Phone,
+  QrCode,
+  UserRoundPlus,
+} from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
+import { cn } from '@/lib/utils'
 import QRCode from 'qrcode'
 const canonicalUrl = new URL('/connect/', Astro.site).href
 const title = 'Connect with Ayoub Abedrabbo'
@@ -23,75 +34,116 @@ const qr = await QRCode.toString(canonicalUrl, { type: 'svg', margin: 4 })
   canonicalUrl={canonicalUrl}
   activeNav="connect"
 >
-  <PageContainer>
-    <div class="flex items-center gap-5">
-      <Image
-        src={portrait}
-        width={192}
-        height={192}
-        alt=""
-        class="rounded-full size-20 object-cover"
-      />
-      <div>
-        <h1 class="text-2xl font-bold tracking-tight sm:text-4xl">
-          Ayoub Abedrabbo
-        </h1>
-        <p class="text-muted-foreground mt-1">
-          Film, photography & software<span class="block">Tampa, Florida</span>
-        </p>
+  <PageContainer width="wide" class="py-9 sm:py-14 lg:py-16">
+    <div class="mx-auto max-w-5xl">
+      <div class="grid gap-6 lg:grid-cols-2 lg:gap-12">
+        <div>
+          <div class="flex flex-col items-center gap-4 text-center sm:flex-row sm:text-left lg:flex-col lg:text-center">
+            <Image
+              src={portrait}
+              width={256}
+              height={256}
+              alt=""
+              class="rounded-full size-24 lg:size-32 object-cover"
+            />
+            <div>
+              <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
+                Ayoub Abedrabbo
+              </h1>
+              <p class="text-muted-foreground mt-1">
+                Film, photography & software
+                <span class="block">Tampa, Florida</span>
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="self-center">
+          <a
+            href="/AyoubA-Contact-Card.vcf"
+            class={cn(
+              buttonVariants(),
+              'w-full min-h-13 rounded-sm text-base font-bold',
+            )}
+          >
+            <UserRoundPlus aria-hidden="true" className="size-5" />
+            Save contact card
+          </a>
+          <nav
+            class="grid grid-cols-2 min-[380px]:grid-cols-4 gap-2 mt-3"
+            aria-label="Reach me"
+          >
+            {[
+              { label: 'Call', href: 'tel:' + number, icon: Phone },
+              { label: 'Text', href: sms, icon: MessageSquare },
+              {
+                label: 'WhatsApp',
+                href: 'https://wa.me/' + number.slice(1),
+                icon: MessageCircle,
+              },
+              { label: 'Email', href: 'mailto:' + inquiryEmail, icon: Mail },
+            ].map(({ label, href, icon: Icon }) => (
+              <a
+                href={href}
+                class={cn(
+                  buttonVariants({ variant: 'secondary' }),
+                  'min-h-17 flex-col gap-1.5 rounded-sm px-1 font-semibold',
+                )}
+              >
+                <Icon aria-hidden="true" className="size-5" />
+                {label}
+              </a>
+            ))}
+          </nav>
+          <div class="mt-3 flex flex-wrap items-start justify-center gap-3">
+            <details class="group">
+              <summary
+                class={cn(
+                  buttonVariants({ variant: 'ghost' }),
+                  'flex min-h-11 cursor-pointer list-none font-bold [&::-webkit-details-marker]:hidden',
+                )}
+              >
+                <QrCode aria-hidden="true" />
+                <span class="group-open:hidden">Show QR code</span>
+                <span class="hidden group-open:inline">Hide QR code</span>
+              </summary>
+              <div
+                role="img"
+                aria-label="Scan to open my Connect page"
+                class="w-44"
+                set:html={qr}
+              />
+            </details>
+            <ShareSite
+              shareTitle={title}
+              shareText="My contact card and social profiles"
+              shareUrl={canonicalUrl}
+            />
+          </div>
+        </div>
       </div>
-    </div>
-    <a
-      href="/AyoubA-Contact-Card.vcf"
-      class="mt-7 block bg-primary text-primary-foreground py-4 text-center rounded-sm font-bold"
-    >
-      Save contact card
-    </a>
-    <nav
-      class="grid grid-cols-2 sm:grid-cols-4 gap-2 mt-3"
-      aria-label="Reach me"
-    >
-      {[
-        ['Call', 'tel:' + number],
-        ['Text', sms],
-        ['WhatsApp', 'https://wa.me/' + number.slice(1)],
-        ['Email', 'mailto:' + inquiryEmail],
-      ].map(([name, url]) => (
-        <a
-          href={url}
-          class="bg-secondary hover:underline text-center py-3 rounded-sm"
-        >
-          {name}
-        </a>
-      ))}
-    </nav>
-    <div class="mt-5 flex flex-wrap items-start justify-between gap-3">
-      <details>
-        <summary class="cursor-pointer py-3">Show QR code</summary>
-        <div
-          role="img"
-          aria-label="Scan to open my Connect page"
-          class="w-48"
-          set:html={qr}
-        />
-      </details>
-      <ShareSite
-        shareTitle={title}
-        shareText="My contact card and social profiles"
-        shareUrl={canonicalUrl}
+      <nav
+        aria-label="More links"
+        class="mt-6 grid sm:grid-cols-3 sm:gap-8 lg:mt-10"
+      >
+        {[
+          ['Explore my work', '/portfolio/'],
+          ['Project inquiries', '/contact/'],
+          ['Payments', '/payments/'],
+        ].map(([label, href]) => (
+          <a
+            href={href}
+            class="border-border text-link flex items-center justify-between gap-2 border-b py-4 font-bold underline-offset-4 hover:underline"
+          >
+            {label}
+            <ArrowRight aria-hidden="true" className="size-4 shrink-0" />
+          </a>
+        ))}
+      </nav>
+      <HomeElsewhere
+        standalone
+        channels={youtubeChannels}
+        socialLinks={socialLinks}
       />
     </div>
-    <nav aria-label="More links" class="flex flex-wrap gap-5 mt-5">
-      <a class="link" href="/portfolio/">
-        Explore my work
-      </a>
-      <a class="link" href="/contact/">
-        Project inquiries
-      </a>
-      <a class="link" href="/payments/">
-        Payments
-      </a>
-    </nav>
-    <HomeElsewhere channels={youtubeChannels} socialLinks={socialLinks} />
   </PageContainer>
 </BaseLayout>
