@@ -29,7 +29,7 @@ import {
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
 import { cn } from '@/lib/utils'
 import {
-  estimatePodcastPrice,
+  podcastPlan,
   podcastAddOns,
   podcastBundles,
   podcastComparison,
@@ -70,19 +70,34 @@ export default function PodcastPricing() {
     (a) => a.id !== 'platform' && (!a.onlyFor || a.onlyFor.includes(packageId)),
   )
   const livestream = addOns.includes('livestream')
-  const total = estimatePodcastPrice({
-    packageId,
-    addOns,
-    extraHours,
-    extraPlatforms,
-    mistakeCuts,
-  })
+  const [episodes, setEpisodes] = useState(1)
+  const [paired, setPaired] = useState(false)
+  const { setup, monthly, perEpisode, bundled } = podcastPlan(
+    {
+      packageId,
+      addOns,
+      extraHours,
+      extraPlatforms,
+      mistakeCuts,
+    },
+    episodes,
+    paired,
+  )
 
   const toggle = (addOnId: string) =>
     setAddOns((prev) =>
       prev.includes(addOnId)
         ? prev.filter((x) => x !== addOnId)
-        : [...prev, addOnId],
+        : [
+            ...prev.filter(
+              (id) =>
+                !(
+                  (id === 'site' && addOnId === 'landing') ||
+                  (id === 'landing' && addOnId === 'site')
+                ),
+            ),
+            addOnId,
+          ],
     )
 
   const chosen = [
@@ -99,11 +114,11 @@ export default function PodcastPricing() {
     [
       `Package: ${pkg.name} (from ${usd(pkg.startingPrice)})`,
       `Add-ons: ${chosen.length ? chosen.join(', ') : 'None'}`,
-      `Estimated starting price: ${usd(total)} per episode`,
+      `Estimated ${usd(perEpisode)} per episode, ${usd(monthly)} monthly, ${usd(setup)} one-time. ${bundled ? 'Two-episode offer requested.' : ''}`,
       '',
       'Show name:',
       'Recording location (city):',
-      'Episodes per month:',
+      `Episodes per month: ${episodes}`,
       'Preferred first recording date:',
     ].join('\n'),
   )
@@ -218,11 +233,10 @@ export default function PodcastPricing() {
               id={`${id}-estimate`}
               className="font-heading text-xl font-semibold"
             >
-              Build your episode
+              Plan your recording month
             </h3>
             <p className="text-muted-foreground mt-1 text-sm">
-              Estimate one episode here. For a two-episode offer, mention it in
-              your email.
+              Choose a package and frequency. Add only what you need.
             </p>
           </div>
           <ToggleGroup
@@ -240,78 +254,124 @@ export default function PodcastPricing() {
               </ToggleGroupItem>
             ))}
           </ToggleGroup>
-          <ul className="grid gap-2 sm:grid-cols-2">
-            {visibleAddOns.map((a) => (
-              <li key={a.id}>
-                <label
-                  htmlFor={`${id}-${a.id}`}
-                  className="hover:bg-muted/50 has-data-checked:border-primary flex h-full cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors"
-                >
-                  <Checkbox
-                    id={`${id}-${a.id}`}
-                    // Base UI renders a span role="checkbox"; a wrapping <label> doesn't name it.
-                    aria-labelledby={`${id}-${a.id}-name`}
-                    checked={addOns.includes(a.id)}
-                    onCheckedChange={() => toggle(a.id)}
-                    className="mt-0.5"
-                  />
-                  <span className="flex-1">
-                    <span
-                      id={`${id}-${a.id}-name`}
-                      className="flex items-center justify-between gap-2 text-sm font-medium"
-                    >
-                      {a.label}
-                      <span className="tabular-nums">
-                        +{usd(a.price)}
-                        {a.unit && (
-                          <span className="text-muted-foreground text-xs font-normal">
-                            {' '}
-                            {a.unit}
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <span id={id + '-count'}>Episodes per month</span>
+            <ToggleGroup
+              aria-labelledby={id + '-count'}
+              variant="outline"
+              value={[String(episodes)]}
+              onValueChange={(v) => v[0] && setEpisodes(Number(v[0]))}
+            >
+              {[1, 2, 3, 4].map((n) => (
+                <ToggleGroupItem key={n} value={String(n)}>
+                  {n}
+                </ToggleGroupItem>
+              ))}
+            </ToggleGroup>
+          </div>
+          {episodes % 2 === 0 && !extraHours && packageId !== 'full' && (
+            <label className="flex items-center gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={paired}
+                onChange={(e) => setPaired(e.target.checked)}
+              />
+              {packageId === 'record'
+                ? 'Record in pairs at one location, up to 1 hour each ($800 per pair)'
+                : 'Use the two-episode Growth rate after a paid pilot ($1,400 per pair)'}
+            </label>
+          )}
+          {(['episode', 'once', 'monthly'] as const).map((group) => (
+            <details
+              key={group}
+              className="border-t pt-4"
+              open={group === 'episode'}
+            >
+              <summary className="cursor-pointer font-semibold">
+                {group === 'episode'
+                  ? 'Per episode'
+                  : group === 'once'
+                    ? 'Launch, branding and websites · one time'
+                    : 'Website care · monthly'}
+              </summary>
+              <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                {visibleAddOns
+                  .filter((a) => (a.billing ?? 'episode') === group)
+                  .map((a) => (
+                    <li key={a.id}>
+                      <label
+                        htmlFor={`${id}-${a.id}`}
+                        className="hover:bg-muted/50 has-data-checked:border-primary flex h-full cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors"
+                      >
+                        <Checkbox
+                          id={`${id}-${a.id}`}
+                          // Base UI renders a span role="checkbox"; a wrapping <label> doesn't name it.
+                          aria-labelledby={`${id}-${a.id}-name`}
+                          checked={addOns.includes(a.id)}
+                          onCheckedChange={() => toggle(a.id)}
+                          className="mt-0.5"
+                        />
+                        <span className="flex-1">
+                          <span
+                            id={`${id}-${a.id}-name`}
+                            className="flex items-center justify-between gap-2 text-sm font-medium"
+                          >
+                            {a.label}
+                            <span className="tabular-nums">
+                              +{usd(a.price)}
+                              {a.unit && (
+                                <span className="text-muted-foreground text-xs font-normal">
+                                  {' '}
+                                  {a.unit}
+                                </span>
+                              )}
+                            </span>
                           </span>
-                        )}
+                          <span className="text-muted-foreground mt-0.5 block text-xs leading-5">
+                            {a.description}
+                          </span>
+                        </span>
+                      </label>
+                    </li>
+                  ))}
+                {group === 'episode' && (
+                  <li>
+                    <label
+                      htmlFor={`${id}-cuts`}
+                      className="hover:bg-muted/50 has-data-checked:border-primary flex h-full cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors"
+                    >
+                      <Checkbox
+                        id={`${id}-cuts`}
+                        aria-labelledby={`${id}-cuts-name`}
+                        checked={mistakeCuts}
+                        onCheckedChange={(c) => setMistakeCuts(c === true)}
+                        className="mt-0.5"
+                      />
+                      <span className="flex-1">
+                        <span
+                          id={`${id}-cuts-name`}
+                          className="flex items-center justify-between gap-2 text-sm font-medium"
+                        >
+                          Mistake cuts
+                          <span className="tabular-nums">
+                            +{usd(podcastMistakeCutsPerHour)}
+                            <span className="text-muted-foreground text-xs font-normal">
+                              {' '}
+                              / hour
+                            </span>
+                          </span>
+                        </span>
+                        <span className="text-muted-foreground mt-0.5 block text-xs leading-5">
+                          Remove mistakes, retakes, and dead air. Packages keep
+                          the full episode uncut.
+                        </span>
                       </span>
-                    </span>
-                    <span className="text-muted-foreground mt-0.5 block text-xs leading-5">
-                      {a.description}
-                    </span>
-                  </span>
-                </label>
-              </li>
-            ))}
-            <li>
-              <label
-                htmlFor={`${id}-cuts`}
-                className="hover:bg-muted/50 has-data-checked:border-primary flex h-full cursor-pointer items-start gap-3 rounded-xl border px-3 py-2.5 transition-colors"
-              >
-                <Checkbox
-                  id={`${id}-cuts`}
-                  aria-labelledby={`${id}-cuts-name`}
-                  checked={mistakeCuts}
-                  onCheckedChange={(c) => setMistakeCuts(c === true)}
-                  className="mt-0.5"
-                />
-                <span className="flex-1">
-                  <span
-                    id={`${id}-cuts-name`}
-                    className="flex items-center justify-between gap-2 text-sm font-medium"
-                  >
-                    Mistake cuts
-                    <span className="tabular-nums">
-                      +{usd(podcastMistakeCutsPerHour)}
-                      <span className="text-muted-foreground text-xs font-normal">
-                        {' '}
-                        / hour
-                      </span>
-                    </span>
-                  </span>
-                  <span className="text-muted-foreground mt-0.5 block text-xs leading-5">
-                    Remove mistakes, retakes, and dead air. Packages keep the
-                    full episode uncut.
-                  </span>
-                </span>
-              </label>
-            </li>
-          </ul>
+                    </label>
+                  </li>
+                )}
+              </ul>
+            </details>
+          ))}
           <div className="flex flex-wrap gap-6">
             <div className="flex flex-col gap-2">
               <span id={`${id}-hours`} className="text-sm font-medium">
@@ -362,27 +422,38 @@ export default function PodcastPricing() {
 
         <Card className="lg:sticky lg:top-24">
           <CardHeader>
-            <CardDescription>Estimated starting price</CardDescription>
+            <CardDescription>Estimated monthly cost</CardDescription>
             <CardTitle
               className="text-4xl font-bold tabular-nums"
               aria-live="polite"
             >
-              {usd(total)}
+              {usd(monthly)}
               <span className="text-muted-foreground text-sm font-normal">
                 {' '}
-                / episode
+                / month
               </span>
             </CardTitle>
           </CardHeader>
           <CardContent className="flex flex-col gap-3 text-sm">
             <div className="flex justify-between gap-2">
-              <span>{pkg.name}</span>
-              <span className="tabular-nums">{usd(pkg.startingPrice)}</span>
+              <span>
+                {pkg.name} × {episodes}
+              </span>
+              <span className="tabular-nums">{usd(perEpisode)} each</span>
             </div>
+            <div className="flex justify-between gap-2" aria-live="polite">
+              <span>One-time setup</span>
+              <strong>{usd(setup)}</strong>
+            </div>
+            <div className="flex justify-between gap-2" aria-live="polite">
+              <span>First month including setup</span>
+              <strong>{usd(monthly + setup)}</strong>
+            </div>
+            {bundled && <p>Two-episode pricing applied.</p>}
             {chosen.length > 0 && (
               <ul className="text-muted-foreground flex flex-col gap-1">
                 {chosen.map((c) => (
-                  <li key={c}>+ {c}</li>
+                  <li key={c}>{c}</li>
                 ))}
               </ul>
             )}

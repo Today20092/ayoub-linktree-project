@@ -6,7 +6,9 @@ import { ArrowUpRight, Download, Play } from 'lucide-react'
 import ayoubabedShot from '@/assets/technical-work/ayoubabed-site.png'
 import bayaanShot from '@/assets/technical-work/bayaan-academy-site.png'
 import lutBuilderShot from '@/assets/technical-work/lut-builder.png'
+import peerDropShot from '@/assets/technical-work/peerdrop.png'
 import rateControlShot from '@/assets/technical-work/rate-control.png'
+import schoolShot from '@/assets/technical-work/school-os.webp'
 import masjidsShot from '@/assets/technical-work/tampa-bay-masjids.png'
 import waftShot from '@/assets/technical-work/waft-site.png'
 import yahalaShot from '@/assets/technical-work/yahala-site.png'
@@ -27,6 +29,24 @@ const cleanSlate = {
 
 // Projects with a page to look at get a screenshot; the rest are a plain list.
 const featured = [
+  {
+    name: 'PeerDrop',
+    anchor: 'peerdrop',
+    kind: 'Open protocol',
+    line: 'I started PeerDrop so different apps can exchange files and folders without requiring an account. Transfers are encrypted, even through a relay.',
+    url: 'https://github.com/Today20092/peerdrop',
+    image: peerDropShot,
+    alt: 'PeerDrop wordmark with a water drop in place of the letter o',
+  },
+  {
+    name: 'School OS',
+    anchor: 'school-os',
+    kind: 'Alpha',
+    line: 'An open-source app schools can host themselves. Teachers can take attendance, grade assignments and message families in one place.',
+    url: 'https://github.com/Today20092/school-os',
+    image: schoolShot,
+    alt: 'School OS demo showing a teacher’s class schedule, attendance buttons and parent messages',
+  },
   {
     name: 'Waft',
     kind: 'Open-source app',
@@ -148,12 +168,19 @@ const textLink =
         id="technical-work-title"
         class="font-heading text-foreground text-2xl font-extrabold tracking-tight text-balance sm:text-3xl"
       >
-        Technical work
+        Websites, apps and open source
       </h2>
       <p class="text-muted-foreground mt-2 text-base leading-7">
-        I build the tools my productions run on, plus websites and apps for
-        clients. I write them with AI coding agents, then review and ship them
-        myself.
+        I build podcast websites, audience dashboards and custom apps. My
+        current open-source projects include
+        <a href="#peerdrop" class="link">
+          PeerDrop
+        </a>
+        and
+        <a href="#school-os" class="link">
+          School OS
+        </a>
+        . I work with AI coding agents and review the code myself.
       </p>
     </div>
     <a
@@ -260,7 +287,12 @@ const textLink =
 
   <ul class="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2">
     {featured.map((project, index) => (
-      <li data-reveal="up" style={`--reveal-delay: ${index * 60}ms`}>
+      <li
+        id={project.anchor}
+        class="scroll-mt-20"
+        data-reveal="up"
+        style={`--reveal-delay: ${index * 60}ms`}
+      >
         <a
           href={project.url}
           target="_blank"

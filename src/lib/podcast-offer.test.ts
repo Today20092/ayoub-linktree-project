@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { test } from 'node:test'
-import { estimatePodcastPrice } from './podcast-offer'
+import { podcastPlan, estimatePodcastPrice } from './podcast-offer'
 
 const base = {
   addOns: [],
@@ -28,8 +28,9 @@ test('an extra custom short costs $125 even when shorts are included', () => {
 
 test('custom graphics start at $300', () => {
   assert.equal(
-    estimatePodcastPrice({ ...base, packageId: 'full', addOns: ['graphics'] }),
-    1300,
+    podcastPlan({ ...base, packageId: 'full', addOns: ['graphics'] }, 2, false)
+      .setup,
+    300,
   )
 })
 
@@ -58,5 +59,43 @@ test('extra hours and mistake cuts scale with recording length', () => {
       mistakeCuts: true,
     }),
     450 + 100 + 300,
+  )
+})
+test('two Growth episodes, distribution, launch and website care', () => {
+  assert.deepEqual(
+    podcastPlan(
+      {
+        ...base,
+        packageId: 'growth',
+        addOns: ['distribution', 'launch', 'maintenance'],
+      },
+      2,
+      true,
+    ),
+    { monthly: 1675, setup: 500, perEpisode: 800, bundled: true },
+  )
+})
+test('full service excludes duplicate fees and bookings respect the one-hour limit', () => {
+  assert.equal(
+    podcastPlan(
+      {
+        ...base,
+        packageId: 'full',
+        addOns: ['distribution', 'dashboard', 'highlights'],
+      },
+      2,
+      true,
+    ).monthly,
+    2000,
+  )
+  assert.equal(
+    podcastPlan({ ...base, packageId: 'record', mistakeCuts: true }, 2, true)
+      .monthly,
+    1000,
+  )
+  assert.equal(
+    podcastPlan({ ...base, packageId: 'record', extraHours: 1 }, 2, true)
+      .monthly,
+    1100,
   )
 })
