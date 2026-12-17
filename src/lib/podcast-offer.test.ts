@@ -15,14 +15,21 @@ test('package starting prices', () => {
   assert.equal(estimatePodcastPrice({ ...base, packageId: 'full' }), 1000)
 })
 
-test('shorts pack only charges on Record & Polish', () => {
+test('an extra custom short costs $125 even when shorts are included', () => {
   assert.equal(
     estimatePodcastPrice({ ...base, packageId: 'record', addOns: ['shorts'] }),
-    600,
+    575,
   )
   assert.equal(
     estimatePodcastPrice({ ...base, packageId: 'growth', addOns: ['shorts'] }),
-    750,
+    875,
+  )
+})
+
+test('custom graphics start at $300', () => {
+  assert.equal(
+    estimatePodcastPrice({ ...base, packageId: 'full', addOns: ['graphics'] }),
+    1300,
   )
 })
 
