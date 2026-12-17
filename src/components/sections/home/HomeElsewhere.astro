@@ -15,6 +15,13 @@ type Props = {
 const { channels, socialLinks, standalone = false } = Astro.props
 const ChannelGroup = standalone ? 'div' : 'details'
 
+const brandColors: Record<string, string> = {
+  'simple-icons:instagram': 'text-(--brand-instagram)',
+  'simple-icons:facebook': 'text-(--brand-facebook)',
+  'simple-icons:linkedin': 'text-(--brand-linkedin)',
+  'simple-icons:discord': 'text-(--brand-discord)',
+}
+
 const chatIds = ['discord', 'keet']
 const workIds = ['linkedin', 'github']
 const socialGroups = [
@@ -38,7 +45,12 @@ const socialGroups = [
 <section
   id="elsewhere"
   aria-labelledby="elsewhere-title"
-  class="border-border mt-12 scroll-mt-20 border-t pt-8 lg:mt-16 lg:pt-10"
+  class:list={[
+    'scroll-mt-20',
+    standalone
+      ? 'mt-10 lg:mt-12'
+      : 'border-border mt-12 border-t pt-8 lg:mt-16 lg:pt-10',
+  ]}
 >
   <h2
     id="elsewhere-title"
@@ -64,7 +76,10 @@ const socialGroups = [
                 class="text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring grid min-h-12 min-w-0 grid-cols-[1.25rem_minmax(0,1fr)] items-center gap-3 rounded-sm px-2 py-2 transition-colors focus-visible:ring-2 focus-visible:outline-none"
               >
                 <span
-                  class="inline-flex size-5 items-center justify-center [&_svg]:size-5"
+                  class:list={[
+                    'inline-flex size-5 items-center justify-center [&_svg]:size-5',
+                    standalone && brandColors[link.icon],
+                  ]}
                   aria-hidden="true"
                 >
                   {link.id === 'keet' ? (
@@ -134,7 +149,10 @@ const socialGroups = [
               class="text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring grid min-h-12 w-full grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3 rounded-sm px-2 py-3 transition-colors focus-visible:ring-2 focus-visible:outline-none"
             >
               <span
-                class="mt-0.5 inline-flex size-5 items-center justify-center"
+                class:list={[
+                  'mt-0.5 inline-flex size-5 items-center justify-center',
+                  standalone && 'text-(--brand-youtube)',
+                ]}
                 aria-hidden="true"
               >
                 <svg

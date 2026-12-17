@@ -44,6 +44,14 @@
 }
 
 :root {
+  /* Decorative platform marks only. Keep link labels in the foreground color. */
+  --brand-whatsapp: #128c54;
+  --brand-linkedin: #0a66c2;
+  --brand-instagram: #d62976;
+  --brand-facebook: #0866ff;
+  --brand-discord: #5865f2;
+  --brand-youtube: #e60000;
+
   scroll-padding-bottom: var(--gallery-selection-height, 0px);
   scrollbar-gutter: stable;
   --background: var(--palette-1);
@@ -106,6 +114,12 @@
 }
 
 .dark {
+  --brand-whatsapp: #25d366;
+  --brand-linkedin: #70b5f9;
+  --brand-instagram: #ff70ac;
+  --brand-facebook: #599aff;
+  --brand-discord: #929bff;
+  --brand-youtube: #ff4545;
   --background: var(--palette-2);
   --foreground: var(--palette-16);
   --card: var(--palette-7);

@@ -6,12 +6,12 @@ import BaseLayout from '@/layouts/BaseLayout.astro'
 import PageContainer from '@/components/layout/PageContainer.astro'
 import HomeElsewhere from '@/components/sections/home/HomeElsewhere.astro'
 import ShareSite from '@/components/ShareSite.astro'
+import { simpleIconBody } from '@/lib/simple-icons'
 import { siteConfig } from '@/lib/site-config'
 import { inquiryEmail } from '@/lib/service-offer'
 import {
   ArrowRight,
   Mail,
-  MessageCircle,
   MessageSquare,
   Phone,
   QrCode,
@@ -78,7 +78,7 @@ const qr = await QRCode.toString(canonicalUrl, { type: 'svg', margin: 4 })
               {
                 label: 'WhatsApp',
                 href: 'https://wa.me/' + number.slice(1),
-                icon: MessageCircle,
+                icon: null,
               },
               { label: 'Email', href: 'mailto:' + inquiryEmail, icon: Mail },
             ].map(({ label, href, icon: Icon }) => (
@@ -89,7 +89,16 @@ const qr = await QRCode.toString(canonicalUrl, { type: 'svg', margin: 4 })
                   'min-h-17 flex-col gap-1.5 rounded-sm px-1 font-semibold',
                 )}
               >
-                <Icon aria-hidden="true" className="size-5" />
+                {Icon ? (
+                  <Icon aria-hidden="true" className="size-5" />
+                ) : (
+                  <svg
+                    aria-hidden="true"
+                    class="size-5 text-(--brand-whatsapp)"
+                    viewBox="0 0 24 24"
+                    set:html={simpleIconBody('whatsapp')}
+                  />
+                )}
                 {label}
               </a>
             ))}
