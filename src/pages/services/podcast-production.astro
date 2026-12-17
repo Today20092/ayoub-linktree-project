@@ -32,6 +32,8 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
 import PageContainer from '../../components/layout/PageContainer.astro'
 import ServiceSection from '../../components/layout/ServiceSection.astro'
 import episodePhoto from '../../assets/client-work/chop-shop-episode-151.jpg'
+import erchidWorkshop from '../../assets/client-work/erchid-workshop.webp'
+import alaaLecture from '../../assets/client-work/alaa-lecture.webp'
 import reportOverview from '../../assets/client-work/chop-shop-analytics-report-overview.png'
 import {
   podcastDescription,
@@ -50,16 +52,37 @@ import { siteConfig } from '../../lib/site-config'
 const canonicalUrl = new URL(podcastPath, Astro.site).toString()
 const caseStudy = '/portfolio/chop-shop-show-podcast/'
 
+const examples = [
+  {
+    image: erchidWorkshop,
+    alt: 'A diagram builds step by step while Omar Erchid speaks in an inset.',
+    heading: 'Animated diagrams',
+    detail:
+      'As Omar Erchid walks through an estate plan, each step appears on a whiteboard in time with his explanation.',
+    href: 'https://youtu.be/05X4GTIPzTQ?t=1205',
+    action: 'Watch Omar’s workshop at 20:05',
+  },
+  {
+    image: alaaLecture,
+    alt: 'Imam Alaa alongside Arabic text and its English translation.',
+    heading: 'Bilingual graphics',
+    detail:
+      'Arabic verses and English translations appear beside Imam Alaa so viewers can follow the recitation in either language.',
+    href: 'https://youtu.be/j6yx59suL4w?t=5',
+    action: 'Watch Imam Alaa’s lecture at 0:05',
+  },
+]
+
 const steps = [
   {
     icon: MicIcon,
     title: 'You sit down and talk.',
-    body: 'I bring and set up the 4K camera, microphones, 32-bit float recorder, and lights at your table. Your ideas, your guests, your show.',
+    body: 'I set up the shot, microphones and lighting around your table. We check the picture and sound together before you start.',
   },
   {
     icon: SlidersHorizontalIcon,
     title: 'I finish the episode.',
-    body: 'Professional color grade and full audio mastering: noise reduction, EQ, and compression on the complete, uncut episode.',
+    body: 'I trim the ends, balance the voices, reduce background noise and grade the color. Your conversation stays intact.',
   },
   {
     icon: ClapperboardIcon,
@@ -101,9 +124,9 @@ const stats = [
           <em>I bring the studio.</em>
         </h1>
         <p class="text-muted-foreground mt-5 max-w-lg text-lg leading-8">
-          4K video, 32-bit float audio, and a finished episode in three days.
-          Choose Growth or Full Service for custom shorts, publishing and
-          performance reports.
+          I record your show in 4K at your location and deliver the finished
+          episode in three days. With Full Service, I also handle the clips,
+          publishing and audience reports.
         </p>
         <div class="mt-7 flex flex-wrap items-center gap-5">
           <a href="#pricing" class={buttonVariants({ size: 'lg' })}>
@@ -149,9 +172,8 @@ const stats = [
         <em>show up and talk.</em>
       </Fragment>
       <p slot="lead">
-        No studio to rent, no gear to buy, and no editing to learn. I do not
-        write your content. You keep your voice, and I handle everything around
-        it.
+        Bring your guests and the questions you want to ask. I take care of the
+        equipment so you can listen, follow up and let the conversation unfold.
       </p>
       <Timeline>
         {steps.map((step) => (
@@ -170,15 +192,49 @@ const stats = [
 
     <Separator />
 
-    <ServiceSection titleId="proof-title" eyebrow="02 / Proof, every episode">
+    <ServiceSection titleId="graphics-title" eyebrow="02 / Motion graphics">
       <Fragment slot="title">
-        Never guess
-        <em>what is working.</em>
+        Show what you’re<em>talking about.</em>
       </Fragment>
       <p slot="lead">
-        Every Full Service episode ends with a report. Here is one 28-day
-        snapshot from the Chop Shop Show, October 18–November 14, 2026, compared
-        with the previous 28 days.
+        A diagram can make a complicated process clear. A translation can bring
+        more people into the conversation. See both in these recordings.
+      </p>
+      <div class="grid gap-10 md:grid-cols-2 md:gap-8">
+        {examples.map((example) => (
+          <figure class="min-w-0">
+            <Image
+              src={example.image}
+              alt={example.alt}
+              widths={[480, 720, 1080, 1280]}
+              sizes="(min-width: 1280px) 584px, (min-width: 768px) 50vw, 100vw"
+              class="ring-foreground/10 aspect-video w-full rounded-2xl ring-1"
+            />
+            <figcaption class="mt-5">
+              <h3 class="font-heading text-2xl font-bold">{example.heading}</h3>
+              <p class="text-muted-foreground mt-2 max-w-lg leading-7">
+                {example.detail}
+              </p>
+              <a class="link mt-3 inline-block font-medium" href={example.href}>
+                {example.action} ↗
+              </a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </ServiceSection>
+
+    <Separator />
+
+    <ServiceSection titleId="proof-title" eyebrow="03 / Audience analytics">
+      <Fragment slot="title">
+        See where your
+        <em>audience is growing.</em>
+      </Fragment>
+      <p slot="lead">
+        Full Service includes a dashboard for your show and a report after each
+        episode. Here’s how the Chop Shop Show performed from October 18 to
+        November 14, 2026, compared with the previous 28 days.
       </p>
       <ul class="grid gap-4 sm:grid-cols-3">
         {stats.map((stat) => (
@@ -220,7 +276,7 @@ const stats = [
     <ServiceSection
       id="pricing"
       titleId="pricing-title"
-      eyebrow="03 / Packages"
+      eyebrow="04 / Packages"
     >
       <Fragment slot="title">
         Pick your starting point.
@@ -229,7 +285,8 @@ const stats = [
       <p slot="lead">
         Every package includes on-location recording up to 2 hours, all
         equipment, a professional color grade, and full audio mastering. Prices
-        are per episode.
+        are per episode. Add a livestream in the calculator below. For multiple
+        camera angles or live switching, ask for a custom quote.
       </p>
       <PodcastPricing client:visible />
       <Alert className="mt-10">
@@ -241,7 +298,7 @@ const stats = [
 
     <Separator />
 
-    <ServiceSection titleId="faq-title" eyebrow="04 / Questions" layout="split">
+    <ServiceSection titleId="faq-title" eyebrow="05 / Questions" layout="split">
       <Fragment slot="title">
         Good to know
         <em>before we record.</em>

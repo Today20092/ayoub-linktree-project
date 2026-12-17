@@ -32,7 +32,7 @@ export const podcastPackages: PodcastPackage[] = [
       'Full episode, start to finish, no cuts',
       'Professional color grade',
       'Full audio mastering',
-      'YouTube description',
+      'YouTube description, chapters and timestamps',
     ],
   },
   {
@@ -45,7 +45,7 @@ export const podcastPackages: PodcastPackage[] = [
     features: [
       'Everything in Record & Polish',
       '3 titles and 3 thumbnails for YouTube testing',
-      '3 custom animated shorts per episode',
+      '3 custom animated shorts with related YouTube links',
       'On-screen graphics using existing templates',
       'Publishing to YouTube, Instagram and Facebook',
       'Monthly performance summary',
@@ -55,10 +55,13 @@ export const podcastPackages: PodcastPackage[] = [
     id: 'full',
     name: 'Full Service',
     startingPrice: 1000,
-    tagline: 'Know exactly what is working after every episode.',
+    tagline:
+      'Bring the conversation. I handle the release and track what works.',
     delivery: '72 hours',
     features: [
-      'Everything in Growth, with 6 shorts total',
+      'Everything in Growth, with 6 custom shorts total',
+      '10 more reviewed highlights with related links',
+      'Spotify video and audio distribution to connected podcast apps',
       'Analytics report after every episode',
       'Dedicated analytics dashboard and monthly strategy call',
       'Recommended next steps in every report',
@@ -94,7 +97,7 @@ export const podcastComparison: PodcastComparisonRow[] = [
     values: { record: true, growth: true, full: true },
   },
   {
-    name: 'YouTube description',
+    name: 'YouTube description, chapters and timestamps',
     values: { record: true, growth: true, full: true },
   },
   {
@@ -108,6 +111,14 @@ export const podcastComparison: PodcastComparisonRow[] = [
   {
     name: 'Template graphics and social publishing',
     values: { record: false, growth: true, full: true },
+  },
+  {
+    name: 'Reviewed highlights',
+    values: { record: false, growth: false, full: '10' },
+  },
+  {
+    name: 'Podcast distribution',
+    values: { record: '+$100', growth: '+$100', full: true },
   },
   {
     name: 'Reporting',
@@ -127,12 +138,105 @@ export type PodcastAddOn = {
   id: string
   label: string
   price: number
+  billing?: 'once' | 'monthly'
   unit?: string
   description: string
   onlyFor?: PodcastPackage['id'][]
 }
 
 export const podcastAddOns: PodcastAddOn[] = [
+  {
+    id: 'distribution',
+    label: 'Podcast distribution',
+    price: 100,
+    onlyFor: ['record', 'growth'],
+    description:
+      'Spotify video, audio via RSS to connected apps including Apple Podcasts, scheduling and release checks.',
+  },
+  {
+    id: 'highlights',
+    label: '10 social highlights',
+    price: 150,
+    onlyFor: ['record', 'growth'],
+    description:
+      'AI-assisted clips with branded captions. I select and review each cut.',
+  },
+  {
+    id: 'links',
+    label: 'Related video links',
+    price: 25,
+    onlyFor: ['record', 'growth'],
+    description:
+      'Link up to 10 extra Shorts to an eligible video on your channel. Up to 25 for $50 by request.',
+  },
+  {
+    id: 'recap',
+    label: 'Written recap',
+    price: 75,
+    description: 'An episode summary ready for your blog or newsletter.',
+  },
+  {
+    id: 'launch',
+    label: 'Podcast launch',
+    price: 500,
+    billing: 'once',
+    description:
+      'Cover art, show description, Spotify hosting, RSS setup and directory submissions. You own the accounts.',
+  },
+  {
+    id: 'landing',
+    label: 'Podcast landing page',
+    price: 500,
+    billing: 'once',
+    description:
+      'One page with your trailer, latest episodes and listening links.',
+  },
+  {
+    id: 'site',
+    label: 'Custom website',
+    price: 1500,
+    billing: 'once',
+    description:
+      'A Cloudflare-hosted home for episodes, guests, sponsors and inquiries. Includes a landing page.',
+  },
+  {
+    id: 'maintenance',
+    label: 'Website care',
+    price: 75,
+    billing: 'monthly',
+    description:
+      'Routine website maintenance. We agree on the scope before booking.',
+  },
+  {
+    id: 'dashboard',
+    label: 'Analytics dashboard',
+    price: 500,
+    billing: 'once',
+    onlyFor: ['record', 'growth'],
+    description:
+      'A dedicated website to follow audience growth across your connected accounts.',
+  },
+  {
+    id: 'sponsor',
+    label: 'Sponsor graphics',
+    price: 250,
+    billing: 'once',
+    description: 'A reusable sponsor feature with logo placements.',
+  },
+  {
+    id: 'intro',
+    label: 'Animated intro and outro',
+    price: 350,
+    billing: 'once',
+    description: 'A matching opening and closing sequence for your show.',
+  },
+  {
+    id: 'trailer',
+    label: 'Podcast trailer',
+    price: 250,
+    billing: 'once',
+    description: 'A short introduction cut from your recorded material.',
+  },
   {
     id: 'shorts',
     label: 'One additional animated short',
@@ -144,7 +248,8 @@ export const podcastAddOns: PodcastAddOn[] = [
     id: 'livestream',
     label: 'Livestream',
     price: 350,
-    description: 'Live to YouTube and Facebook while recording in 4K.',
+    description:
+      'Stream to YouTube and Facebook while I record in 4K. Your finished episode is included. Live camera switching is quoted separately.',
   },
   {
     id: 'platform',
@@ -157,9 +262,9 @@ export const podcastAddOns: PodcastAddOn[] = [
     id: 'graphics',
     label: 'Custom show graphics',
     price: 300,
-    unit: 'starting price',
+    billing: 'once',
     description:
-      'One-time design of reusable name titles and sponsor graphics. Typically $300–500.',
+      'Reusable name titles, caption styles and show graphics. Typically $300–500.',
   },
   {
     id: 'rush',
@@ -182,9 +287,29 @@ export const podcastTravelNote =
 
 export const podcastFaqs = [
   {
+    question: 'Can you record or livestream with multiple cameras?',
+    answer:
+      'Yes. Tell me how many people will be on camera, where you’ll record and whether you want live switching or an edited episode. I’ll quote the camera angles, lighting, crew and editing for your show separately from the package estimate.',
+  },
+  {
+    question: 'What do I get with a livestream?',
+    answer:
+      'I check the venue connection and channel access with you, stream to YouTube and Facebook, and record locally in 4K. You still receive the finished episode. The livestream fee covers each broadcast. Additional destinations and live camera switching cost extra.',
+  },
+  {
+    question: 'Do I need a launch package?',
+    answer:
+      'Only if you need help setting up your show. Full Service includes ongoing distribution. New directory listings require approval, so I confirm launch timing separately from video delivery.',
+  },
+  {
+    question: 'Can Alpha Bravo Media collaborate on YouTube?',
+    answer:
+      'With your approval, I can invite Alpha Bravo Media to collaborate on selected videos. Your channel keeps the upload. Reach depends on the audience and is never guaranteed.',
+  },
+  {
     question: 'What do I need to prepare?',
     answer:
-      'Your topic and your guests. I bring the camera, microphones, 32-bit float recorder, lights, stands, and cables, set everything up at your table, and pack it down when you finish. I do not write scripts or plan content.',
+      'Bring your topic and your guests. I handle the video, sound, lighting, setup and teardown. You plan the conversation.',
   },
   {
     question: 'Do you edit out mistakes?',
@@ -193,7 +318,7 @@ export const podcastFaqs = [
   {
     question: 'How are the shorts made?',
     answer:
-      'I select moments that stand on their own and edit each vertical clip with captions and animation. Growth includes three per episode and Full Service includes six. Publishing requires access to your accounts.',
+      'I use HyperFrames for custom animated shorts and OpusClip to find additional highlights. I review clips before publishing. We agree on a visual style first. New graphics are quoted separately. Publishing requires channel access and related links require YouTube advanced features.',
   },
   {
     question: 'What about corrections and storage?',
@@ -208,7 +333,7 @@ export const podcastFaqs = [
   {
     question: 'What equipment do you use?',
     answer:
-      'Panasonic Lumix S5IIX with a Sigma f/2.8 wide zoom, Zoom F8n Pro 32-bit float recorder, RØDE PodMic and Shure MV7+ microphones (up to four voices), two Aputure Amaran 60-watt lights on C-stands. Color is graded in DaVinci Resolve.',
+      'I tailor the camera and lighting setup to the room. I record in 4K, capture voices on separate microphone tracks with a 32-bit float recorder and grade the footage in DaVinci Resolve.',
   },
   {
     question: 'Where can we record?',
@@ -246,6 +371,7 @@ export const podcastOffer: ServiceOffer = {
   ],
   facts: [
     'Who: Ayoub Abedrabbo, mobile podcast producer in Tampa, Florida',
+    'Multi-camera recording and live switching are available by custom quote.',
     'Mobile 4K video podcast production: gear brought to your location, color-graded video, mastered audio, and optional custom shorts.',
     `Add-ons: ${podcastAddOns.map((a) => `${a.label} ${formatUsd(a.price)}`).join(', ')}`,
     ...podcastBundles,
@@ -275,12 +401,14 @@ export type PodcastEstimateInput = {
   mistakeCuts: boolean
 }
 
-// Starting estimate for one episode; travel and discounts are quoted separately.
+// Production and per-episode services only.
 export function estimatePodcastPrice(input: PodcastEstimateInput): number {
   const pkg = podcastPackages.find((p) => p.id === input.packageId)
   if (!pkg) throw new Error(`Unknown package: ${input.packageId}`)
   const addOns = podcastAddOns
-    .filter((a) => input.addOns.includes(a.id) && a.id !== 'platform')
+    .filter(
+      (a) => !a.billing && input.addOns.includes(a.id) && a.id !== 'platform',
+    )
     .filter((a) => !a.onlyFor || a.onlyFor.includes(pkg.id))
     .reduce((sum, a) => sum + a.price, 0)
   const livestream = input.addOns.includes('livestream')
@@ -295,4 +423,38 @@ export function estimatePodcastPrice(input: PodcastEstimateInput): number {
     input.extraHours * podcastExtraHour +
     (input.mistakeCuts ? hours * podcastMistakeCutsPerHour : 0)
   )
+}
+
+export function podcastPlan(
+  input: PodcastEstimateInput,
+  episodes: number,
+  paired: boolean,
+) {
+  const bundled =
+    paired &&
+    episodes % 2 === 0 &&
+    !input.extraHours &&
+    input.packageId !== 'full'
+  const base = podcastPackages.find((p) => p.id === input.packageId)!
+  const discount = bundled
+    ? base.startingPrice - (input.packageId === 'record' ? 400 : 700)
+    : 0
+  const perEpisode =
+    estimatePodcastPrice(input) -
+    discount -
+    (bundled && input.packageId === 'record' && input.mistakeCuts
+      ? podcastMistakeCutsPerHour
+      : 0)
+  const selected = podcastAddOns.filter(
+    (a) =>
+      input.addOns.includes(a.id) &&
+      (!a.onlyFor || a.onlyFor.includes(input.packageId)),
+  )
+  const fees = (billing: PodcastAddOn['billing']) =>
+    selected
+      .filter((a) => a.billing === billing)
+      .reduce((sum, a) => sum + a.price, 0)
+  const setup = fees('once')
+  const monthly = perEpisode * episodes + fees('monthly')
+  return { setup, monthly, perEpisode, bundled }
 }
