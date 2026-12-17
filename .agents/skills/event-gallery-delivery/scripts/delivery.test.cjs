@@ -7,7 +7,7 @@ const { createRequire } = require("node:module");
 const { DatabaseSync } = require("node:sqlite");
 const { prepare, quote, insertBatches } = require("./prepare.cjs");
 const { inspect, focus } = require("./inspect.cjs");
-const repo = "C:/Users/User/Documents/ayoub-linktree-project";
+const repo = path.resolve(__dirname, "../../../..");
 const sharp = createRequire(path.join(repo, "package.json"))("sharp");
 
 test("focus ordering distinguishes uniform, soft and sharp edges", async () => {
