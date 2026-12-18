@@ -757,26 +757,28 @@ export default function EventLightbox({
                     </Button>
                     <a
                       className={cn(
-                        buttonVariants({ variant: 'secondary' }),
-                        'min-h-11',
+                        buttonVariants({ variant: 'secondary', size: 'icon' }),
+                        'size-11',
                       )}
                       href={downloadUrl(
                         currentImage.src,
                         currentImage.filename,
                       )}
                       download={currentImage.filename}
+                      aria-label="Save photo"
+                      title="Save photo"
                     >
-                      <Download data-icon="inline-start" aria-hidden="true" />
-                      <span>Save photo</span>
+                      <Download aria-hidden="true" />
                     </a>
                     <Button
                       variant="secondary"
-                      className="min-h-11"
+                      size="icon"
+                      className="size-11"
+                      aria-label="Share photo"
+                      title="Share photo"
                       onClick={shareCurrentPhoto}
                     >
-                      <Share2 data-icon="inline-start" aria-hidden="true" />
-                      <span className="hidden sm:inline">Share</span>
-                      <span className="sr-only sm:hidden">Share</span>
+                      <Share2 aria-hidden="true" />
                     </Button>
                   </>
                 )}

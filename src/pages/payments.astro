@@ -2,7 +2,7 @@
 import '../styles.css'
 
 export const prerender = false
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import BrandIcon from '@/components/BrandIcon.astro'
 import { Image } from 'astro:assets'
 import { ArrowRight, CreditCard, QrCode, X } from 'lucide-react'
 import portrait from '../assets/ayoub-portrait.jpg'
@@ -86,35 +86,16 @@ const stripeTipLinks = siteConfig.payments?.stripeTipLinks ?? []
       )}
       <p class="apps-heading">Or use your favorite app</p>
       <div class="payment-options" role="group" aria-label="Payment apps">
-        {paymentLinks.map((link) => {
-          const icon =
-            simpleIcons.icons[
-              link.icon.replace(
-                'simple-icons:',
-                '',
-              ) as keyof typeof simpleIcons.icons
-            ]
-          return (
-            <a
-              class:list={['payment-option', link.id]}
-              href={link.url}
-              aria-label={link.label}
-            >
-              <svg
-                class="brand-logo"
-                viewBox={link.id === 'venmo' ? '0 8 24 8' : '0 0 24 24'}
-                width="24"
-                height="24"
-                fill="currentColor"
-                aria-hidden="true"
-                set:html={icon.body}
-              />
-              <span class={link.id === 'venmo' ? 'sr-only' : undefined}>
-                {link.label}
-              </span>
-            </a>
-          )
-        })}
+        {paymentLinks.map((link) => (
+          <a
+            class:list={['payment-option', link.id]}
+            href={link.url}
+            aria-label={link.label}
+          >
+            <BrandIcon url={link.url} class="size-[18px]" />
+            <span>{link.label}</span>
+          </a>
+        ))}
       </div>
     </section>
 
@@ -125,12 +106,12 @@ const stripeTipLinks = siteConfig.payments?.stripeTipLinks ?? []
       </a>
       <button
         id="show-qr"
+        title="Show QR code"
         class="qr-trigger"
         aria-label="Show QR code to scan"
         aria-haspopup="dialog"
       >
         <QrCode size={18} aria-hidden="true" />
-        <span>Show QR</span>
       </button>
     </footer>
   </main>
@@ -332,16 +313,6 @@ const stripeTipLinks = siteConfig.payments?.stripeTipLinks ?? []
     --brand-background: var(--paypal);
     --brand-foreground: var(--paypal-foreground);
   }
-  .brand-logo {
-    flex-shrink: 0;
-    width: 18px;
-    height: 18px;
-  }
-  .venmo .brand-logo {
-    width: 64px;
-    height: 22px;
-    max-width: 100%;
-  }
   .payment-option:hover,
   .tip-amount:hover {
     box-shadow: inset 0 0 0 2px currentColor;
@@ -397,13 +368,12 @@ const stripeTipLinks = siteConfig.payments?.stripeTipLinks ?? []
     color: var(--muted-foreground);
     overflow-wrap: anywhere;
   }
-  @media (max-width: 360px) {
+  @media (max-width: 400px) {
     .payment-option {
+      flex-direction: column;
+      gap: 0.25rem;
       font-size: 0.8125rem;
       padding-inline: 0.25rem;
-    }
-    :is(.cash-app, .paypal) .brand-logo {
-      display: none;
     }
   }
   @media (max-height: 650px) {

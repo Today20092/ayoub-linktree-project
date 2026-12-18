@@ -4,15 +4,15 @@ A page loads route data, sets metadata and lists its bands in order. A layout ow
 
 ## Where things go
 
-| Folder                        | Holds                                                                              |
-| ----------------------------- | ---------------------------------------------------------------------------------- |
-| `src/pages/`                  | Routes only                                                                        |
-| `src/layouts/`                | `BaseLayout.astro`: `<html>`, `<head>`, header and the main slot                   |
-| `src/components/layout/`      | Page frame pieces: `PageContainer`, `PageHeader`, `ServiceSection`, upload shell   |
-| `src/components/sections/<p>` | One page band each, grouped by page area: `home`, `portfolio`, `gallery`, services |
-| `src/components/`             | Pieces used by several bands or pages, and the React tools (gallery, upload, face) |
-| `src/components/ui/`          | Generic shadcn/UI SDK primitives                                                   |
-| `src/lib/`, `src/data/`       | Plain TypeScript and static data                                                   |
+| Folder                        | Holds                                                                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| `src/pages/`                  | Routes only                                                                                     |
+| `src/layouts/`                | `BaseLayout.astro`: `<html>`, `<head>`, header and the main slot                                |
+| `src/components/layout/`      | Page frame pieces: `PageContainer`, `PageHeader`, `ServiceHero`, `ServiceSection`, upload shell |
+| `src/components/sections/<p>` | One page band each, grouped by page area: `home`, `portfolio`, `gallery`, services              |
+| `src/components/`             | Pieces used by several bands or pages, and the React tools (gallery, upload, face)              |
+| `src/components/ui/`          | Generic shadcn/UI SDK primitives                                                                |
+| `src/lib/`, `src/data/`       | Plain TypeScript and static data                                                                |
 
 ## What may import what
 
@@ -39,6 +39,12 @@ The test reads `import`, `export … from`, `import()` and `<script src>` in `.a
 - A section's client script lives in the section file.
 - Access checks, route data and page metadata stay in the page.
 
+## Shared service pages
+
+Use `src/lib/service-directory.ts` for ordered service names, links and summaries. The services page pairs each key with its image. Keep prices and booking rules in the offer modules.
+
+Video production and web development use `ServiceDetail` for their introduction, proof project and quote request. They share `src/components/ProjectInquiry.astro` with Contact. Pass the service key for a preselected inquiry or omit it for the project picker. The form prepares an email draft locally. Podcast and event pages retain their specialized pricing tools and use `ServiceHero`.
+
 ## Moving markup safely
 
 - Scoped styles do not follow markup into a child component. Move the rules with it, or use `:global()` under a scoped parent.
@@ -53,4 +59,4 @@ The test reads `import`, `export … from`, `import()` and `<script src>` in `.a
 
 - Sections may import `components/layout/` pieces, because the shared page primitives in [DESIGN.md](../DESIGN.md) live there.
 - Earlier components stay at the root of `src/components/`. Move one only as its own change.
-- Several pages still hold their own bands (for example the event photography hero, experience, proof and pricing bands, and the portfolio detail hero, story and links). Extract them when they next change.
+- Several pages still hold their own bands (for example the event photography experience, proof and pricing bands, and the portfolio detail hero, story and links). Extract them when they next change.

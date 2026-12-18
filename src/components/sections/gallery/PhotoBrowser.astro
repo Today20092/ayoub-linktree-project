@@ -2,7 +2,7 @@
 // The photo grid, paging links and viewer. Gallery scripts find this by its
 // data-gallery-* attributes and expect GalleryGridControls as a direct child.
 import Image from '@/components/GalleryImage.astro'
-import { Heart } from 'lucide-react'
+import { Heart, ChevronLeft, ChevronRight } from 'lucide-react'
 
 import EventLightbox from '@/components/EventLightbox'
 import GalleryGridControls from '@/components/GalleryGridControls.astro'
@@ -267,8 +267,14 @@ const lightboxPreview = allImages[0]
         {totalPhotoCount}
       </p>
       {page > 1 && (
-        <a class="gallery-page-link" href={pagePath(page - 1)} rel="prev">
-          Previous photo page
+        <a
+          class="gallery-page-link"
+          href={pagePath(page - 1)}
+          rel="prev"
+          aria-label="Previous photo page"
+          title="Previous photo page"
+        >
+          <ChevronLeft className="size-5" aria-hidden="true" />
         </a>
       )}
       {Array.from({ length: pageCount }, (_, index) => index + 1).map(
@@ -284,8 +290,14 @@ const lightboxPreview = allImages[0]
         ),
       )}
       {page < pageCount && (
-        <a class="gallery-page-link" href={pagePath(page + 1)} rel="next">
-          Next photo page
+        <a
+          class="gallery-page-link"
+          href={pagePath(page + 1)}
+          rel="next"
+          aria-label="Next photo page"
+          title="Next photo page"
+        >
+          <ChevronRight className="size-5" aria-hidden="true" />
         </a>
       )}
     </nav>

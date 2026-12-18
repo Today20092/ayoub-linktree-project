@@ -13,17 +13,18 @@ const { shareTitle, shareText, shareUrl } = Astro.props
 <div class="flex shrink-0 flex-col items-end">
   <button
     id="share-site"
+    aria-label="Share"
+    title="Share"
     type="button"
     data-share-title={shareTitle}
     data-share-text={shareText}
     data-share-url={shareUrl}
     class={cn(
-      buttonVariants({ variant: 'ghost', size: 'lg' }),
-      'min-h-11 rounded-sm px-3 text-sm font-bold',
+      buttonVariants({ variant: 'ghost', size: 'icon' }),
+      'size-11 rounded-sm',
     )}
   >
-    <Share2 data-icon="inline-start" aria-hidden="true" />
-    <span>Share</span>
+    <Share2 aria-hidden="true" />
   </button>
   <span
     id="share-status"

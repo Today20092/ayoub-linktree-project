@@ -30,7 +30,6 @@ features:
 socialLinks:
   # - id: alphabravomedia-website
   #   url: https://alphabravomedia.co
-  #   icon: simple-icons:googlechrome
   #   label: 'My business - AlphaBravoMedia'
   #   color: '#8f3f37'
   #   color2: '#f0a097'
@@ -40,7 +39,6 @@ socialLinks:
   #   darkColor3: '#211211'
   - id: instagram
     url: https://instagram.com/alphabravomedia
-    icon: simple-icons:instagram
     label: 'Instagram: @AlphaBravoMedia'
     color: 'oklch(0.59 0.2 350)'
     color2: 'oklch(0.72 0.16 38)'
@@ -50,7 +48,6 @@ socialLinks:
     darkColor3: 'oklch(0.28 0.13 304)'
   - id: tampa-bay-muslims
     url: https://www.facebook.com/groups/tampabaymuslims/
-    icon: simple-icons:facebook
     label: Tampa Bay Muslims Facebook group
     color: 'oklch(0.48 0.19 260)'
     color2: 'oklch(0.68 0.13 252)'
@@ -60,7 +57,6 @@ socialLinks:
     darkColor3: 'oklch(0.22 0.08 260)'
   - id: discord
     url: https://discordapp.com/users/279467079990640641
-    icon: simple-icons:discord
     label: Discord profile
     color: 'oklch(0.57 0.2 278)'
     color2: 'oklch(0.68 0.15 274)'
@@ -70,7 +66,6 @@ socialLinks:
     darkColor3: 'oklch(0.22 0.07 277)'
   - id: linkedin
     url: https://www.linkedin.com/in/ayoubabedrabbo/
-    icon: simple-icons:linkedin
     label: LinkedIn
     color: 'oklch(0.52 0.17 254)'
     color2: 'oklch(0.7 0.12 236)'
@@ -80,7 +75,6 @@ socialLinks:
     darkColor3: 'oklch(0.24 0.08 250)'
   - id: github
     url: https://github.com/Today20092
-    icon: simple-icons:github
     label: GitHub
     color: 'oklch(0.26 0.012 255)'
     color2: 'oklch(0.46 0.025 255)'
@@ -90,7 +84,6 @@ socialLinks:
     darkColor3: 'oklch(0.17 0.014 255)'
   # - id: telegram
   #   url: https://t.me/AyoubAb1
-  #   icon: simple-icons:telegram
   #   label: Telegram
   #   color: 'oklch(0.55 0.13 235)'
   #   color2: 'oklch(0.75 0.13 215)'
@@ -100,7 +93,6 @@ socialLinks:
   #   darkColor3: 'oklch(0.23 0.07 225)'
   - id: keet
     url: https://keet.io/download/
-    icon: ''
     label: Download Keet
     description: 'My handle: @ayoubabedrabbo1'
     color: 'oklch(0.38 0.08 260)'
@@ -111,7 +103,6 @@ socialLinks:
     darkColor3: 'oklch(0.18 0.04 260)'
   - id: tiktok
     url: https://www.tiktok.com/@ayoubabedrabbo
-    icon: simple-icons:tiktok
     label: TikTok
     color: 'oklch(0.15 0.008 250)'
     color2: 'oklch(0.82 0.15 190)'
@@ -121,7 +112,6 @@ socialLinks:
     darkColor3: 'oklch(0.52 0.2 18)'
   # - id: substack
   #   url: https://www.substack.com/@ayoubabedrabbo1
-  #   icon: simple-icons:substack
   #   label: Substack
   #   color: "#ff6719"
   #   color2: "#ff9b66"
@@ -159,7 +149,6 @@ actionLinks:
   - id: youtube-personal
     label: Ayoub Abedrabbo
     url: https://www.youtube.com/channel/UCQ5YfTwU5n_khZx-WJEkZKQ
-    icon: simple-icons:youtube
     group: youtube
     color: '#ff0000'
     color2: '#ff6b6b'
@@ -170,7 +159,6 @@ actionLinks:
   - id: youtube-alphabravomedia
     label: AlphaBravoMedia
     url: https://youtube.com/@alphabravomedia
-    icon: simple-icons:youtube
     group: youtube
     color: '#8f3f37'
     color2: '#f0a097'
@@ -181,7 +169,6 @@ actionLinks:
   - id: youtube-islamic
     label: Our Jamaah
     url: https://www.youtube.com/@ourjamaah
-    icon: simple-icons:youtube
     group: youtube
     color: '#776a32'
     color2: '#d9c56c'
@@ -196,7 +183,6 @@ actionLinks:
     group: support
   - id: patreon
     url: https://www.patreon.com/c/AyoubAbedrabbo
-    icon: simple-icons:patreon
     label: Support me on Patreon
     group: support
     color: 'oklch(0.26 0.012 255)'
@@ -205,7 +191,6 @@ actionLinks:
   - id: kofi
     label: Ko-fi
     url: https://ko-fi.com/ayoubab1/10
-    icon: simple-icons:kofi
     group: support
     color: '#ff5e5b'
     color2: '#ff9b98'
@@ -216,7 +201,6 @@ actionLinks:
   - id: cash-app
     label: CashApp
     url: https://cash.app/ayoubab1
-    icon: simple-icons:cashapp
     group: support
     color: '#00cf31'
     color2: '#7df39a'
@@ -227,7 +211,6 @@ actionLinks:
   - id: venmo
     label: Venmo
     url: https://venmo.com/u/Ayoub-Abedrabbo
-    icon: simple-icons:venmo
     group: support
     color: '#008cff'
     color2: '#83cbff'
@@ -238,7 +221,6 @@ actionLinks:
   - id: paypal
     label: Paypal
     url: https://paypal.me/AyoubAbedrabbo
-    icon: simple-icons:paypal
     group: support
     color: '#003087'
     color2: '#009cde'

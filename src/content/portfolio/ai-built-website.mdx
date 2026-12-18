@@ -4,7 +4,7 @@ title: Building ayoubabed.xyz with AI
 status: complete
 category: Web development
 seoDescription: How I direct AI development for my personal portfolio, contact hub, and Cloudflare-backed photo galleries using Astro, Tailwind, and shadcn/ui.
-summary: My personal portfolio, contact hub, and photo galleries, built through AI-directed development with Astro, Tailwind, shadcn/ui, and Cloudflare.
+summary: I built this site with AI so people can see my work, get in touch and download their event photos.
 featuredImage: ../../assets/client-work/ayoubabed-xyz-home.png
 imageAlt: An earlier version of the ayoubabed.xyz portfolio homepage
 imageWidth: 1280
@@ -27,11 +27,6 @@ tools:
   - shadcn MCP server
   - context-mode MCP
   - Caveman
-outcomes:
-  - Built a personal home for my portfolio, contact exchange, channels, and links
-  - Added event galleries with photo browsing, favorites, and downloads
-  - Kept Cloudflare usage within its free allowances at the current scale
-  - Made the source code public
 links:
   - label: Live site
     url: https://ayoubabed.xyz
@@ -41,36 +36,14 @@ links:
     url: https://yahalausa.net
 ---
 
-## The website is the work
+## How I deliver photos
 
-I built ayoubabed.xyz as the website I can share when someone wants to know who I am, see my work, find my channels, or view photographs from an event. I own the direction and review the result while AI writes and revises the implementation.
+I upload photos from my Android app to galleries like [Sanad's wedding gallery](/galleries/sanad-silwadi-wedding/). Guests can save favorites in their browser, download one photo or get the whole set.
 
-I used Claude and Codex during development. I now use Codex for the ongoing work. The important part of my role is choosing what the site needs, supplying context, reviewing the output, and checking that the result works for the people using it.
+I use Astro for the pages, Cloudflare Workers for the galleries and R2 for photo storage. As of October 2026, my usage was within Cloudflare's free allowances.
 
-## A portfolio and a working gallery system
+## Where AI comes in
 
-The site uses Astro for its pages and content, Tailwind CSS for styling, and shadcn/ui components for shared interface controls. Portfolio entries are written in MDX so each project can have its own story and media while sharing a consistent layout.
+I decide what the site needs and give the AI examples of how I want it to look. It writes the code. I try the pages myself, check the layout and ask for changes. I started with Claude and Codex and now use Codex.
 
-The site also includes server-side gallery services through Cloudflare Workers, with event photographs stored in R2. It is more than a static collection of pages: visitors can browse photos, keep favorites in their browser, and download individual images or a collection.
-
-I also use a personal Android companion app to upload photographs to the website galleries. It supports my delivery workflow; the website remains the place visitors go to see the work.
-
-## Directing and checking the AI
-
-I connect documentation tools such as Astro MCP and shadcn MCP so the agent can consult references while working. Other tools, including context-mode and Caveman, help manage long development sessions.
-
-The work is iterative. I explain the visitor's needs, review the interface, ask for changes, and check the implementation. A concrete visual reference helps establish the direction; inspecting real pages and interactions helps keep subsequent changes consistent.
-
-## Owning photo delivery
-
-The gallery system gives me control over how photographs are presented and delivered. The [Sanad wedding gallery](/galleries/sanad-silwadi-wedding/) is one example of that workflow.
-
-As of October 2026, my Cloudflare usage remains within the free allowances. That describes the site's current usage rather than a promise that hosting every future feature or volume of photographs will always be free.
-
-## Continuing the work
-
-The recurring challenge is keeping new features consistent with what is already there. I review typography, spacing, interactions, and content as the site grows, alongside checks for errors and regressions.
-
-I apply the same AI-directed development approach to [yahalausa.net](https://yahalausa.net), which I continue to update for Ya Hala with Haithum. Its audience and publishing needs shape that site separately from my own portfolio.
-
-The [source code is public on GitHub](https://github.com/Today20092/ayoub-linktree-project). I also share what I learn on my [AlphaBravoMedia channel](https://youtube.com/@alphabravomedia).
+I also work this way on [Ya Hala's website](https://yahalausa.net). I share the [code for this site on GitHub](https://github.com/Today20092/ayoub-linktree-project) and what I learn on [AlphaBravoMedia](https://youtube.com/@alphabravomedia).

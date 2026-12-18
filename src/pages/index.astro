@@ -1,5 +1,7 @@
 ---
 import '../styles.css'
+import { getImage } from 'astro:assets'
+import face from '@/assets/client-work/ya-hala-the-joe-show/youssef-hussein-close-up.jpg'
 
 // Host-based middleware routes the payments subdomain before rendering this page.
 export const prerender = false
@@ -11,6 +13,8 @@ import HomeElsewhere from '../components/sections/home/HomeElsewhere.astro'
 import HomeIntro from '../components/sections/home/HomeIntro.astro'
 import HomeSupport from '../components/sections/home/HomeSupport.astro'
 import HomeWork from '../components/sections/home/HomeWork.astro'
+import { serviceDirectory } from '@/lib/service-directory'
+import PageContainer from '@/components/layout/PageContainer.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import { getPortfolioCards } from '../lib/portfolio-cards'
 import { personEntity } from '../lib/service-offer'
@@ -33,6 +37,12 @@ const {
   ogImageType,
 } = siteConfig.site
 const { socialLinks, actionLinks, youtubeChannels } = siteConfig
+const hero = {
+  src: face,
+  widths: [480, 800, 1200, 1800],
+  sizes: '(min-width: 768px) 58vw, 100vw',
+}
+const preload = await getImage(hero)
 const baseUrl = getBaseUrl(import.meta.env.BASE_URL)
 const currentYear = new Date().getFullYear()
 const canonicalUrl = new URL(baseUrl, Astro.site).toString()
@@ -104,13 +114,20 @@ const structuredData = {
   structuredData={structuredData}
   activeNav="home"
 >
-  <main
-    id="main-content"
-    data-motion-home
-    class="mx-auto w-full max-w-screen-2xl px-4 py-6 text-left sm:px-6 sm:py-8 lg:px-8"
-  >
+  <link
+    slot="head"
+    rel="preload"
+    as="image"
+    media="(min-width: 768px)"
+    href={preload.src}
+    imagesrcset={preload.srcSet.attribute}
+    imagesizes={hero.sizes}
+    fetchpriority="high"
+  />
+  <PageContainer width="portfolio" data-motion-home class="text-left">
     <MotionPreview />
     <HomeIntro
+      {hero}
       shareTitle={shareTitle}
       shareText={shareText}
       shareUrl={canonicalUrl}
@@ -126,17 +143,9 @@ const structuredData = {
         aria-label="Services"
         class="mt-5 flex flex-wrap gap-x-6 text-sm font-semibold"
       >
-        {[
-          ['podcast-production', 'Podcasts'],
-          ['event-portraits', 'Event photography'],
-          ['video-production', 'Video production'],
-          ['web-development', 'Websites & apps'],
-        ].map(([slug, label]) => (
-          <a
-            class="link inline-flex min-h-11 items-center"
-            href={'/services/' + slug + '/'}
-          >
-            {label}
+        {Object.values(serviceDirectory).map((service) => (
+          <a class="link inline-flex min-h-11 items-center" href={service.path}>
+            {'shortTitle' in service ? service.shortTitle : service.title}
           </a>
         ))}
       </nav>
@@ -154,5 +163,5 @@ const structuredData = {
       </p>
     </section>
     <HomeSupport currentYear={currentYear} />
-  </main>
+  </PageContainer>
 </BaseLayout>

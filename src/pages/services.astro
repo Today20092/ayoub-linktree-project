@@ -7,32 +7,12 @@ import podcast from '@/assets/client-work/ya-hala-the-joe-show/youssef-hussein-c
 import event from '@/assets/client-work/bayaan-academy/graduate-portrait-blue.webp'
 import video from '@/assets/client-work/ya-hala-the-joe-show/joe-and-haithum-wide.jpg'
 import web from '@/assets/technical-work/waft-site.png'
-const services = [
-  {
-    slug: 'podcast-production',
-    title: 'Podcast production',
-    line: 'Compare packages and plan a recording month.',
-    image: podcast,
-  },
-  {
-    slug: 'event-portraits',
-    title: 'Event photography',
-    line: 'See coverage options and starting prices.',
-    image: event,
-  },
-  {
-    slug: 'video-production',
-    title: 'Video production',
-    line: 'Plan an interview or a location shoot.',
-    image: video,
-  },
-  {
-    slug: 'web-development',
-    title: 'Websites & apps',
-    line: 'Explore my software and discuss a project.',
-    image: web,
-  },
-]
+import { serviceDirectory, type ServiceKey } from '@/lib/service-directory'
+const images = { podcast, event, video, web }
+const services = (Object.keys(serviceDirectory) as ServiceKey[]).map((key) => ({
+  ...serviceDirectory[key],
+  image: images[key],
+}))
 ---
 
 <BaseLayout
@@ -44,8 +24,8 @@ const services = [
   <PageContainer width="wide" class="py-12">
     <h1 class="display-hero">Services</h1>
     <div class="grid sm:grid-cols-2 gap-x-5 gap-y-10 mt-9">
-      {services.map(({ slug, title, line, image }) => (
-        <a href={'/services/' + slug + '/'} class="group">
+      {services.map(({ path, title, line, image }) => (
+        <a href={path} class="group">
           <Image
             src={image}
             alt=""

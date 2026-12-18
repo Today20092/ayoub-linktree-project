@@ -235,6 +235,39 @@ function parseTimeRange(value: string) {
     })
 }
 
+function GalleryLink({ url, label }: { url: string; label: string }) {
+  const [status, setStatus] = React.useState('')
+  async function copy() {
+    try {
+      await navigator.clipboard.writeText(url)
+      setStatus('Link copied.')
+    } catch {
+      setStatus('Select the link and copy it manually.')
+    }
+  }
+  return (
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)_auto] items-center gap-2">
+      <code className="bg-muted truncate rounded-md px-3 py-2 text-sm select-all">
+        {url}
+      </code>
+      <Button
+        type="button"
+        variant="outline"
+        size="icon"
+        className="size-11"
+        aria-label={label}
+        title={label}
+        onClick={copy}
+      >
+        <Copy aria-hidden="true" />
+      </Button>
+      <span role="status" className="col-span-2 text-sm empty:hidden">
+        {status}
+      </span>
+    </div>
+  )
+}
+
 export default function AdminGallery({
   eventSlug,
   eventMeta,
@@ -804,25 +837,14 @@ export default function AdminGallery({
         <div className="grid gap-6 lg:grid-cols-2">
           <Card>
             <CardHeader>
-              <CardTitle>Gallery links</CardTitle>
-              <CardDescription>
-                Copy the public gallery link for sharing.
-              </CardDescription>
+              <CardTitle>Public gallery link</CardTitle>
             </CardHeader>
-            <CardContent className="grid gap-3">
-              <code className="bg-muted truncate rounded-md px-3 py-2 text-sm">
-                {publicGalleryUrl}
-              </code>
-              <Button
-                type="button"
-                variant="outline"
-                onClick={() =>
-                  void navigator.clipboard.writeText(publicGalleryUrl)
-                }
-              >
-                <Copy data-icon="inline-start" aria-hidden="true" />
-                Copy public link
-              </Button>
+            <CardContent>
+              <GalleryLink
+                key={publicGalleryUrl}
+                url={publicGalleryUrl}
+                label="Copy public link"
+              />
             </CardContent>
           </Card>
 
@@ -909,18 +931,10 @@ export default function AdminGallery({
                       className="border-border grid gap-2 rounded-lg border p-3 text-sm"
                     >
                       <p className="font-medium">{invite.guest_name}</p>
-                      <code className="bg-muted truncate rounded-md px-2 py-1 text-xs">
-                        {url}
-                      </code>
-                      <Button
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => void navigator.clipboard.writeText(url)}
-                      >
-                        <Copy data-icon="inline-start" aria-hidden="true" />
-                        Copy link
-                      </Button>
+                      <GalleryLink
+                        url={url}
+                        label={`Copy upload link for ${invite.guest_name}`}
+                      />
                     </div>
                   )
                 })}

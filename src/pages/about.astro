@@ -2,6 +2,8 @@
 import '../styles.css'
 
 import { Image } from 'astro:assets'
+import { Mail } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
 import portrait from '../assets/ayoub-portrait.jpg'
 import BaseLayout from '../layouts/BaseLayout.astro'
 import PageContainer from '../components/layout/PageContainer.astro'
@@ -104,17 +106,20 @@ const canonicalUrl = new URL('/about/', Astro.site).toString()
         You can browse my{' '}
         <a class="link-quiet" href="/">
           portfolio
-        </a>
-        , look through the{' '}
+        </a>{' '}
+        or look through the{' '}
         <a class="link-quiet" href="/galleries/">
           event galleries
-        </a>
-        , or{' '}
-        <a class="link-quiet" href="/contact/">
-          get in touch
         </a>
         .
       </p>
     </div>
+    <a
+      class={buttonVariants({ size: 'lg', className: 'mt-8 min-h-12' })}
+      href="/contact/"
+    >
+      <Mail aria-hidden="true" />
+      Work with me
+    </a>
   </PageContainer>
 </BaseLayout>

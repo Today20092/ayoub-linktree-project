@@ -30,6 +30,7 @@ import {
 import PodcastPricing, { PodcastFaq } from '../../components/PodcastPricing'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import PageContainer from '../../components/layout/PageContainer.astro'
+import ServiceHero from '@/components/layout/ServiceHero.astro'
 import ServiceSection from '../../components/layout/ServiceSection.astro'
 import episodePhoto from '../../assets/client-work/chop-shop-episode-151.jpg'
 import erchidWorkshop from '../../assets/client-work/erchid-workshop.webp'
@@ -112,42 +113,43 @@ const stats = [
   structuredData={offerStructuredData(podcastOffer, canonicalUrl)}
 >
   <PageContainer width="wide">
-    <section
-      aria-labelledby="podcast-title"
-      class="grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20"
+    <ServiceHero
+      titleId="podcast-title"
+      eyebrow="Mobile podcast production / Tampa, FL"
+      actionSpacing="mt-7"
     >
-      <div class="min-w-0">
-        <p class="eyebrow mb-5">Mobile podcast production / Tampa, FL</p>
-        <h1 id="podcast-title" class="display-hero">
-          You bring the conversation.
-          <br />
-          <em>I bring the studio.</em>
-        </h1>
-        <p class="text-muted-foreground mt-5 max-w-lg text-lg leading-8">
-          I record your show in 4K at your location and deliver the finished
-          episode in three days. With Full Service, I also handle the clips,
-          publishing and audience reports.
-        </p>
-        <div class="mt-7 flex flex-wrap items-center gap-5">
-          <a href="#pricing" class={buttonVariants({ size: 'lg' })}>
-            See packages
-          </a>
-          <a href="#estimate" class="link text-sm font-medium">
-            Estimate my podcast
-          </a>
-          <a href={caseStudy} class="link text-sm font-medium">
-            Read the Chop Shop Show case study ↗
-          </a>
-        </div>
-        <div class="mt-6 flex flex-wrap gap-2">
-          <Badge variant="secondary">
-            {`From ${formatUsd(headlineStartingPrice(podcastOffer))} per episode`}
-          </Badge>
-          <Badge variant="secondary">Travel within 30 miles included</Badge>
-          <Badge variant="secondary">Next-day delivery available</Badge>
-        </div>
+      <Fragment slot="title">
+        You bring the conversation.
+        <br />
+        <em>I bring the studio.</em>
+      </Fragment>
+      <Fragment slot="lead">
+        I record your show in 4K at your location and deliver the finished
+        episode in three days. With Full Service, I also handle the clips,
+        publishing and audience reports.
+      </Fragment>
+      <Fragment slot="actions">
+        <a
+          href="#pricing"
+          class={buttonVariants({
+            size: 'lg',
+            className: 'min-h-12 rounded-lg px-5',
+          })}
+        >
+          Estimate my podcast
+        </a>
+        <a href={caseStudy} class="link text-sm font-medium">
+          Read the Chop Shop Show case study ↗
+        </a>
+      </Fragment>
+      <div class="mt-6 flex flex-wrap gap-2">
+        <Badge variant="secondary">
+          {`From ${formatUsd(headlineStartingPrice(podcastOffer))} per episode`}
+        </Badge>
+        <Badge variant="secondary">Travel within 30 miles included</Badge>
+        <Badge variant="secondary">Next-day delivery available</Badge>
       </div>
-      <figure class="min-w-0">
+      <figure slot="media" class="min-w-0">
         <Image
           src={episodePhoto}
           alt="Three Chop Shop Show hosts recording an episode at a table"
@@ -161,7 +163,7 @@ const stats = [
           The Chop Shop Show, recorded on location and livestreamed.
         </figcaption>
       </figure>
-    </section>
+    </ServiceHero>
 
     <Separator />
 
@@ -283,14 +285,12 @@ const stats = [
       eyebrow="04 / Packages"
     >
       <Fragment slot="title">
-        Pick your starting point.
-        <em>Add what your show needs.</em>
+        Plan your<em>recording month.</em>
       </Fragment>
       <p slot="lead">
-        Every package includes on-location recording up to 2 hours, all
-        equipment, a professional color grade, and full audio mastering. Prices
-        are per episode. Add a livestream in the calculator below. For multiple
-        camera angles or live switching, ask for a custom quote.
+        Prices are per episode. I bring the gear and record up to two hours on
+        location. For multiple cameras or live switching, ask for a custom
+        quote.
       </p>
       <PodcastPricing client:load />
       <Alert className="mt-10">

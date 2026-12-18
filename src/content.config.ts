@@ -90,7 +90,9 @@ const portfolio = defineCollection({
       galleryDescription: z.string().optional(),
       downloadAllUrl: z.url().optional(),
       gallery: z.array(portfolioImage).default([]),
-      videos: z.array(portfolioVideo).default([]),
+      videos: z
+        .array(portfolioVideo.extend({ poster: portfolioAsset.optional() }))
+        .default([]),
       upcomingVideo: upcomingPortfolioVideo.optional(),
     })
   },

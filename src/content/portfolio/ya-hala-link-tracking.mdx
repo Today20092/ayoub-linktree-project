@@ -4,7 +4,7 @@ title: 'Ya Hala: link tracking for sponsors and guests'
 status: complete
 category: Analytics and automation
 seoDescription: How I set up a self-hosted Sink link shortener on Cloudflare for Ya Hala with Haithum, so every sponsor and guest link in his videos shows how many people clicked.
-summary: Branded short links on go.yahalausa.net that show Haithum how many viewers his videos send to each sponsor and guest.
+summary: I set up short links so Haithum can show sponsors and guests how often people click through from Ya Hala.
 featuredImage: ../../assets/client-work/ya-hala-sink-analytics.png
 imageAlt: Sink analytics dashboard for go.yahalausa.net showing 494 visits and 320 visitors over seven days, with a trend chart
 imageWidth: 1280
@@ -20,11 +20,6 @@ tools:
   - Cloudflare KV
   - Cloudflare Workers Analytics Engine
   - Claude Code
-outcomes:
-  - 3,138 tracked visits from 2,685 visitors in the last 90 days
-  - Visitors from 54 countries, about 85% in the United States
-  - Clicks traced back to Facebook, Instagram, YouTube, and X
-  - Runs on Haithum's own Cloudflare account, so he owns the links and the data
 links:
   - label: Ya Hala USA
     url: https://www.yahalausa.net
@@ -32,35 +27,12 @@ links:
     url: https://github.com/Today20092/Sink_Ayoub
 ---
 
-## Why a social media creator needs link tracking
+Each sponsor or guest gets a link on `go.yahalausa.net` for captions, video descriptions and on-screen text. I set up [Sink](https://github.com/Today20092/Sink_Ayoub) on Haithum's Cloudflare account so he owns the links and the data. I use AI coding tools to create new links.
 
-Haithum makes Ya Hala, a show about Arab-American businesses and communities.
-His sponsors and guests want to know one thing: did people actually come from
-the video? A plain website link can't answer that. A short link that counts
-every click can.
+## What the links tell us
 
-## What I set up
+In one 90-day report, Sink estimated 3,138 visits from 2,685 visitors across 54 countries. October 28, 2026 was the busiest day, with 220 visits. About 85% of visitors were in the US.
 
-I deployed [Sink](https://github.com/Today20092/Sink_Ayoub), an open-source link
-shortener, on Haithum's own Cloudflare account at `go.yahalausa.net`. Each
-sponsor and guest gets a short, branded link for video descriptions, captions,
-and on-screen text. The dashboard shows visits, unique visitors, where people
-came from, and what devices they used.
+Sink samples its logs, so the counts are approximate. Haithum shares each sponsor's figures privately.
 
-I set it up and create new links with AI coding agents. A new sponsor link takes
-a sentence, not a trip through a settings page.
-
-## What it shows
-
-In the last 90 days, the links recorded 3,138 visits from 2,685 visitors in 54
-countries. The busiest day was October 28, 2026, with 220 visits. About 29% of visitors were on an iPhone, which fits an
-audience that watches on social apps. Sink samples its access log, so treat
-these numbers as close estimates.
-
-Per-sponsor numbers stay private between Haithum and his partners.
-
-## The same setup on my own sites
-
-I run the same service for my own work at `go.ayoubabed.xyz` and
-`go.alphabravomedia.co`. For more on how the show is filmed and edited, read
-[the Ya Hala production workflow](/portfolio/ya-hala-workflow/).
+I use the same setup at `go.ayoubabed.xyz` and `go.alphabravomedia.co`. You can also see [how we produce Ya Hala](/portfolio/ya-hala-workflow/).
