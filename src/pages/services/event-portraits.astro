@@ -7,6 +7,7 @@ import { buttonVariants } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import PageContainer from '../../components/layout/PageContainer.astro'
+import ServiceHero from '@/components/layout/ServiceHero.astro'
 import ServiceSection from '../../components/layout/ServiceSection.astro'
 import EventPortraitInquiry from '../../components/sections/services/EventPortraitInquiry.astro'
 import angelPortrait from '../../assets/portraits/angel-birthday-cover.jpg'
@@ -106,45 +107,39 @@ const proof = [
     fetchpriority="high"
   />
   <PageContainer width="wide">
-    <section
-      aria-labelledby="experience-title"
-      class="grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20"
+    <ServiceHero
+      titleId="experience-title"
+      eyebrow="Ayoub Abedrabbo / Event photography / Tampa, FL"
     >
-      <div class="min-w-0">
-        <p class="eyebrow mb-5">
-          Ayoub Abedrabbo / Event photography / Tampa, FL
-        </p>
-        <h1 id="experience-title" class="display-hero">
-          Good company.
-          <br />
-          Great memories.
-          <br />
-          <em>Already in the gallery.</em>
-        </h1>
-        <p class="text-muted-foreground mt-5 max-w-lg text-lg leading-8">
-          Enjoy your event. I’ll photograph the people who make it yours—with
-          portraits included and a gallery that updates within minutes.
-        </p>
-        <div class="mt-6 flex flex-wrap items-center gap-5">
-          <a
-            href="#inquiry"
-            class={buttonVariants({
-              size: 'lg',
-              className:
-                'h-auto min-h-11 max-w-full px-5 py-3 whitespace-normal',
-            })}
-          >
-            Let’s plan your event<span aria-hidden="true">↗</span>
-          </a>
-          <a href="#pricing" class="link text-sm font-medium">
-            See starting prices
-          </a>
-        </div>
-        <p class="text-muted-foreground mt-5 text-xs">
-          {`From ${formatUsd(headlineStartingPrice(eventPortraitOffer))} · You host. Your guests get the photos free.`}
-        </p>
-      </div>
-      <figure class="relative min-w-0 pb-12 md:pb-16">
+      <Fragment slot="title">
+        Good company.
+        <br />
+        Great memories.
+        <br />
+        <em>Already in the gallery.</em>
+      </Fragment>
+      <Fragment slot="lead">
+        Enjoy your event. I’ll photograph the people who make it yours—with
+        portraits included and a gallery that updates within minutes.
+      </Fragment>
+      <Fragment slot="actions">
+        <a
+          href="#inquiry"
+          class={buttonVariants({
+            size: 'lg',
+            className: 'h-auto min-h-11 max-w-full px-5 py-3 whitespace-normal',
+          })}
+        >
+          Let’s plan your event<span aria-hidden="true">↗</span>
+        </a>
+        <a href="#pricing" class="link text-sm font-medium">
+          See starting prices
+        </a>
+      </Fragment>
+      <p class="text-muted-foreground mt-5 text-xs">
+        {`From ${formatUsd(headlineStartingPrice(eventPortraitOffer))} · You host. Your guests get the photos free.`}
+      </p>
+      <figure slot="media" class="relative min-w-0 pb-12 md:pb-16">
         <Image
           src={angelPortrait}
           alt="Angel celebrating his birthday with family around the cake"
@@ -166,7 +161,7 @@ const proof = [
           </a>
         </figcaption>
       </figure>
-    </section>
+    </ServiceHero>
 
     <Separator />
 

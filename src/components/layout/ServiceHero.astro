@@ -1,0 +1,29 @@
+---
+interface Props {
+  titleId: string
+  eyebrow: string
+  actionSpacing?: 'mt-6' | 'mt-7'
+}
+
+const { titleId, eyebrow, actionSpacing = 'mt-6' } = Astro.props
+---
+
+<section
+  aria-labelledby={titleId}
+  class="grid items-center gap-10 py-10 sm:py-16 lg:grid-cols-2 lg:gap-16 lg:py-20"
+>
+  <div class="min-w-0">
+    <p class="eyebrow mb-5">{eyebrow}</p>
+    <h1 id={titleId} class="display-hero">
+      <slot name="title" />
+    </h1>
+    <p class="text-muted-foreground mt-5 max-w-lg text-lg leading-8">
+      <slot name="lead" />
+    </p>
+    <div class:list={[actionSpacing, 'flex flex-wrap items-center gap-5']}>
+      <slot name="actions" />
+    </div>
+    <slot />
+  </div>
+  <slot name="media" />
+</section>

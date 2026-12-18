@@ -4,15 +4,15 @@ A page loads route data, sets metadata and lists its bands in order. A layout ow
 
 ## Where things go
 
-| Folder                        | Holds                                                                              |
-| ----------------------------- | ---------------------------------------------------------------------------------- |
-| `src/pages/`                  | Routes only                                                                        |
-| `src/layouts/`                | `BaseLayout.astro`: `<html>`, `<head>`, header and the main slot                   |
-| `src/components/layout/`      | Page frame pieces: `PageContainer`, `PageHeader`, `ServiceSection`, upload shell   |
-| `src/components/sections/<p>` | One page band each, grouped by page area: `home`, `portfolio`, `gallery`, services |
-| `src/components/`             | Pieces used by several bands or pages, and the React tools (gallery, upload, face) |
-| `src/components/ui/`          | Generic shadcn/UI SDK primitives                                                   |
-| `src/lib/`, `src/data/`       | Plain TypeScript and static data                                                   |
+| Folder                        | Holds                                                                                           |
+| ----------------------------- | ----------------------------------------------------------------------------------------------- |
+| `src/pages/`                  | Routes only                                                                                     |
+| `src/layouts/`                | `BaseLayout.astro`: `<html>`, `<head>`, header and the main slot                                |
+| `src/components/layout/`      | Page frame pieces: `PageContainer`, `PageHeader`, `ServiceHero`, `ServiceSection`, upload shell |
+| `src/components/sections/<p>` | One page band each, grouped by page area: `home`, `portfolio`, `gallery`, services              |
+| `src/components/`             | Pieces used by several bands or pages, and the React tools (gallery, upload, face)              |
+| `src/components/ui/`          | Generic shadcn/UI SDK primitives                                                                |
+| `src/lib/`, `src/data/`       | Plain TypeScript and static data                                                                |
 
 ## What may import what
 
@@ -53,4 +53,4 @@ The test reads `import`, `export … from`, `import()` and `<script src>` in `.a
 
 - Sections may import `components/layout/` pieces, because the shared page primitives in [DESIGN.md](../DESIGN.md) live there.
 - Earlier components stay at the root of `src/components/`. Move one only as its own change.
-- Several pages still hold their own bands (for example the event photography hero, experience, proof and pricing bands, and the portfolio detail hero, story and links). Extract them when they next change.
+- Several pages still hold their own bands (for example the event photography experience, proof and pricing bands, and the portfolio detail hero, story and links). Extract them when they next change.
