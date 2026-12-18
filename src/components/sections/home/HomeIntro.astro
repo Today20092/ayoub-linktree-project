@@ -4,7 +4,7 @@ import face from '@/assets/client-work/ya-hala-the-joe-show/youssef-hussein-clos
 import site from '@/assets/technical-work/yahala-site.png'
 import waft from '@/assets/technical-work/waft-site.png'
 import ShareSite from '@/components/ShareSite.astro'
-import { simpleIconBody } from '@/lib/simple-icons'
+import BrandIcon from '@/components/BrandIcon.astro'
 import type { ActionLink, SocialLink } from '@/lib/site-config'
 interface Props {
   shareUrl: string
@@ -104,11 +104,7 @@ const work = [
     ))}
     <div class="flex items-center sm:ml-auto">
       {socialLinks
-        .filter(
-          (link) =>
-            ['instagram', 'github', 'linkedin'].includes(link.id) &&
-            simpleIconBody(link.icon),
-        )
+        .filter((link) => ['instagram', 'github', 'linkedin'].includes(link.id))
         .map((link) => (
           <a
             href={link.url}
@@ -116,12 +112,7 @@ const work = [
             title={link.label}
             class="size-11 inline-grid place-items-center hover:text-link"
           >
-            <svg
-              aria-hidden="true"
-              class="size-5"
-              viewBox="0 0 24 24"
-              set:html={simpleIconBody(link.icon)}
-            />
+            <BrandIcon url={link.url} />
           </a>
         ))}
     </div>

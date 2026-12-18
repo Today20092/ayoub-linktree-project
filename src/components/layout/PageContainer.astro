@@ -2,21 +2,25 @@
 // The page's <main>. `narrow` is prose-width with its own vertical padding;
 // `wide` is the service-page width, where each section owns its padding.
 interface Props {
-  width?: 'narrow' | 'wide'
+  width?: 'narrow' | 'wide' | 'portfolio'
+  'data-motion-home'?: boolean
   class?: string
 }
 
-const { width = 'narrow', class: className } = Astro.props
+const { width = 'narrow', class: className, ...attrs } = Astro.props
 const widths = {
   narrow: 'max-w-3xl py-10 sm:py-14 lg:py-20',
   wide: 'max-w-screen-xl self-center',
+  portfolio: 'max-w-screen-2xl py-6 sm:py-8',
 }
 ---
 
 <main
+  {...attrs}
   id="main-content"
   class:list={[
-    'mx-auto w-full scroll-mt-20 px-4 sm:px-6 lg:px-8',
+    'mx-auto w-full px-4 sm:px-6 lg:px-8',
+    width !== 'portfolio' && 'scroll-mt-20',
     widths[width],
     className,
   ]}

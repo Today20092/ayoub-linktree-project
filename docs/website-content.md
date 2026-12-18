@@ -6,6 +6,8 @@ The homepage opens with a production still and two software projects. /connect/ 
 
 Edit `src/data/site.yaml` for profile information, social and contact links, YouTube channels, and support links. `src/lib/site-config.ts` reads the configuration. `src/pages/index.astro` loads portfolio cards and lists the homepage bands in `src/components/sections/home/`.
 
+For external brand marks, use `BrandIcon.astro` with the destination URL. The component uses monochrome SVG masks from [Peleda Favicons](https://github.com/peleda-app/favicons). Save the response from `https://favicons.page/mono/<domain>` as `src/assets/brands/<domain>.svg` to serve it locally. For multicolor artwork, save the `/color/<domain>` response as `<domain>.color.svg` in the same folder. Check the logo before saving. Domains without a local file use the hosted service. Keep the site's own portrait icons in `public/`.
+
 The homepage shows six hand-picked projects, listed in `featuredSlugs` in `src/pages/index.astro`, and links to `/portfolio/`, which lists every project with filters. `src/lib/portfolio-cards.ts` builds the cards and the filter tags for both pages; a project can set `thumbnail` and `thumbnailAlt` when its card image should differ from `featuredImage`. The homepage footer links to `/payments/` instead of listing each support link. `src/components/WorkWithMe.astro` is the "Contact Ayoub" prompt on the homepage, `/portfolio/`, and every project page.
 
 Run `pnpm run update:youtube` to refresh `src/data/latest-youtube-videos.json`. The updater uses cached data when YouTube cannot be reached. Portfolio videos are entered separately in each project's MDX frontmatter.

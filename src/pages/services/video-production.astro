@@ -1,11 +1,12 @@
 ---
 import '@/styles.css'
-import { Image } from 'astro:assets'
+import { serviceDirectory } from '@/lib/service-directory'
 import image from '@/assets/client-work/ya-hala-the-joe-show/joe-and-haithum-wide.jpg'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PageContainer from '@/components/layout/PageContainer.astro'
-import { inquiryEmail } from '@/lib/service-offer'
-const title = 'Video production'
+import ServiceDetail from '@/components/sections/services/ServiceDetail.astro'
+const service = 'video'
+const { title, path } = serviceDirectory[service]
 const description =
   'I film interviews, events and on-location stories in Tampa. I handle lighting, sound and camera work, and can edit the footage for your audience.'
 ---
@@ -13,40 +14,17 @@ const description =
 <BaseLayout
   title={title + ' | Ayoub Abedrabbo'}
   description={description}
-  canonicalUrl={new URL('/services/video-production/', Astro.site).href}
+  canonicalUrl={new URL(path, Astro.site).href}
   activeNav="services"
 >
   <PageContainer>
-    <a class="link" href="/services/?view=all">
-      All services
-    </a>
-    <h1 class="display-hero mt-6">{title}</h1>
-    <p class="my-6 text-lg leading-8">{description}</p>
-    <a href="/portfolio/ya-hala-the-joe-show/" class="link">
-      <Image
-        src={image}
-        alt=""
-        widths={[480, 800, 1440]}
-        sizes="(max-width:768px) 94vw, 720px"
-        class="w-full mb-3"
-      />
-      See the Joe Show production
-    </a>
-    <h2 class="text-2xl font-bold mt-10">Request a quote</h2>
-    <p class="my-4">
-      Tell me the location, date, number of speakers and where the video will be
-      published.
-    </p>
-    <a
-      class="link"
-      href={
-        'mailto:' +
-        inquiryEmail +
-        '?subject=' +
-        encodeURIComponent(title + ' inquiry')
-      }
-    >
-      Email Ayoub
-    </a>
+    <ServiceDetail
+      service={service}
+      description={description}
+      image={image}
+      projectHref="/portfolio/ya-hala-the-joe-show/"
+      projectLabel="See the Joe Show production"
+      prompt="What are you filming, how many people will speak, and where will you share it?"
+    />
   </PageContainer>
 </BaseLayout>

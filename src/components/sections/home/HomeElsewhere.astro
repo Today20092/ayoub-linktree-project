@@ -1,9 +1,8 @@
 ---
-import { Image } from 'astro:assets'
 import { BookOpen, ChevronRight } from 'lucide-react'
 
-import keetIcon from '@/assets/keet.svg?raw'
-import { simpleIconBody } from '@/lib/simple-icons'
+import BrandIcon from '@/components/BrandIcon.astro'
+import { cn } from '@/lib/utils'
 import type { SocialLink, YoutubeChannel } from '@/lib/site-config'
 
 type Props = {
@@ -15,11 +14,15 @@ type Props = {
 const { channels, socialLinks, standalone = false } = Astro.props
 const ChannelGroup = standalone ? 'div' : 'details'
 
+// Center the 20px icon on the first 24px line, even when a label wraps.
+const linkRow =
+  'text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring grid min-h-12 min-w-0 grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3 rounded-sm px-2 py-3 leading-6 transition-colors focus-visible:ring-2 focus-visible:outline-none [&>:first-child]:mt-0.5'
+
 const brandColors: Record<string, string> = {
-  'simple-icons:instagram': 'text-(--brand-instagram)',
-  'simple-icons:facebook': 'text-(--brand-facebook)',
-  'simple-icons:linkedin': 'text-(--brand-linkedin)',
-  'simple-icons:discord': 'text-(--brand-discord)',
+  instagram: 'text-(--brand-instagram)',
+  'tampa-bay-muslims': 'text-(--brand-facebook)',
+  linkedin: 'text-(--brand-linkedin)',
+  discord: 'text-(--brand-discord)',
 }
 
 const chatIds = ['discord', 'keet']
@@ -73,39 +76,12 @@ const socialGroups = [
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                class="text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring grid min-h-12 min-w-0 grid-cols-[1.25rem_minmax(0,1fr)] items-center gap-3 rounded-sm px-2 py-2 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+                class={linkRow}
               >
-                <span
-                  class:list={[
-                    'inline-flex size-5 items-center justify-center [&_svg]:size-5',
-                    standalone && brandColors[link.icon],
-                  ]}
-                  aria-hidden="true"
-                >
-                  {link.id === 'keet' ? (
-                    <Fragment set:html={keetIcon} />
-                  ) : link.iconUrl ? (
-                    <Image
-                      src={link.iconUrl}
-                      alt=""
-                      width={107}
-                      height={117}
-                      class="size-5"
-                    />
-                  ) : simpleIconBody(link.icon) ? (
-                    <svg
-                      class="size-5"
-                      viewBox="0 0 24 24"
-                      set:html={simpleIconBody(link.icon)}
-                    />
-                  ) : (
-                    // No simple-icons id: use the site's own icon as a mask tinted with currentColor.
-                    <span
-                      class="size-5 bg-current"
-                      style={`mask: url(https://favicons.page/mono/${new URL(link.url).hostname}) center / contain no-repeat`}
-                    />
-                  )}
-                </span>
+                <BrandIcon
+                  url={link.url}
+                  class={cn(standalone && brandColors[link.id])}
+                />
                 <span class="min-w-0 wrap-anywhere">
                   <span class="underline decoration-dotted underline-offset-4">
                     {link.label}
@@ -146,21 +122,12 @@ const socialGroups = [
               href={channel.videosUrl}
               target="_blank"
               rel="noopener noreferrer"
-              class="text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring grid min-h-12 w-full grid-cols-[1.25rem_minmax(0,1fr)] items-start gap-3 rounded-sm px-2 py-3 transition-colors focus-visible:ring-2 focus-visible:outline-none"
+              class={linkRow}
             >
-              <span
-                class:list={[
-                  'mt-0.5 inline-flex size-5 items-center justify-center',
-                  standalone && 'text-(--brand-youtube)',
-                ]}
-                aria-hidden="true"
-              >
-                <svg
-                  class="size-5"
-                  viewBox="0 0 24 24"
-                  set:html={simpleIconBody('simple-icons:youtube')}
-                />
-              </span>
+              <BrandIcon
+                url={channel.videosUrl}
+                class={standalone ? 'text-(--brand-youtube)' : undefined}
+              />
               <span class="min-w-0 wrap-anywhere">
                 <span class="underline decoration-dotted underline-offset-4">
                   {channel.name}
@@ -171,10 +138,7 @@ const socialGroups = [
               </span>
             </a>
           ))}
-          <a
-            href="https://islam.ayoubabed.xyz/"
-            class="text-foreground hover:bg-accent hover:text-accent-foreground focus-visible:ring-ring grid min-h-12 w-full grid-cols-[1.25rem_minmax(0,1fr)] items-center gap-3 rounded-sm px-2 py-2 transition-colors focus-visible:ring-2 focus-visible:outline-none"
-          >
+          <a href="https://islam.ayoubabed.xyz/" class={linkRow}>
             <BookOpen size={20} aria-hidden="true" />
             <span>
               <span class="underline decoration-dotted underline-offset-4">

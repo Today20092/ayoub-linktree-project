@@ -26,8 +26,6 @@ export type SiteFeatures = {
 export type SocialLink = {
   id: string
   url: string
-  icon: string
-  iconUrl?: string
   label: string
   description?: string
   color: string
@@ -82,7 +80,7 @@ export type ActionLink = {
   id: string
   label: string
   url: string
-  icon: string
+  icon?: string
   group: 'primary' | 'youtube' | 'support'
   color?: string
   color2?: string

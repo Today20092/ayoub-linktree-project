@@ -22,6 +22,7 @@ import {
 import { buttonVariants } from '../../components/ui/button'
 import { Separator } from '../../components/ui/separator'
 import { eventGalleries } from '../../data/event-galleries'
+import PageContainer from '@/components/layout/PageContainer.astro'
 import BaseLayout from '../../layouts/BaseLayout.astro'
 import {
   eventPortraitPath,
@@ -182,10 +183,7 @@ const hasDetails = Boolean(
     imagesizes={heroPreload.attributes.sizes}
     fetchpriority="high"
   />
-  <main
-    id="main-content"
-    class="mx-auto w-full max-w-screen-2xl px-4 py-6 sm:px-6 sm:py-8 lg:px-8"
-  >
+  <PageContainer width="portfolio">
     <MotionPreview />
     <header class="mx-auto max-w-4xl" data-reveal="fade">
       <Breadcrumb>
@@ -563,5 +561,5 @@ const hasDetails = Boolean(
       )}
       <WorkWithMe class="mx-auto max-w-4xl" />
     </article>
-  </main>
+  </PageContainer>
 </BaseLayout>

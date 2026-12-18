@@ -1,0 +1,225 @@
+---
+import { Camera, Video, Mic, CodeXml, Ellipsis, Mail, Copy } from 'lucide-react'
+import { buttonVariants } from '@/components/ui/button'
+import { inputClassName } from '@/components/ui/input'
+import { inquiryEmail } from '@/lib/service-offer'
+import { cn } from '@/lib/utils'
+
+import { serviceDirectory } from '@/lib/service-directory'
+interface Props {
+  service?: 'video' | 'web'
+  prompt?: string
+}
+const { service, prompt } = Astro.props
+const extraFields =
+  service === 'web'
+    ? ['Target launch', 'Budget']
+    : ['Location', 'Preferred date', 'Budget']
+const services = [
+  { name: 'Photography', Icon: Camera },
+  { name: 'Video', Icon: Video },
+  { name: 'Podcast', Icon: Mic },
+  { name: 'Software', Icon: CodeXml },
+  { name: 'Other', Icon: Ellipsis },
+]
+const control = cn(inputClassName, 'min-h-12 rounded-xl px-3 md:text-base')
+---
+
+<form
+  hidden
+  id="project-inquiry"
+  data-recipient={inquiryEmail}
+  aria-label="Project inquiry"
+  class="mt-6 space-y-6"
+>
+  {service ? (
+    <input
+      type="hidden"
+      name="service"
+      value={serviceDirectory[service].title}
+    />
+  ) : (
+    <fieldset>
+      <legend class="mb-3 font-medium">Project type</legend>
+      <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
+        {services.map(({ name, Icon }) => (
+          <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-1 py-3 text-sm last:col-span-full hover:bg-muted has-checked:border-primary has-checked:bg-primary/10 has-checked:font-bold has-focus-visible:ring-2 has-focus-visible:ring-ring sm:flex-col sm:last:col-span-1">
+            <input
+              class="sr-only"
+              type="radio"
+              name="service"
+              required
+              value={name}
+            />
+            <Icon className="size-5 text-primary" aria-hidden="true" />
+            {name}
+          </label>
+        ))}
+      </div>
+    </fieldset>
+  )}
+  <label class="grid gap-2 font-medium">
+    Your name
+    <input
+      name="client"
+      autocomplete="name"
+      required
+      pattern=".*\S.*"
+      maxlength="100"
+      class={control}
+    />
+  </label>
+  <label class="grid gap-2 font-medium">
+    {prompt ?? 'Project details'}
+    <textarea
+      name="brief"
+      required
+      rows="4"
+      placeholder={service ? undefined : 'What would you like to make?'}
+      class={cn(control, 'h-auto resize-y py-3')}
+    ></textarea>
+  </label>
+  <details>
+    <summary class="cursor-pointer py-2 font-medium">
+      {service === 'web' ? 'Launch date & budget' : 'Location, date & budget'}{' '}
+      <span class="text-muted-foreground text-sm">(optional)</span>
+    </summary>
+    <div
+      class:list={[
+        'mt-3 grid gap-4',
+        extraFields.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3',
+      ]}
+    >
+      {extraFields.map((label) => (
+        <label class="grid gap-2 text-sm">
+          {label}
+          <input name={label} class={control} />
+        </label>
+      ))}
+    </div>
+  </details>
+  <div>
+    <div class="flex flex-wrap items-center gap-3">
+      <button
+        type="submit"
+        class={buttonVariants({
+          size: 'lg',
+          className: 'min-h-12 rounded-lg px-5 max-sm:w-full',
+        })}
+      >
+        <Mail aria-hidden="true" />
+        Open email draft
+      </button>
+      <button
+        type="submit"
+        value="copy"
+        class={buttonVariants({
+          variant: 'ghost',
+          size: 'lg',
+          className: 'min-h-12 rounded-lg px-5 max-sm:w-full',
+        })}
+      >
+        <Copy aria-hidden="true" />
+        Copy draft
+      </button>
+    </div>
+    <p class="mt-3 text-sm text-muted-foreground" role="status">
+      Review and send the draft in your email app.
+    </p>
+    <textarea
+      hidden
+      readonly
+      aria-label="Email draft"
+      rows="7"
+      class={cn(control, 'mt-3 h-auto py-3')}
+    ></textarea>
+  </div>
+</form>
+{service && (
+  <noscript>
+    <a
+      class="link"
+      href={
+        'mailto:' +
+        inquiryEmail +
+        '?subject=' +
+        encodeURIComponent(serviceDirectory[service].title + ' inquiry')
+      }
+    >
+      {inquiryEmail}
+    </a>
+  </noscript>
+)}
+<script>
+  const form = document.querySelector<HTMLFormElement>('#project-inquiry')
+  if (form) {
+    const status = form.querySelector('[role=status]')!
+    const output = form.querySelector(
+      'textarea[readonly]',
+    ) as HTMLTextAreaElement
+    const brief = form.querySelector(
+      'textarea[name=brief]',
+    ) as HTMLTextAreaElement
+    const initial = status.textContent
+    form.addEventListener('input', () => {
+      brief.setCustomValidity('')
+      output.hidden = true
+      status.textContent = initial
+    })
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault()
+      if (!brief.value.trim()) {
+        brief.setCustomValidity('Please describe your project.')
+        brief.reportValidity()
+        return
+      }
+      const data = new FormData(form)
+      const value = (name: string) => String(data.get(name) ?? '').trim()
+      const subject = value('service') + ' inquiry from ' + value('client')
+      const extras = Array.from(data.keys())
+        .filter((key) => !['client', 'service', 'brief'].includes(key))
+        .filter((key) => value(key))
+        .map((key) => key + ': ' + value(key))
+      const body = [
+        'Hi Ayoub,',
+        value('brief'),
+        extras.join('\r\n'),
+        'Thanks,\r\n' + value('client'),
+      ]
+        .filter(Boolean)
+        .join('\r\n\r\n')
+      const recipient = form.dataset.recipient
+      const href =
+        'mailto:' +
+        recipient +
+        '?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(body)
+      output.value =
+        'To: ' + recipient + '\nSubject: ' + subject + '\n\n' + body
+      if (
+        event.submitter instanceof HTMLButtonElement &&
+        event.submitter.value === 'copy'
+      ) {
+        try {
+          await navigator.clipboard.writeText(output.value)
+          status.textContent = 'Draft copied. Paste it into your email app.'
+          return
+        } catch {
+          status.textContent = 'Select and copy the draft below.'
+        }
+      } else if (href.length > 2000) {
+        status.textContent =
+          'This draft may be too long for an email link. Copy it below to keep the full message.'
+      } else {
+        status.textContent = 'If your email app didn’t open, use Copy draft.'
+        window.location.href = href
+        return
+      }
+      output.hidden = false
+      output.select()
+    })
+    form.hidden = false
+  }
+</script>

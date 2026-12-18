@@ -1,5 +1,4 @@
-import { eventPortraitOffer } from './event-portrait-offer'
-import { podcastOffer } from './podcast-offer'
+import { serviceDirectory } from './service-directory'
 
 // The one list of static public pages. Dynamic routes (portfolio entries,
 // galleries) are generated where they are served; see docs/website-content.md.
@@ -68,15 +67,15 @@ export const publicRoutes: readonly PublicRoute[] = [
     cache: true,
   },
   {
-    path: '/services/video-production/',
-    label: 'Video production',
+    path: serviceDirectory.video.path,
+    label: serviceDirectory.video.title,
     footer: true,
     sitemap: true,
     cache: true,
   },
   {
-    path: '/services/web-development/',
-    label: 'Websites & apps',
+    path: serviceDirectory.web.path,
+    label: serviceDirectory.web.title,
     footer: true,
     sitemap: true,
     cache: true,
@@ -100,8 +99,8 @@ export const publicRoutes: readonly PublicRoute[] = [
     },
   },
   {
-    path: eventPortraitOffer.path,
-    label: eventPortraitOffer.name,
+    path: serviceDirectory.event.path,
+    label: serviceDirectory.event.title,
     navLabel: 'Events',
 
     footer: true,
@@ -109,8 +108,8 @@ export const publicRoutes: readonly PublicRoute[] = [
     cache: true,
   },
   {
-    path: podcastOffer.path,
-    label: 'Podcasts',
+    path: serviceDirectory.podcast.path,
+    label: serviceDirectory.podcast.shortTitle,
 
     footer: true,
     sitemap: true,

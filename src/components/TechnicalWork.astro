@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets'
-import simpleIcons from '@iconify-json/simple-icons/icons.json'
+import BrandIcon from '@/components/BrandIcon.astro'
 import { ArrowUpRight, Download, Play } from 'lucide-react'
 
 import ayoubabedShot from '@/assets/technical-work/ayoubabed-site.png'
@@ -149,7 +149,6 @@ const tools = [
   },
 ]
 
-const githubIcon = simpleIcons.icons.github.body
 const focusRing =
   'focus-visible:ring-ring focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none'
 const textLink =
@@ -189,12 +188,7 @@ const textLink =
       rel="noopener noreferrer"
       class:list={[textLink, 'hover:bg-accent px-2']}
     >
-      <svg
-        class="size-5"
-        viewBox="0 0 24 24"
-        aria-hidden="true"
-        set:html={githubIcon}
-      />
+      <BrandIcon url="https://github.com" class="size-5" />
       GitHub profile
     </a>
   </div>
@@ -273,12 +267,7 @@ const textLink =
           rel="noopener noreferrer"
           class={textLink}
         >
-          <svg
-            class="size-4"
-            viewBox="0 0 24 24"
-            aria-hidden="true"
-            set:html={githubIcon}
-          />
+          <BrandIcon url="https://github.com" class="size-4" />
           Source on GitHub
         </a>
       </div>

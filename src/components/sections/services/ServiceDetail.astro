@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets'
+import type { ImageMetadata } from 'astro'
+import ProjectInquiry from '@/components/ProjectInquiry.astro'
+import { serviceDirectory } from '@/lib/service-directory'
+
+interface Props {
+  service: 'video' | 'web'
+  description: string
+  image: ImageMetadata
+  projectHref: string
+  projectLabel: string
+  prompt: string
+}
+
+const { service, description, image, projectHref, projectLabel, prompt } =
+  Astro.props
+const { title } = serviceDirectory[service]
+---
+
+<a class="link" href="/services/?view=all">
+  All services
+</a>
+<h1 class="display-hero mt-6">{title}</h1>
+<p class="my-6 text-lg leading-8">{description}</p>
+<a href={projectHref} class="link">
+  <Image
+    src={image}
+    alt=""
+    widths={[480, 800, 1440]}
+    sizes="(max-width:768px) 94vw, 720px"
+    class="w-full mb-3"
+  />
+  {projectLabel}
+</a>
+<section
+  id="inquiry"
+  class="mt-14 border-t pt-10"
+  aria-labelledby="quote-title"
+>
+  <h2 id="quote-title" class="text-3xl font-semibold tracking-tight">
+    Request a quote
+  </h2>
+  <ProjectInquiry service={service} prompt={prompt} />
+</section>

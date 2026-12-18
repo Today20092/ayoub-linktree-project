@@ -34,7 +34,7 @@ Use the installed shadcn primitives in `src/components/ui/`: `button` (`buttonVa
 ### Use these, not hand-rolled classes
 
 - Page layout, from `src/components/layout/`:
-  - `PageContainer` is the page's `<main id="main-content">`. `width="narrow"` (default) is prose width with its own vertical padding (about, contact, privacy, 404); `width="wide"` is the 1280px service and admin width, where sections own their padding. Pass only extra layout through `class`.
+  - `PageContainer` is the page's `<main id="main-content">`. `width="narrow"` (default) is prose width with its own vertical padding (about, contact, privacy, 404); `width="wide"` is the 1280px service and admin width, where sections own their padding. Use `width="portfolio"` for the homepage, portfolio grid and project details. Preserve `data-motion-home` on the homepage. Pass only extra layout through `class`.
   - `PageHeader` renders the eyebrow, the page's `<h1>` (`title` prop), and a lead paragraph (`slot="lead"`). Other content goes in the default slot; attributes such as `data-reveal` and `class` go on the `<header>`.
   - Use `ServiceHero` for a two-column service introduction. Supply `eyebrow` and `titleId` to label the section with its single h1. Provide `title`, `lead`, `actions` and `media` slots. Keep the figure and caption together in `media`, and put pricing notes or badges in the default slot.
   - `ServiceSection` is a numbered service-page section: `eyebrow`, `titleId`, optional `id` (adds `scroll-mt-24`), `layout="stack" | "split"`, `stickyIntro`. Slots: `title` (wrap the accent line in `<em>`), `lead`, and the default content slot. Separate sections with `<Separator />`.
