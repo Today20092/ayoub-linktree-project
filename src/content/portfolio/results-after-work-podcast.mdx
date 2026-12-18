@@ -5,7 +5,7 @@ seoTitle: Results After Work Podcast Production
 seoDescription: Podcast production for Tony Baker, including set design, three-camera iPhone recording, multicam editing, audio mixing, YouTube publishing, and short clips.
 status: complete
 category: Podcast production
-summary: A completed podcast engagement turning a spare room and three existing iPhones into a recording setup, with multicam editing, audio mixing, and YouTube delivery.
+summary: Tony Baker had a spare room and three iPhones. We turned them into a podcast studio.
 featuredImage: ../../assets/client-work/results-after-work-podcast.jpg
 heroVideo: WKKvL0OxSo8
 imageAlt: Results After Work episode thumbnail for Tony Baker's interview with Shilaan Haak
@@ -34,12 +34,6 @@ tools:
   - AI writing models
   - vidIQ for thumbnail generation
   - OpusClip
-outcomes:
-  - Produced the recording, edit, audio mix, and YouTube upload for the episodes shown here
-  - Helped design and build the podcast set and develop the show's logo
-  - Set up cloud uploads so the cameras could stay on location while I edited off-site
-  - Used episode transcripts to develop title options, descriptions, and YouTube chapter markers
-  - Used the client's existing iPhones to avoid buying three dedicated cameras
 galleryHeading: Building and recording in the set
 gallery:
   - src: ../../assets/client-work/results-after-work-session.webp
@@ -59,44 +53,31 @@ videos:
     label: Shilaan Haak interview
     title: '20 Years of Property Management Secrets: How to Protect Your Real Estate Investment | Shilaan Haak'
     publishedAt: '2026-08-20'
-    description: Tony Baker interviews Shilaan Haak about property management. I handled recording, multicam editing, audio mixing, and uploading the finished episode.
+    description: Tony Baker interviews Shilaan Haak about property management.
   - youtubeId: oYsEvlb8-XQ
+    poster: ../../assets/client-work/youtube-oYsEvlb8-XQ.jpg
     label: Rima Olabi interview
     title: Is Tampa Really Collapsing? Top Realtor Rima Olabi Answers
     publishedAt: '2026-08-12'
-    description: A conversation about Tampa's real estate market, recorded and edited through the same three-camera production workflow.
+    description: A conversation about Tampa's real estate market.
 ---
 
 import { Image } from 'astro:assets'
 import loudnessReport from '../../assets/client-work/results-after-work-youlean.png'
 
-## An idea, a spare room, and three iPhones
+## Three phones, three angles
 
-Tony Baker owns the [Arab Tampa Facebook group](https://www.facebook.com/groups/arabtampaofficial/) and hosts Results After Work. He had wanted to start a podcast for years. When he reached out to me, he had a spare room and three iPhones, but no production equipment beyond the phones.
+Tony runs the [Arab Tampa Facebook group](https://www.facebook.com/groups/arabtampaofficial/) and had wanted to start a podcast for years. He booked guests and sponsors and hosted the interviews.
 
-I helped turn that starting point into a recording setup, then handled recording, multicam editing, audio mixing, and YouTube uploads for the episodes shown here. Tony arranged the guests and sponsors, conducted the interviews, and approved the releases.
+Tony bought the furnishings for a room he designed with ChatGPT. I helped him set it up and worked on the logo. We used felt-backed panels and a carpet to soften the sound.
 
-## Making the room work
+I put my lights in the corners and mounted Tony's three iPhone 16s on small tripods. We recorded with the Blackmagic Camera app. Blackmagic Cloud let me edit in DaVinci Resolve while the phones stayed at Tony's place.
 
-Tony brought a room concept he had developed with ChatGPT and purchased the furnishings and materials. I helped adapt the space for recording. We chose slatted panels with felt backing for acoustic treatment in the small room, alongside chairs, a carpet, and two microphones. I also helped develop the show's logo.
+## Keeping voices at a steady volume
 
-I brought my own amaran COB 60x S lights with softboxes and positioned them in the corners around the interview. Small tripods and MagSafe mounts kept the phone setup compact and easy to mount.
+I didn't want listeners reaching for the volume every time someone got louder or quieter. I recorded the microphones on a Zoom F8n Pro in 32-bit float and also sent audio to the phones.
 
-## Three cameras, one remote editing workflow
-
-We chose to use Tony's existing iPhones to keep the equipment budget low. That avoided buying a dedicated camera for each of the three angles. I recorded with three iPhone 16 cameras using the Blackmagic Camera app, then cut the angles together in a multicam edit in DaVinci Resolve.
-
-Blackmagic Cloud let me work on the footage off-site while the iPhones stayed at the recording location. That meant I could move into post-production without collecting the cameras after each session.
-
-## Audio built around the conversation
-
-The microphone setup uses Shure MV7+ microphones, with a RODE PodMic used for some recordings. I recorded through a Zoom F8n Pro in 32-bit float and also fed audio to the iPhones.
-
-In the edit, I use EQ, compression, and limiting to keep the dialogue clear and control changes in volume. I use Youlean Loudness Meter 2 to inspect loudness, dialogue range, and true peaks alongside listening to the mix. Someone listening to a full interview should not have to keep reaching for the volume control when a speaker gets louder or quieter.
-
-### Measuring the final audio
-
-This Youlean Loudness Meter 2 report analyzes the final audio for the Samah Abukdeir interview. The stereo file runs 1:01:40 at 48 kHz. The readings below preserve the report's dialogue-gated labels.
+I used EQ, compression and limiting, then listened back and checked the mix in Youlean. Here's the report for Samah Abukdeir's interview, which ran 1:01:40.
 
 <figure>
   <Image
@@ -123,20 +104,10 @@ This Youlean Loudness Meter 2 report analyzes the final audio for the Samah Abuk
 | Maximum short-term loudness  |     -14.6 LUFS |
 | Maximum true peak            |      -1.1 dBTP |
 
-The dialogue-gated reading measures speech within the program. It is separate from overall integrated loudness. Selecting the YouTube preset provides a measurement reference; it does not establish that an export meets a loudness target.
+The dialogue reading measures speech only. The YouTube preset gives a reference, so the report alone can't tell you whether the whole episode met a loudness target.
 
-## Using the transcript to prepare the YouTube release
+## How Tony reviewed each episode
 
-I run Whisper through a script on my computer to transcribe each episode. That transcript becomes the source for AI-assisted descriptions, title options, and YouTube chapter markers.
+It took me about a day to cut the three angles together for Tony to review. I removed the parts he flagged and uploaded each episode to YouTube once he approved it.
 
-I give the model the transcript along with the goals for the episode, my publishing plans, and the audience I want to reach. I work through different options with AI models, including DeepSeek and Grok, to shape the wording around the actual conversation and the client's intentions.
-
-For Results After Work, I generated the thumbnails with vidIQ. Together, these tools help me deliver the material that goes around an episode as well as the finished video itself.
-
-## Full episodes and short clips
-
-The multicam edit took about a day before I sent Tony a full version to review. He identified passages he wanted removed, and I made those cuts. Turnaround depended on footage and proxy upload speeds, the review cycle, and the time needed to render and upload each revised version.
-
-Tony had the final say on the release. After his approval, I handled the YouTube upload. We also used OpusClip to turn moments from the full interviews into short reels.
-
-The two released episodes on this page are examples of that complete workflow. The production engagement has ended; these episodes and the technical report document the work I delivered.
+I transcribed the interviews locally with Whisper and used AI to draft titles, descriptions and chapters. I made thumbnails with vidIQ, and we used OpusClip for reels.

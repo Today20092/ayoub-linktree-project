@@ -129,10 +129,13 @@ const stats = [
         publishing and audience reports.
       </Fragment>
       <Fragment slot="actions">
-        <a href="#pricing" class={buttonVariants({ size: 'lg' })}>
-          See packages
-        </a>
-        <a href="#estimate" class="link text-sm font-medium">
+        <a
+          href="#pricing"
+          class={buttonVariants({
+            size: 'lg',
+            className: 'min-h-12 rounded-lg px-5',
+          })}
+        >
           Estimate my podcast
         </a>
         <a href={caseStudy} class="link text-sm font-medium">
@@ -282,14 +285,12 @@ const stats = [
       eyebrow="04 / Packages"
     >
       <Fragment slot="title">
-        Pick your starting point.
-        <em>Add what your show needs.</em>
+        Plan your<em>recording month.</em>
       </Fragment>
       <p slot="lead">
-        Every package includes on-location recording up to 2 hours, all
-        equipment, a professional color grade, and full audio mastering. Prices
-        are per episode. Add a livestream in the calculator below. For multiple
-        camera angles or live switching, ask for a custom quote.
+        Prices are per episode. I bring the gear and record up to two hours on
+        location. For multiple cameras or live switching, ask for a custom
+        quote.
       </p>
       <PodcastPricing client:load />
       <Alert className="mt-10">

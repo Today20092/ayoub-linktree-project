@@ -4,11 +4,11 @@ import '../styles.css'
 import {
   ArrowRight,
   Mail,
-  IdCard,
+  UserRoundPlus,
   Camera,
   Mic,
-  User,
-  Share2,
+  UserRound,
+  AtSign,
 } from 'lucide-react'
 import ProjectInquiry from '@/components/ProjectInquiry.astro'
 import BaseLayout from '../layouts/BaseLayout.astro'
@@ -102,21 +102,21 @@ const canonicalUrl = new URL('/contact/', Astro.site).toString()
         class="inline-flex min-h-11 items-center gap-2 hover:text-foreground hover:underline underline-offset-4"
         href="/AyoubA-Contact-Card.vcf"
       >
-        <IdCard className="size-4" aria-hidden="true" />
+        <UserRoundPlus className="size-4" aria-hidden="true" />
         Save contact
       </a>
       <a
-        class="inline-flex min-h-11 items-center hover:text-foreground hover:underline underline-offset-4"
+        class="inline-flex min-h-11 items-center gap-2 hover:text-foreground hover:underline underline-offset-4"
         href="/connect/"
       >
-        <Share2 className="size-4" aria-hidden="true" />
+        <AtSign className="size-4" aria-hidden="true" />
         Socials
       </a>
       <a
-        class="inline-flex min-h-11 items-center hover:text-foreground hover:underline underline-offset-4"
+        class="inline-flex min-h-11 items-center gap-2 hover:text-foreground hover:underline underline-offset-4"
         href="/about/"
       >
-        <User className="size-4" aria-hidden="true" />
+        <UserRound className="size-4" aria-hidden="true" />
         About me
       </a>
     </nav>

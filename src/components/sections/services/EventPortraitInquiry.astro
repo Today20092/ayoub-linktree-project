@@ -1,4 +1,5 @@
 ---
+import { Mail } from 'lucide-react'
 // The inquiry form and its script. The coverage radios stay in the pricing band
 // and join this form through form="event-portrait-inquiry".
 import ServiceSection from '@/components/layout/ServiceSection.astro'
@@ -158,10 +159,11 @@ const contactFieldNames = ['name', 'phone', 'email'] as const
             className: 'h-auto min-h-11 max-w-full px-5 py-3 whitespace-normal',
           })}
         >
+          <Mail data-icon="inline-start" aria-hidden="true" />
           Open email draft
         </button>
         <a href="/contact/" class="link text-sm font-medium">
-          Or use the contact page
+          Contact page
         </a>
       </div>
     </form>

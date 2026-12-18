@@ -47,10 +47,14 @@ const isYaHalaProject = projectId === 'ya-hala'
           >
             <div class="bg-muted relative aspect-video overflow-hidden">
               <Image
-                src={`https://i.ytimg.com/vi/${video.youtubeId}/mqdefault.jpg`}
+                {...(video.poster
+                  ? { src: video.poster }
+                  : {
+                      src: `https://i.ytimg.com/vi/${video.youtubeId}/mqdefault.jpg`,
+                    })}
                 alt={`Video thumbnail for ${video.title}`}
-                width={320}
-                height={180}
+                width={640}
+                height={360}
                 layout="constrained"
                 widths={[320, 480, 640]}
                 sizes="(min-width: 640px) 50vw, 100vw"
@@ -92,6 +96,7 @@ const isYaHalaProject = projectId === 'ya-hala'
         >
           <YouTubeEmbed
             youtubeId={video.youtubeId}
+            poster={video.poster}
             title={`${video.label}: ${video.title}`}
           />
           <div class="py-4">

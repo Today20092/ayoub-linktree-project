@@ -24,7 +24,7 @@ export const podcastPackages: PodcastPackage[] = [
     id: 'record',
     name: 'Record & Polish',
     startingPrice: 450,
-    tagline: 'Show up and talk. Walk away with a finished episode.',
+    tagline: 'Full episode with color grading and mastered audio.',
     delivery: '3 days',
     features: [
       'On-location recording, up to 2 hours',
@@ -39,7 +39,7 @@ export const podcastPackages: PodcastPackage[] = [
     id: 'growth',
     name: 'Growth',
     startingPrice: 750,
-    tagline: 'Give new listeners a way into the conversation.',
+    tagline: 'Add 3 animated shorts, social publishing and monthly reporting.',
     delivery: '3 days',
     featured: true,
     features: [
@@ -55,8 +55,7 @@ export const podcastPackages: PodcastPackage[] = [
     id: 'full',
     name: 'Full Service',
     startingPrice: 1000,
-    tagline:
-      'Bring the conversation. I handle the release and track what works.',
+    tagline: 'Get 6 shorts, 10 highlights, distribution and episode reports.',
     delivery: '72 hours',
     features: [
       'Everything in Growth, with 6 custom shorts total',

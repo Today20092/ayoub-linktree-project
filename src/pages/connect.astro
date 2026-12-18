@@ -67,12 +67,9 @@ const qr = await QRCode.toString(canonicalUrl, { type: 'svg', margin: 4 })
             )}
           >
             <UserRoundPlus aria-hidden="true" className="size-5" />
-            Save contact card
+            Save contact
           </a>
-          <nav
-            class="grid grid-cols-2 min-[380px]:grid-cols-4 gap-2 mt-3"
-            aria-label="Reach me"
-          >
+          <nav class="grid grid-cols-4 gap-2 mt-3" aria-label="Reach me">
             {[
               { label: 'Call', href: 'tel:' + number, icon: Phone },
               { label: 'Text', href: sms, icon: MessageSquare },
@@ -85,9 +82,11 @@ const qr = await QRCode.toString(canonicalUrl, { type: 'svg', margin: 4 })
             ].map(({ label, href, icon: Icon }) => (
               <a
                 href={href}
+                aria-label={label}
+                title={label}
                 class={cn(
                   buttonVariants({ variant: 'secondary' }),
-                  'min-h-17 flex-col gap-1.5 rounded-sm px-1 font-semibold',
+                  'min-h-12 rounded-sm px-1',
                 )}
               >
                 {Icon ? (
@@ -95,7 +94,6 @@ const qr = await QRCode.toString(canonicalUrl, { type: 'svg', margin: 4 })
                 ) : (
                   <BrandIcon url={href} class="text-(--brand-whatsapp)" />
                 )}
-                {label}
               </a>
             ))}
           </nav>
@@ -103,15 +101,16 @@ const qr = await QRCode.toString(canonicalUrl, { type: 'svg', margin: 4 })
             <button
               type="button"
               id="show-connect-qr"
+              aria-label="Show QR code"
+              title="Show QR code"
               aria-haspopup="dialog"
               aria-controls="connect-qr"
               class={cn(
-                buttonVariants({ variant: 'ghost' }),
-                'min-h-11 cursor-pointer font-bold',
+                buttonVariants({ variant: 'ghost', size: 'icon' }),
+                'size-11 cursor-pointer',
               )}
             >
               <QrCode aria-hidden="true" />
-              Show QR code
             </button>
             <ShareSite
               shareTitle={title}

@@ -43,6 +43,7 @@ links:
 #     caption: Optional visible caption
 # videos:
 #   - youtubeId: VIDEO_ID
+#     poster: ../../assets/client-work/youtube-VIDEO_ID.jpg
 #     label: Finished production
 #     title: Accessible video title
 #     publishedAt: "2026-01-01"

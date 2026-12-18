@@ -68,6 +68,7 @@ const { videos: comparisonVideos } = Astro.props
         </div>
         <YouTubeEmbed
           youtubeId={video.youtubeId}
+          poster={video.poster}
           title={`${video.label}: ${video.title}`}
         />
         <p class="text-muted-foreground leading-7">{video.description}</p>

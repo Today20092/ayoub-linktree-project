@@ -1,4 +1,5 @@
 ---
+import { Mail, MessageSquare, UserRoundPlus } from 'lucide-react'
 import { Image } from 'astro:assets'
 import face from '@/assets/client-work/ya-hala-the-joe-show/youssef-hussein-close-up.jpg'
 import site from '@/assets/technical-work/yahala-site.png'
@@ -94,12 +95,27 @@ const work = [
     aria-label="Connect with Ayoub"
     class="border-y border-border mt-7 flex flex-wrap items-center gap-x-5 py-3 text-sm"
   >
-    <a href="/contact/" class="link font-bold">
+    <a
+      href="/contact/"
+      class="link inline-flex min-h-11 items-center gap-2 font-bold"
+    >
+      <Mail className="size-4" aria-hidden="true" />
       Project inquiries
     </a>
     {primaryLinks.map((link) => (
-      <a class="link-quiet inline-flex items-center min-h-11" href={link.url}>
-        {link.id === 'contact' ? 'Save contact card' : 'Text me'}
+      <a
+        class="link-quiet inline-flex items-center gap-2 min-h-11"
+        href={link.url}
+      >
+        {link.id === 'contact' ? (
+          <>
+            <UserRoundPlus className="size-4" aria-hidden="true" /> Save contact
+          </>
+        ) : (
+          <>
+            <MessageSquare className="size-4" aria-hidden="true" /> Text me
+          </>
+        )}
       </a>
     ))}
     <div class="flex items-center sm:ml-auto">

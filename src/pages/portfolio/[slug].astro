@@ -261,6 +261,7 @@ const hasDetails = Boolean(
             youtubeId={projectData.heroVideo}
             title={`${projectData.title} featured video`}
             poster={heroImage}
+            priority
             posterAlt={heroImageAlt}
           />
         ) : typeof heroImage === 'string' ? (
@@ -529,9 +530,7 @@ const hasDetails = Boolean(
               >
                 <ArrowLeft data-icon="inline-start" aria-hidden="true" />
                 <span class="min-w-0">
-                  <small class="text-muted-foreground block text-xs font-semibold tracking-wider uppercase">
-                    Previous project
-                  </small>
+                  <span class="sr-only">Previous project: </span>
                   <span class="font-bold">{previousProject.title}</span>
                 </span>
               </a>
@@ -548,9 +547,7 @@ const hasDetails = Boolean(
                 )}
               >
                 <span class="min-w-0">
-                  <small class="text-muted-foreground block text-xs font-semibold tracking-wider uppercase">
-                    Next project
-                  </small>
+                  <span class="sr-only">Next project: </span>
                   <span class="font-bold">{nextProject.title}</span>
                 </span>
                 <ArrowRight data-icon="inline-end" aria-hidden="true" />
