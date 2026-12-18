@@ -100,7 +100,6 @@
   --info-foreground: var(--palette-white);
   --destructive-foreground: var(--palette-white);
   --typeset-theme-leading: 1.75;
-  --map-filter: brightness(1) contrast(0.92);
   --map-button-background: var(--background);
   --radius: 0.5rem;
   --sidebar: var(--palette-16);
@@ -137,7 +136,6 @@
   --info-foreground: var(--palette-viewer);
   --destructive-foreground: var(--palette-viewer);
   --typeset-theme-leading: 1.85;
-  --map-filter: brightness(0.8) contrast(1.05);
   --map-button-background: transparent;
   --secondary: var(--palette-17);
   --secondary-foreground: var(--palette-16);

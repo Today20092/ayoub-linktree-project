@@ -45,8 +45,8 @@ export default defineConfig({
         "object-src 'none'",
         "img-src 'self' data: blob: https://i.ytimg.com https://i1.ytimg.com https://photos.ayoubabed.xyz https://favicons.page",
         "font-src 'self' https://cdn.fontshare.com data:",
-        'frame-src https://www.youtube-nocookie.com https://www.openstreetmap.org',
-        "connect-src 'self' https://photos.ayoubabed.xyz https://cloudflareinsights.com",
+        'frame-src https://www.youtube-nocookie.com',
+        "connect-src 'self' https://photos.ayoubabed.xyz https://cloudflareinsights.com https://tiles.openfreemap.org",
         'upgrade-insecure-requests',
       ],
       scriptDirective: {
