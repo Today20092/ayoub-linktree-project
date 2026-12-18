@@ -1,23 +1,24 @@
 ---
 import { Mail, MessageSquare, UserRoundPlus } from 'lucide-react'
 import { Image } from 'astro:assets'
-import face from '@/assets/client-work/ya-hala-the-joe-show/youssef-hussein-close-up.jpg'
+import type { ImageMetadata } from 'astro'
 import site from '@/assets/technical-work/yahala-site.png'
 import waft from '@/assets/technical-work/waft-site.png'
 import ShareSite from '@/components/ShareSite.astro'
 import BrandIcon from '@/components/BrandIcon.astro'
 import type { ActionLink, SocialLink } from '@/lib/site-config'
 interface Props {
+  hero: { src: ImageMetadata; widths: number[]; sizes: string }
   shareUrl: string
   shareTitle: string
   shareText: string
   primaryLinks: ActionLink[]
   socialLinks: SocialLink[]
 }
-const { primaryLinks, socialLinks, ...share } = Astro.props
+const { primaryLinks, socialLinks, hero, ...share } = Astro.props
 const work = [
   {
-    src: face,
+    src: hero.src,
     name: 'Ya Hala USA × Joe Show',
     role: 'Podcast production',
     url: '/portfolio/ya-hala-the-joe-show/',
@@ -56,12 +57,8 @@ const work = [
           <Image
             src={src}
             alt=""
-            widths={i === 0 ? [480, 800, 1200, 1800] : [240, 480, 720, 1080]}
-            sizes={
-              i === 0
-                ? '(min-width: 768px) 58vw, 100vw'
-                : '(min-width: 768px) 39vw, 48vw'
-            }
+            widths={i === 0 ? hero.widths : [240, 480, 720, 1080]}
+            sizes={i === 0 ? hero.sizes : '(min-width: 768px) 39vw, 48vw'}
             loading="eager"
             fetchpriority={i === 0 ? 'high' : 'auto'}
             class="absolute inset-0 size-full object-cover"
