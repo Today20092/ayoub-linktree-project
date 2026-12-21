@@ -32,7 +32,7 @@ import BaseLayout from '../../layouts/BaseLayout.astro'
 import PageContainer from '../../components/layout/PageContainer.astro'
 import ServiceHero from '@/components/layout/ServiceHero.astro'
 import ServiceSection from '../../components/layout/ServiceSection.astro'
-import episodePhoto from '../../assets/client-work/chop-shop-episode-151.jpg'
+import episodePhoto from '../../assets/client-work/results-after-work-session.webp'
 import erchidWorkshop from '../../assets/client-work/erchid-workshop.webp'
 import alaaLecture from '../../assets/client-work/alaa-lecture.webp'
 import reportOverview from '../../assets/client-work/chop-shop-analytics-report-overview.png'
@@ -152,15 +152,19 @@ const stats = [
       <figure slot="media" class="min-w-0">
         <Image
           src={episodePhoto}
-          alt="Three Chop Shop Show hosts recording an episode at a table"
+          alt="Two people talking on a podcast set with softboxes, microphones and cameras around them"
           widths={[480, 720, 1080]}
           sizes="(min-width: 1024px) 50vw, 100vw"
           loading="eager"
           fetchpriority="high"
-          class="aspect-video w-full rounded-2xl object-cover"
+          class="aspect-[4/3] w-full object-cover"
         />
         <figcaption class="text-muted-foreground mt-3 text-sm">
-          The Chop Shop Show, recorded on location and livestreamed.
+          A spare room turned into a studio for{' '}
+          <a class="link" href="/portfolio/results-after-work-podcast/">
+            Results After Work
+          </a>
+          .
         </figcaption>
       </figure>
     </ServiceHero>

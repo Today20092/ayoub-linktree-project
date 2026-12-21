@@ -166,6 +166,7 @@ test('structured data links the live Google Maps listing', () => {
 
 test('proof projects are real portfolio entries that lead back to prices', async () => {
   assert.deepEqual([...eventPortraitProofProjects].sort(), [
+    'bayaan-academy',
     'muslim-business-chamber-2026',
     'portraits',
   ])

@@ -40,6 +40,7 @@ links:
 # gallery:
 #   - src: ../../assets/client-work/project-behind-the-scenes.webp
 #     alt: Description of the gallery image
+#     half: true # shares a row with the next image and widens the set
 #     caption: Optional visible caption
 # videos:
 #   - youtubeId: VIDEO_ID

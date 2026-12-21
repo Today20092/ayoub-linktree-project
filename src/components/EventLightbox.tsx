@@ -115,6 +115,15 @@ export default function EventLightbox({
     typeof createGallerySelection
   > | null>(null)
   const [gridRevision, setGridRevision] = React.useState(0)
+  // This island sits above the grid, so it can hydrate before the grid is parsed.
+  const [domReady, setDomReady] = React.useState(false)
+
+  React.useEffect(() => {
+    const ready = () => setDomReady(true)
+    if (document.readyState !== 'loading') return ready()
+    document.addEventListener('DOMContentLoaded', ready, { once: true })
+    return () => document.removeEventListener('DOMContentLoaded', ready)
+  }, [])
 
   React.useEffect(() => {
     const bar = selectionBarRef.current
@@ -137,7 +146,7 @@ export default function EventLightbox({
 
   React.useEffect(() => {
     const gallery = document.getElementById(galleryId)
-    if (!gallery) return
+    if (!gallery || !domReady) return
     const selection = createGallerySelection(gallery, images, shareToken)
     gridSelection.current = selection
     const refresh = () => setGridRevision((value) => value + 1)
@@ -170,7 +179,7 @@ export default function EventLightbox({
       gallery.removeEventListener('gallery:search-start', startSearch)
       gallery.removeEventListener('gallery:show-page', showPage)
     }
-  }, [galleryId, images, shareToken])
+  }, [galleryId, images, shareToken, domReady])
 
   React.useEffect(() => {
     if (!favoritesOnly) return
@@ -254,7 +263,14 @@ export default function EventLightbox({
           `${isSelected ? 'Remove' : 'Add'} photograph ${photo + 1} ${isSelected ? 'from' : 'to'} favorites`,
         )
       })
-  }, [galleryId, selected, favoritesOnly, selectionLoaded, gridRevision])
+  }, [
+    galleryId,
+    selected,
+    favoritesOnly,
+    selectionLoaded,
+    gridRevision,
+    domReady,
+  ])
 
   const toggleFavorite = React.useCallback((filename: string) => {
     setSelected((current) => {
@@ -287,7 +303,10 @@ export default function EventLightbox({
         }
       }
       const caption = slide.querySelector<HTMLElement>('[data-gallery-caption]')
-      if (caption) caption.textContent = image.caption ?? image.filename
+      if (caption) {
+        caption.textContent = image.caption ?? ''
+        caption.hidden = !image.caption
+      }
     },
     [images],
   )
@@ -638,6 +657,7 @@ export default function EventLightbox({
             <Button
               size="lg"
               disabled={downloadStatus === 'preparing'}
+              data-gallery-download="selected"
               onClick={() =>
                 startDownload({
                   kind: 'selection',
@@ -668,7 +688,8 @@ export default function EventLightbox({
         {images.length > 0 && (
           <Button
             size="lg"
-            variant={selected.size > 0 ? 'outline' : 'default'}
+            variant="outline"
+            data-gallery-download="all"
             onClick={() =>
               startDownload(
                 downloadAllUrl
@@ -686,7 +707,10 @@ export default function EventLightbox({
             }
           >
             <Download data-icon="inline-start" aria-hidden="true" />
-            Download ZIP
+            {/* A prebuilt archive can predate later uploads, so it gets no count. */}
+            {downloadAllUrl
+              ? 'Download all photos'
+              : `Download all photos (${images.length})`}
           </Button>
         )}
       </div>

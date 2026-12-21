@@ -21,6 +21,45 @@
 }
 
 /* Marketing display headings (service pages): sans medium, with an optional italic <em> accent line. */
+/* Edge to edge, out of any centered container. 50vw counts the scrollbar. */
+@utility bleed {
+  margin-inline: calc(50% - 50vw);
+}
+html:has(.bleed) {
+  overflow-x: hidden;
+}
+
+/* A photo's own light, spilled onto the page. Screen only adds light, so it
+   vanishes on the white theme instead of leaving a smudge. */
+@utility photo-glow {
+  position: absolute;
+  filter: blur(48px) saturate(1.5);
+  mix-blend-mode: screen;
+  opacity: 0.4;
+  pointer-events: none;
+}
+
+/* A photo settling into place, and the viewfinder finding focus on it. */
+@keyframes settle {
+  from {
+    scale: 1.12;
+  }
+}
+@keyframes finder-focus {
+  0% {
+    opacity: 0;
+    scale: 1.8;
+  }
+  45%,
+  70% {
+    opacity: 0.9;
+    scale: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
 @utility display-title {
   @apply font-sans font-medium text-balance;
   font-size: clamp(1.75rem, 3.1vw, 2.75rem);

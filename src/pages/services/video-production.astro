@@ -1,6 +1,9 @@
 ---
 import '@/styles.css'
 import { serviceDirectory } from '@/lib/service-directory'
+import aya from '@/assets/client-work/aya-academy.webp'
+import maan from '@/assets/client-work/maan-academy-video.webp'
+import closeUp from '@/assets/client-work/ya-hala-the-joe-show/haithum-close-up.jpg'
 import image from '@/assets/client-work/ya-hala-the-joe-show/joe-and-haithum-wide.jpg'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PageContainer from '@/components/layout/PageContainer.astro'
@@ -17,13 +20,57 @@ const description =
   canonicalUrl={new URL(path, Astro.site).href}
   activeNav="services"
 >
-  <PageContainer>
+  <PageContainer width="wide">
     <ServiceDetail
       service={service}
       description={description}
-      image={image}
-      projectHref="/portfolio/ya-hala-the-joe-show/"
-      projectLabel="See the Joe Show production"
+      image={closeUp}
+      imageAlt="Haithum speaking into a podcast microphone, with warm hotel lights and a teal edge light behind him"
+      imagePosition="60% 50%"
+      proof={{
+        label: 'Haithum on the set of Ya Hala USA × Joe Show',
+        href: '/portfolio/ya-hala-the-joe-show/',
+      }}
+      workTitle="Watch what I’ve filmed"
+      work={[
+        {
+          title: 'Ya Hala USA × Joe Show',
+          line: 'Haithum interviews Joe Show host Youssef Hussein in a busy hotel atrium in Tampa. I lit it, filmed it and mixed the sound.',
+          href: '/portfolio/ya-hala-the-joe-show/',
+          image,
+          alt: 'Youssef Hussein and Haithum smiling across a table in a hotel atrium',
+          youtubeId: 'fbo7Ed-I9U8',
+        },
+        {
+          title: 'Aya Academy',
+          line: 'American Youth Academy played this film about the class of 2026 at graduation.',
+          href: '/portfolio/aya-academy/',
+          image: aya,
+          alt: 'A graduating senior being interviewed in a gym',
+          youtubeId: '79pB2SPVQBM',
+        },
+        {
+          title: 'Ma’an Academy',
+          line: 'A fundraising film about the kids and programs, told by the owners in their own words.',
+          href: '/portfolio/maan-academy/',
+          image: maan,
+          alt: 'A smiling child doing a classroom activity',
+          youtubeId: 'zfEZwdZnUmc',
+        },
+      ]}
+      handlesTitle="What I handle"
+      handles={[
+        ['Lighting', 'I bring lights and shape them to your location.'],
+        ['Sound', 'I record the microphones and mix the voices.'],
+        [
+          'Camera',
+          'One camera or several, matched so the angles cut together.',
+        ],
+        [
+          'Editing',
+          'I can cut the story, grade the color and finish the audio.',
+        ],
+      ]}
       prompt="What are you filming, how many people will speak, and where will you share it?"
     />
   </PageContainer>

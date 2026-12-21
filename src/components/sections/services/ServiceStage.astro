@@ -13,7 +13,13 @@ import { offers } from './service-stage-offers'
       data-active={index === 0 ? '' : undefined}
       class="max-lg:relative max-lg:pb-14"
     >
-      <Image src={offer.image} alt="" width={64} loading="lazy" class="glow" />
+      <Image
+        src={offer.image}
+        alt=""
+        width={64}
+        loading="lazy"
+        class="photo-glow glow"
+      />
       <div
         data-row
         class="group relative z-10 py-5 lg:flex lg:min-h-36 lg:w-[41%] lg:flex-col lg:justify-center lg:border-t"
@@ -87,17 +93,10 @@ import { offers } from './service-stage-offers'
     position: relative;
     overflow: hidden;
   }
-  /* The photo's own light, spilled onto the page. Screen only adds light, so it
-     vanishes on the white theme instead of leaving a smudge. */
   .glow {
-    position: absolute;
     inset: 3rem -1rem auto;
     width: calc(100% + 2rem);
     height: 30%;
-    filter: blur(48px) saturate(1.5);
-    mix-blend-mode: screen;
-    opacity: 0.4;
-    pointer-events: none;
   }
   .finder {
     position: absolute;
@@ -201,7 +200,7 @@ import { offers } from './service-stage-offers'
           animation: settle 1100ms cubic-bezier(0.16, 1, 0.3, 1);
         }
         .finder {
-          animation: focus 900ms cubic-bezier(0.16, 1, 0.3, 1);
+          animation: finder-focus 900ms cubic-bezier(0.16, 1, 0.3, 1);
         }
       }
     }
@@ -221,25 +220,6 @@ import { offers } from './service-stage-offers'
     }
     to {
       clip-path: inset(0);
-    }
-  }
-  @keyframes settle {
-    from {
-      scale: 1.12;
-    }
-  }
-  @keyframes focus {
-    0% {
-      opacity: 0;
-      scale: 1.8;
-    }
-    45%,
-    70% {
-      opacity: 0.9;
-      scale: 1;
-    }
-    100% {
-      opacity: 0;
     }
   }
   @keyframes open {

@@ -20,7 +20,7 @@ Source: `src/styles.css` (shadcn tokens, OKLCH).
 ## Type
 
 - Two heading roles, each defined once in `src/styles.css` or a layout module:
-  - PageHeader uses semibold type and 1.12 line height. Portfolio and prose headings use `font-heading` (Plus Jakarta Sans), `font-extrabold`, `tracking-tight`, `text-balance`. The homepage uses a medium two-line headline.
+  - PageHeader uses semibold type and 1.12 line height. Portfolio and prose headings use `font-heading` (Plus Jakarta Sans), `font-extrabold`, `tracking-tight`, `text-balance`. The homepage uses a medium three-line headline, one line for each photo below it.
   - Marketing display headings (service pages, via `display-hero` for the h1 and `ServiceSection` for h2): Plus Jakarta Sans medium with tight tracking, plus an optional italic accent line written as `<em>` inside the heading. Never restyle headings or `em` in page CSS.
 - Eyebrow labels: the `eyebrow` utility (`text-xs`, semibold, tracked, uppercase, muted). Add the margin at the call site.
 - Body and UI: `font-sans` (Plus Jakarta Sans). It is the incumbent face; keep it.
@@ -57,7 +57,7 @@ Use the installed shadcn primitives in `src/components/ui/`: `button` (`buttonVa
 
 Keep motion minimal. The homepage and portfolio allow a brief viewfinder entrance, a subtle scroll-linked crop on project images, shared photo transitions and spring feedback. Keep the work visible throughout. Respect `prefers-reduced-motion` and `?motion=off`. Persuade pages do not use scroll-jacking or walkthrough animation.
 
-The services page uses a photo stage (`ServiceStage`): the service list drives one large photo that runs to the screen edge, with a wipe, the viewfinder and a glow taken from the photo. The glow uses `mix-blend-mode: screen` so it only adds light and disappears in the light theme. Keep it clear of text; bright photos can drop caption contrast below 4.5:1.
+The services page uses a photo stage (`ServiceStage`): the service list drives one large photo that runs to the screen edge, with a wipe, the viewfinder and a glow taken from the photo. The glow uses `mix-blend-mode: screen` so it only adds light and disappears in the light theme. Keep it clear of text; bright photos can drop caption contrast below 4.5:1. `ServiceDetail` reuses the same bleed and glow (`photo-glow`) without the switching stage. The `bleed` utility runs a band edge to edge; the homepage photos use it.
 
 ## Accessibility floor
 

@@ -59,7 +59,7 @@ export const podcastPackages: PodcastPackage[] = [
     delivery: '72 hours',
     features: [
       'Everything in Growth, with 6 custom shorts total',
-      '10 more reviewed highlights with related links',
+      '10 more AI-assisted highlights with related links',
       'Spotify video and audio distribution to connected podcast apps',
       'Analytics report after every episode',
       'Dedicated analytics dashboard and monthly strategy call',
@@ -112,7 +112,7 @@ export const podcastComparison: PodcastComparisonRow[] = [
     values: { record: false, growth: true, full: true },
   },
   {
-    name: 'Reviewed highlights',
+    name: 'AI-assisted highlights',
     values: { record: false, growth: false, full: '10' },
   },
   {
@@ -158,7 +158,7 @@ export const podcastAddOns: PodcastAddOn[] = [
     price: 150,
     onlyFor: ['record', 'growth'],
     description:
-      'AI-assisted clips with branded captions. I select and review each cut.',
+      'AI-assisted clips with branded captions. OpusClip picks the moments.',
   },
   {
     id: 'links',
@@ -317,7 +317,7 @@ export const podcastFaqs = [
   {
     question: 'How are the shorts made?',
     answer:
-      'I use HyperFrames for custom animated shorts and OpusClip to find additional highlights. I review clips before publishing. We agree on a visual style first. New graphics are quoted separately. Publishing requires channel access and related links require YouTube advanced features.',
+      'I use HyperFrames for custom animated shorts and OpusClip to find additional highlights. OpusClip posts those clips automatically, so I don’t review each one first. We agree on a visual style first. New graphics are quoted separately. Publishing requires channel access and related links require YouTube advanced features.',
   },
   {
     question: 'What about corrections and storage?',

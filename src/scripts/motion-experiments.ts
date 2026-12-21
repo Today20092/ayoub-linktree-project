@@ -26,6 +26,11 @@ export function initializeMotionExperiments(enabled: boolean) {
               ?.split(' ')
               .includes(button.dataset.filter!)
         })
+        const software = document.querySelector<HTMLElement>('#technical-work')
+        if (software)
+          software.hidden = !['all', 'software'].includes(
+            button.dataset.filter!,
+          )
         document
           .querySelectorAll('[data-filter]')
           .forEach((item) =>

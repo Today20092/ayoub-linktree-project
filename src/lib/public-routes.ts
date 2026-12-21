@@ -69,14 +69,12 @@ export const publicRoutes: readonly PublicRoute[] = [
   {
     path: serviceDirectory.video.path,
     label: serviceDirectory.video.title,
-    footer: true,
     sitemap: true,
     cache: true,
   },
   {
     path: serviceDirectory.web.path,
     label: serviceDirectory.web.title,
-    footer: true,
     sitemap: true,
     cache: true,
   },
@@ -102,16 +100,12 @@ export const publicRoutes: readonly PublicRoute[] = [
     path: serviceDirectory.event.path,
     label: serviceDirectory.event.title,
     navLabel: 'Events',
-
-    footer: true,
     sitemap: true,
     cache: true,
   },
   {
     path: serviceDirectory.podcast.path,
     label: serviceDirectory.podcast.shortTitle,
-
-    footer: true,
     sitemap: true,
     cache: true,
   },
