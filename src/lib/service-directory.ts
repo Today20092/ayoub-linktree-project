@@ -7,22 +7,18 @@ export const serviceDirectory = {
     path: podcastOffer.path,
     title: 'Podcast production',
     shortTitle: 'Podcasts',
-    line: 'Compare packages and plan a recording month.',
   },
   event: {
     path: eventPortraitOffer.path,
     title: eventPortraitOffer.name,
-    line: 'See coverage options and starting prices.',
   },
   video: {
     path: '/services/video-production/',
     title: 'Video production',
-    line: 'Plan an interview or a location shoot.',
   },
   web: {
     path: '/services/web-development/',
     title: 'Websites & apps',
-    line: 'Explore my software and discuss a project.',
   },
 } as const
 

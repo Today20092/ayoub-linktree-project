@@ -1,0 +1,266 @@
+---
+// The price list drives one large stage on desktop.
+// On phones each service carries its own full-width frame.
+import { Image } from 'astro:assets'
+import { ArrowRight } from 'lucide-react'
+import { offers } from './service-stage-offers'
+---
+
+<h1 class="display-hero relative z-10">What can I make for you?</h1>
+<ul data-stage class="relative mt-8 lg:mt-12">
+  {Object.values(offers).map((offer, index) => (
+    <li
+      data-active={index === 0 ? '' : undefined}
+      class="max-lg:relative max-lg:pb-14"
+    >
+      <Image src={offer.image} alt="" width={64} loading="lazy" class="glow" />
+      <div
+        data-row
+        class="group relative z-10 py-5 lg:flex lg:min-h-36 lg:w-[41%] lg:flex-col lg:justify-center lg:border-t"
+      >
+        <h2 class="text-3xl font-medium tracking-tight lg:text-[clamp(2rem,3.2vw,2.75rem)] lg:leading-tight">
+          <a
+            href={offer.href}
+            class="focus-visible:after:ring-ring outline-none after:absolute after:inset-0 focus-visible:after:ring-3"
+          >
+            {offer.title}
+          </a>
+        </h2>
+        <div class="mt-2 flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1">
+          <p>
+            <span class="text-lg font-bold tabular-nums">{offer.price}</span>{' '}
+            {offer.price.startsWith('From') && (
+              <span class="text-muted-foreground text-sm">{offer.unit}</span>
+            )}
+          </p>
+          <p class="text-link flex items-center gap-2 text-sm font-semibold">
+            {offer.action}
+            <ArrowRight
+              size={16}
+              aria-hidden="true"
+              className="transition-transform group-hover:translate-x-1 motion-reduce:transition-none"
+            />
+          </p>
+        </div>
+      </div>
+      <figure class="relative z-1">
+        <div class="frame max-lg:-mx-4 max-lg:aspect-[16/9] sm:max-lg:-mx-6">
+          <Image
+            src={offer.image}
+            alt={offer.alt}
+            widths={[480, 800, 1200, 1600]}
+            sizes="(min-width: 1024px) 60vw, 100vw"
+            loading={index === 0 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : undefined}
+            class="size-full object-cover"
+            style={`object-position: ${offer.focus}`}
+          />
+          <svg
+            aria-hidden="true"
+            class="finder"
+            viewBox="0 0 80 80"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.5"
+          >
+            <path d="M4 24V4H24 M56 4H76V24 M76 56V76H56 M24 76H4V56" />
+          </svg>
+        </div>
+        <figcaption class="mt-4 lg:flex lg:items-baseline lg:justify-between lg:gap-10">
+          <p class="text-muted-foreground max-w-prose leading-7">
+            {offer.line}
+          </p>
+          <a
+            href={offer.proofHref}
+            class="link inline-flex min-h-11 shrink-0 items-center text-sm"
+          >
+            {offer.proof}
+          </a>
+        </figcaption>
+      </figure>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .frame {
+    position: relative;
+    overflow: hidden;
+  }
+  /* The photo's own light, spilled onto the page. Screen only adds light, so it
+     vanishes on the white theme instead of leaving a smudge. */
+  .glow {
+    position: absolute;
+    inset: 3rem -1rem auto;
+    width: calc(100% + 2rem);
+    height: 30%;
+    filter: blur(48px) saturate(1.5);
+    mix-blend-mode: screen;
+    opacity: 0.4;
+    pointer-events: none;
+  }
+  .finder {
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 7rem;
+    color: var(--scrim-foreground);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  /* The stage runs past the container; 50vw counts the scrollbar. */
+  :global(html) {
+    overflow-x: hidden;
+  }
+
+  @media (min-width: 1024px) {
+    [data-stage] {
+      /* From the container to the screen edge, capped on very wide screens. */
+      --bleed: clamp(2rem, 50vw - 38rem, 24rem);
+    }
+    figure {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      left: 46%;
+      right: calc(-1 * var(--bleed));
+      display: flex;
+      flex-direction: column;
+      visibility: hidden;
+    }
+    .frame {
+      flex: 1;
+      min-height: 0;
+    }
+    figcaption {
+      padding-right: var(--bleed);
+      min-height: 3.5rem;
+    }
+    .glow {
+      inset: -3rem auto auto calc(46% - 4rem);
+      width: calc(54% + 4rem + var(--bleed));
+      height: calc(100% - 7rem); /* Stay clear of the caption text. */
+      opacity: 0;
+    }
+    h2 {
+      color: var(--muted-foreground);
+    }
+    li[data-active] {
+      figure {
+        z-index: 2;
+        visibility: visible;
+      }
+      .glow {
+        opacity: 0.4;
+      }
+      h2 {
+        color: var(--foreground);
+      }
+    }
+    [data-row]::before {
+      content: '';
+      position: absolute;
+      inset: -1px 0 auto;
+      height: 1px;
+      background: var(--link);
+      scale: 0 1;
+      transform-origin: left;
+    }
+    li[data-active] [data-row]::before {
+      scale: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    @media (min-width: 1024px) {
+      /* The old frame stays underneath until the new one has wiped over it. */
+      figure {
+        transition: visibility 0s 700ms;
+      }
+      li[data-active] figure {
+        transition-delay: 0s;
+      }
+      li:not([data-active]) figcaption {
+        visibility: hidden;
+      }
+      .glow {
+        transition: opacity 700ms;
+      }
+      h2 {
+        transition: color 200ms;
+      }
+      [data-row]::before {
+        transition: scale 700ms cubic-bezier(0.16, 1, 0.3, 1);
+      }
+      li[data-active] {
+        .frame {
+          animation: wipe 700ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .frame img {
+          animation: settle 1100ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .finder {
+          animation: focus 900ms cubic-bezier(0.16, 1, 0.3, 1);
+        }
+      }
+    }
+    @media (max-width: 1023px) {
+      @supports (animation-timeline: view()) {
+        .frame {
+          animation: open linear both;
+          animation-timeline: view();
+          animation-range: entry 0% cover 35%;
+        }
+      }
+    }
+  }
+  @keyframes wipe {
+    from {
+      clip-path: inset(0 0 0 100%);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+  @keyframes settle {
+    from {
+      scale: 1.12;
+    }
+  }
+  @keyframes focus {
+    0% {
+      opacity: 0;
+      scale: 1.8;
+    }
+    45%,
+    70% {
+      opacity: 0.9;
+      scale: 1;
+    }
+    100% {
+      opacity: 0;
+    }
+  }
+  @keyframes open {
+    from {
+      clip-path: inset(10% 1rem);
+    }
+    to {
+      clip-path: inset(0);
+    }
+  }
+</style>
+
+<script>
+  // The last service pointed at or focused stays on stage.
+  const rows = document.querySelectorAll('[data-stage] > li')
+  rows.forEach((row) => {
+    const show = () =>
+      rows.forEach((other) =>
+        other.toggleAttribute('data-active', other === row),
+      )
+    row.querySelector('[data-row]')!.addEventListener('pointerenter', show)
+    row.addEventListener('focusin', show)
+  })
+</script>
