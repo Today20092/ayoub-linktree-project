@@ -2,17 +2,7 @@
 import '@/styles.css'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PageContainer from '@/components/layout/PageContainer.astro'
-import { Image } from 'astro:assets'
-import podcast from '@/assets/client-work/ya-hala-the-joe-show/youssef-hussein-close-up.jpg'
-import event from '@/assets/client-work/bayaan-academy/graduate-portrait-blue.webp'
-import video from '@/assets/client-work/ya-hala-the-joe-show/joe-and-haithum-wide.jpg'
-import web from '@/assets/technical-work/waft-site.png'
-import { serviceDirectory, type ServiceKey } from '@/lib/service-directory'
-const images = { podcast, event, video, web }
-const services = (Object.keys(serviceDirectory) as ServiceKey[]).map((key) => ({
-  ...serviceDirectory[key],
-  image: images[key],
-}))
+import ServiceStage from '@/components/sections/services/ServiceStage.astro'
 ---
 
 <BaseLayout
@@ -21,27 +11,15 @@ const services = (Object.keys(serviceDirectory) as ServiceKey[]).map((key) => ({
   canonicalUrl={new URL('/services/', Astro.site).href}
   activeNav="services"
 >
-  <PageContainer width="wide" class="py-12">
-    <h1 class="display-hero">Services</h1>
-    <div class="grid sm:grid-cols-2 gap-x-5 gap-y-10 mt-9">
-      {services.map(({ path, title, line, image }) => (
-        <a href={path} class="group">
-          <Image
-            src={image}
-            alt=""
-            widths={[400, 720, 1200]}
-            sizes="(min-width:640px) 47vw, 94vw"
-            class="w-full aspect-[2.2] object-cover object-[50%_30%]"
-          />
-          <h2 class="text-2xl font-semibold mt-4 group-hover:underline">
-            {title} →
-          </h2>
-          <p class="text-muted-foreground mt-2">{line}</p>
-        </a>
-      ))}
+  <PageContainer width="wide" class="py-8 sm:py-12">
+    <ServiceStage />
+    <div class="mt-8 flex flex-wrap gap-x-8 text-sm sm:mt-10">
+      <a class="link inline-flex min-h-11 items-center" href="/contact/">
+        Not sure which one fits? Tell me about it
+      </a>
+      <a class="link inline-flex min-h-11 items-center" href="/galleries/">
+        Looking for your event photos?
+      </a>
     </div>
-    <a class="link inline-block mt-10" href="/galleries/">
-      Looking for your event photos?
-    </a>
   </PageContainer>
 </BaseLayout>

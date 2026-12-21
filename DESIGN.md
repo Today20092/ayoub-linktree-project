@@ -57,6 +57,8 @@ Use the installed shadcn primitives in `src/components/ui/`: `button` (`buttonVa
 
 Keep motion minimal. The homepage and portfolio allow a brief viewfinder entrance, a subtle scroll-linked crop on project images, shared photo transitions and spring feedback. Keep the work visible throughout. Respect `prefers-reduced-motion` and `?motion=off`. Persuade pages do not use scroll-jacking or walkthrough animation.
 
+The services page uses a photo stage (`ServiceStage`): the service list drives one large photo that runs to the screen edge, with a wipe, the viewfinder and a glow taken from the photo. The glow uses `mix-blend-mode: screen` so it only adds light and disappears in the light theme. Keep it clear of text; bright photos can drop caption contrast below 4.5:1.
+
 ## Accessibility floor
 
 - Targets at least 44px (`min-h-11`).

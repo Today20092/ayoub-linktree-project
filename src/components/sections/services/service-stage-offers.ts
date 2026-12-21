@@ -15,7 +15,6 @@ const quote = { price: 'Custom quote', unit: 'Priced for your project' }
 export const offers = {
   podcast: {
     ...serviceDirectory.podcast,
-    need: 'A show to record',
     line: 'I bring the recording gear and lights to you, then deliver the finished episode in three days.',
     price: `From ${formatUsd(headlineStartingPrice(podcastOffer))}`,
     unit: 'per episode',
@@ -29,7 +28,6 @@ export const offers = {
   },
   event: {
     ...serviceDirectory.event,
-    need: 'An event coming up',
     line: 'Portraits are included. Photos reach your gallery within minutes, and your guests get them free.',
     price: `From ${formatUsd(headlineStartingPrice(eventPortraitOffer))}`,
     unit: 'for one hour',
@@ -43,7 +41,6 @@ export const offers = {
   },
   video: {
     ...serviceDirectory.video,
-    need: 'An interview or story to film',
     line: 'I handle lighting, sound and camera work for interviews, events and location shoots, and can edit the footage.',
     ...quote,
     action: 'Get a quote',
@@ -56,7 +53,6 @@ export const offers = {
   },
   web: {
     ...serviceDirectory.web,
-    need: 'A website or app to build',
     line: 'I build websites and custom software for businesses, schools and community groups.',
     ...quote,
     action: 'Get a quote',
