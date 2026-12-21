@@ -93,7 +93,7 @@ import { offers } from './offers'
     position: absolute;
     inset: 3rem -1rem auto;
     width: calc(100% + 2rem);
-    height: 60%;
+    height: 30%;
     filter: blur(48px) saturate(1.5);
     mix-blend-mode: screen;
     opacity: 0.4;
@@ -140,7 +140,7 @@ import { offers } from './offers'
     .glow {
       inset: -3rem auto auto calc(46% - 4rem);
       width: calc(54% + 4rem + var(--bleed));
-      height: calc(100% + 3rem);
+      height: calc(100% - 7rem); /* Stay clear of the caption text. */
       opacity: 0;
     }
     h2 {
