@@ -3,20 +3,18 @@
 import '@/styles.css'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PageContainer from '@/components/layout/PageContainer.astro'
-import Choose from '@/components/sections/services/options/Choose.astro'
 import Compare from '@/components/sections/services/options/Compare.astro'
-import PriceList from '@/components/sections/services/options/PriceList.astro'
+import Stage from '@/components/sections/services/options/Stage.astro'
 
 export const prerender = true
 export const getStaticPaths = () =>
-  ['a', 'b', 'c'].map((option) => ({ params: { option } }))
+  ['a', 'a2'].map((option) => ({ params: { option } }))
 const { option } = Astro.params
-const Option = { a: Compare, b: Choose, c: PriceList }[option]!
+const Option = { a: Compare, a2: Stage }[option]!
 const links = [
   ['/services/', 'Current'],
   ['/services/options/a/', 'A'],
-  ['/services/options/b/', 'B'],
-  ['/services/options/c/', 'C'],
+  ['/services/options/a2/', 'New A'],
 ]
 ---
 
