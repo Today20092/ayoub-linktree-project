@@ -40,7 +40,7 @@ const { socialLinks, actionLinks, youtubeChannels } = siteConfig
 const hero = {
   src: face,
   widths: [480, 800, 1200, 1800],
-  sizes: '(min-width: 768px) 58vw, 100vw',
+  sizes: '(min-width: 768px) 64vw, 100vw',
 }
 const preload = await getImage(hero)
 const baseUrl = getBaseUrl(import.meta.env.BASE_URL)
@@ -150,18 +150,8 @@ const structuredData = {
         ))}
       </nav>
     </WorkWithMe>
-    <TechnicalWork />
+    <TechnicalWork compact />
     <HomeElsewhere channels={youtubeChannels} socialLinks={socialLinks} />
-    <section class="mt-12 border-t border-border pt-8">
-      <h2 class="text-3xl font-bold">About me</h2>
-      <p class="mt-4 max-w-prose leading-7">
-        I’m Ayoub Abedrabbo. I produce podcasts, photograph events and build
-        websites and apps for businesses, schools and community groups in Tampa.{' '}
-        <a class="link" href="/about/">
-          More about my background
-        </a>
-      </p>
-    </section>
     <HomeSupport currentYear={currentYear} />
   </PageContainer>
 </BaseLayout>

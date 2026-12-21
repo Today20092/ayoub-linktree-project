@@ -3,7 +3,9 @@ import { Mail, MessageSquare, UserRoundPlus } from 'lucide-react'
 import { Image } from 'astro:assets'
 import type { ImageMetadata } from 'astro'
 import site from '@/assets/technical-work/yahala-site.png'
-import waft from '@/assets/technical-work/waft-site.png'
+import portrait from '@/assets/ayoub-portrait.jpg'
+import birthday from '@/assets/portraits/angel-birthday-cover.jpg'
+import { eventPortraitProofGalleryUrl } from '@/lib/event-portrait-offer'
 import ShareSite from '@/components/ShareSite.astro'
 import BrandIcon from '@/components/BrandIcon.astro'
 import type { ActionLink, SocialLink } from '@/lib/site-config'
@@ -16,12 +18,19 @@ interface Props {
   socialLinks: SocialLink[]
 }
 const { primaryLinks, socialLinks, hero, ...share } = Astro.props
+// One photo or screen for each line of the heading.
 const work = [
   {
     src: hero.src,
-    name: 'Ya Hala USA × Joe Show',
-    role: 'Podcast production',
+    name: 'Youssef Hussein',
+    role: 'Ya Hala USA × Joe Show',
     url: '/portfolio/ya-hala-the-joe-show/',
+  },
+  {
+    src: birthday,
+    name: 'Angel’s birthday',
+    role: 'Event photography',
+    url: eventPortraitProofGalleryUrl,
   },
   {
     src: site,
@@ -29,60 +38,98 @@ const work = [
     role: 'Website',
     url: '/portfolio/ya-hala/',
   },
-  { src: waft, name: 'Waft', role: 'Software', url: 'https://usewaft.app' },
 ]
 ---
 
 <header>
-  <p class="text-link font-medium text-sm mt-2 mb-3">Tampa, Florida</p>
-  <h1 class="text-[clamp(1.75rem,6.1vw,5.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
-    I film conversations.
-    <br />I build software.
-  </h1>
-  <div class="mt-6 grid grid-cols-2 gap-3 md:grid-cols-[3fr_2fr] md:mt-9">
+  <div class="grid gap-8 pt-2 lg:grid-cols-[1fr_auto] lg:items-end lg:pt-6">
+    <h1 class="text-[clamp(1.75rem,9.4vw,2.75rem)] md:text-[clamp(2.75rem,6.1vw,5.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
+      I film conversations.
+      <br />I photograph events.
+      <br />I build software.
+    </h1>
+    <div class="flex items-center gap-4 lg:max-w-88 lg:pb-2">
+      <div class="h-30 w-24 shrink-0 overflow-hidden lg:h-35 lg:w-28">
+        <Image
+          src={portrait}
+          alt="Ayoub Abedrabbo"
+          width={400}
+          height={500}
+          loading="eager"
+          class="size-full origin-[56%_38%] scale-175 object-cover"
+        />
+      </div>
+      <div>
+        <p class="leading-7">
+          {'I’m '}
+          <strong>Ayoub Abedrabbo</strong>. I work with businesses, schools and
+          community groups in Tampa.
+        </p>
+        <p class="mt-1 flex flex-wrap gap-x-5">
+          <a
+            href="/galleries/"
+            class="link inline-flex min-h-11 items-center font-bold"
+          >
+            Find your event photos
+          </a>
+          <a href="/about/" class="link inline-flex min-h-11 items-center">
+            About me
+          </a>
+        </p>
+      </div>
+    </div>
+  </div>
+  <div class="bleed mt-8 grid grid-cols-2 gap-x-1 gap-y-5 md:grid-cols-[9fr_5fr] lg:mt-12">
     {work.map(({ src, name, role, url }, i) => (
       <a
         href={url}
         class:list={[
-          'group flex flex-col gap-2 min-w-0',
+          'group focus-visible:ring-ring flex min-w-0 flex-col gap-3 outline-none focus-visible:ring-3 focus-visible:ring-inset',
           i === 0 && 'col-span-2 md:col-span-1 md:row-span-2',
         ]}
       >
         <div
           class:list={[
             'relative overflow-hidden',
-            i === 0 ? 'aspect-video md:aspect-auto md:flex-1' : 'aspect-[1.9]',
+            i === 0
+              ? 'aspect-[4/3] sm:aspect-video md:aspect-auto md:flex-1'
+              : 'aspect-[3/2] md:aspect-[1.75]',
           ]}
         >
           <Image
             src={src}
             alt=""
             widths={i === 0 ? hero.widths : [240, 480, 720, 1080]}
-            sizes={i === 0 ? hero.sizes : '(min-width: 768px) 39vw, 48vw'}
+            sizes={i === 0 ? hero.sizes : '(min-width: 768px) 36vw, 50vw'}
             loading="eager"
             fetchpriority={i === 0 ? 'high' : 'auto'}
-            class="absolute inset-0 size-full object-cover"
+            class:list={[
+              'absolute inset-0 size-full object-cover transition-[scale] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]',
+              i === 0 && 'settle object-[60%_50%]',
+              i === 2 && 'object-top',
+            ]}
           />
           {i === 0 && (
             <svg
               aria-hidden="true"
-              class="viewfinder absolute inset-0 m-auto size-20 pointer-events-none"
+              class="finder pointer-events-none absolute inset-0 m-auto size-28 text-scrim-foreground"
               viewBox="0 0 80 80"
               fill="none"
               stroke="currentColor"
-              stroke-width="2"
+              stroke-width="1.5"
             >
               <path d="M4 24V4H24 M56 4H76V24 M76 56V76H56 M24 76H4V56" />
-              <path d="M35 40H45 M40 35V45" />
             </svg>
           )}
         </div>
-        <span class="flex flex-wrap items-baseline justify-between gap-x-2 text-sm font-semibold sm:text-base">
+        <span
+          class:list={[
+            'flex flex-wrap items-baseline justify-between gap-x-3 px-4 text-sm font-semibold sm:px-6 sm:text-base lg:px-8',
+            i > 0 && 'max-sm:px-3 md:pl-2 lg:pl-2',
+          ]}
+        >
           {name}
-          <span class="text-link text-xs sm:text-sm font-normal">
-            {role}
-            {url.startsWith('https:') ? ' ↗' : ''}
-          </span>
+          <span class="text-link text-xs font-normal sm:text-sm">{role}</span>
         </span>
       </a>
     ))}
@@ -148,3 +195,17 @@ const work = [
     </div>
   </nav>
 </header>
+
+<style>
+  .finder {
+    opacity: 0;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .settle {
+      animation: settle 1400ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .finder {
+      animation: finder-focus 1200ms 200ms cubic-bezier(0.16, 1, 0.3, 1);
+    }
+  }
+</style>

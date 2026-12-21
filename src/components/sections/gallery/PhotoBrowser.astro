@@ -73,6 +73,60 @@ const lightboxPreview = allImages[0]
   data-gallery-has-picks="false"
   aria-label={`${galleryTitle} photographs`}
 >
+  {totalPhotoCount > 0 && (
+    <div class="mb-2">
+      <EventLightbox
+        client:load
+        galleryId={galleryId}
+        heading={galleryTitle}
+        projectSlug={eventSlug}
+        shareToken={viewingToken}
+        projectTitle={galleryTitle}
+        downloadAllUrl={downloadAllUrl}
+        tipUrl={tipUrl}
+        images={allImages.map((image) => ({
+          src: image.src,
+          filename: image.filename,
+          alt: image.alt,
+          width: image.width,
+          height: image.height,
+          caption:
+            'caption' in image && typeof image.caption === 'string'
+              ? image.caption
+              : undefined,
+        }))}
+      >
+        {allImages.slice(0, 1).map((image) => (
+          <figure
+            class="m-0 grid max-h-full w-full justify-items-center"
+            data-gallery-slide="0"
+          >
+            <Image
+              src={image.src}
+              alt={image.alt}
+              width={lightboxPreview?.width ?? image.width}
+              height={lightboxPreview?.height ?? image.height}
+              layout="constrained"
+              widths={[480, 720]}
+              sizes="min(100vw, 1600px)"
+              quality={75}
+              loading="lazy"
+              decoding="async"
+              data-gallery-original={image.src}
+              class="h-full min-h-0 w-full object-contain"
+            />
+            <figcaption
+              data-gallery-caption
+              hidden={!('caption' in image && image.caption)}
+              class="gallery-viewer-caption max-w-3xl px-3 py-2 text-center text-xs"
+            >
+              {'caption' in image ? image.caption : ''}
+            </figcaption>
+          </figure>
+        ))}
+      </EventLightbox>
+    </div>
+  )}
   {totalPhotoCount > 0 && <GalleryGridControls count={totalPhotoCount} />}
   {totalPhotoCount > 0 && (
     <a
@@ -301,61 +355,6 @@ const lightboxPreview = allImages[0]
         </a>
       )}
     </nav>
-  )}
-  {totalPhotoCount > 0 && (
-    <div class="mt-8">
-      <EventLightbox
-        client:load
-        galleryId={galleryId}
-        heading={galleryTitle}
-        projectSlug={eventSlug}
-        shareToken={viewingToken}
-        projectTitle={galleryTitle}
-        downloadAllUrl={downloadAllUrl}
-        tipUrl={tipUrl}
-        images={allImages.map((image) => ({
-          src: image.src,
-          filename: image.filename,
-          alt: image.alt,
-          width: image.width,
-          height: image.height,
-          caption:
-            'caption' in image && typeof image.caption === 'string'
-              ? image.caption
-              : undefined,
-        }))}
-      >
-        {allImages.slice(0, 1).map((image) => (
-          <figure
-            class="m-0 grid max-h-full w-full justify-items-center"
-            data-gallery-slide="0"
-          >
-            <Image
-              src={image.src}
-              alt={image.alt}
-              width={lightboxPreview?.width ?? image.width}
-              height={lightboxPreview?.height ?? image.height}
-              layout="constrained"
-              widths={[480, 720]}
-              sizes="min(100vw, 1600px)"
-              quality={75}
-              loading="lazy"
-              decoding="async"
-              data-gallery-original={image.src}
-              class="h-full min-h-0 w-full object-contain"
-            />
-            <figcaption
-              data-gallery-caption
-              class="gallery-viewer-caption max-w-3xl px-3 py-2 text-center text-xs"
-            >
-              {'caption' in image && image.caption
-                ? image.caption
-                : image.filename}
-            </figcaption>
-          </figure>
-        ))}
-      </EventLightbox>
-    </div>
   )}
 </section>
 

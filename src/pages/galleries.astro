@@ -30,43 +30,48 @@ const sortedGalleries = await galleryReader(env.GALLERY_DB).listPublic()
 const title = 'Event Galleries — Ayoub Abedrabbo'
 const description =
   'Browse every event and wedding photography gallery by date. Find your gallery, view photographs full screen, and download copies.'
-const firstGallery = sortedGalleries[0]
-const firstCover = firstGallery?.cover
-const ogImage =
-  typeof firstCover === 'string'
-    ? firstCover
-    : (firstCover?.src ?? '/og-ayoub-digital-media.jpg')
-const ogImageWidth =
-  typeof firstCover === 'object' &&
-  firstCover !== null &&
-  'width' in firstCover &&
-  typeof firstCover.width === 'number'
-    ? firstCover.width
-    : (firstGallery?.coverWidth ?? 1200)
-const ogImageHeight =
-  typeof firstCover === 'object' &&
-  firstCover !== null &&
-  'height' in firstCover &&
-  typeof firstCover.height === 'number'
-    ? firstCover.height
-    : (firstGallery?.coverHeight ?? 630)
-const coverWidth =
-  typeof firstCover === 'object' ? firstCover.width : firstGallery?.coverWidth
-const coverHeight =
-  typeof firstCover === 'object' ? firstCover.height : firstGallery?.coverHeight
-const coverSource =
-  typeof firstCover === 'string' ? firstCover : firstCover?.src
+const featured = sortedGalleries.find(
+  (gallery) => gallery.cover && gallery.photoCount > 0,
+)
+const others = sortedGalleries.filter((gallery) => gallery !== featured)
+const lead = featured ?? sortedGalleries[0]
+
+type Gallery = (typeof sortedGalleries)[number]
+function coverImage(gallery: Gallery, maxWidth: number) {
+  const src = gallery.cover as ImageMetadata | string
+  const size =
+    typeof src === 'string'
+      ? { width: gallery.coverWidth, height: gallery.coverHeight }
+      : src
+  const width = Math.min(size.width, maxWidth)
+  return {
+    // A string URL is safe here because width and height are always given.
+    src: src as ImageMetadata,
+    width,
+    height: Math.round((size.height * width) / size.width),
+  }
+}
+
+const featuredWidths = [720, 960, 1440, 1920]
+const featuredSizes = '(min-width: 1536px) 1472px, 100vw'
+const gridWidths = [480, 720, 960]
+const gridSizes = '(min-width: 1280px) 30vw, (min-width: 640px) 48vw, 100vw'
+
+const leadImage = lead?.cover
+  ? coverImage(lead, featured ? 1920 : 960)
+  : undefined
+const leadSource =
+  typeof lead?.cover === 'string' ? lead.cover : lead?.cover?.src
+const ogImage = leadSource ?? '/og-ayoub-digital-media.jpg'
+const ogImageWidth = leadImage?.width ?? 1200
+const ogImageHeight = leadImage?.height ?? 630
 const coverPreload =
-  coverSource && coverWidth && coverHeight && !galleryMediaKey(coverSource)
+  leadImage && leadSource && !galleryMediaKey(leadSource)
     ? await getImage({
-        src: coverSource,
-        width: Math.min(coverWidth, 960),
-        height: Math.round(
-          (coverHeight * Math.min(coverWidth, 960)) / coverWidth,
-        ),
+        ...leadImage,
         layout: 'constrained',
-        widths: [480, 720, 960],
-        sizes: '(min-width: 1280px) 30vw, (min-width: 640px) 48vw, 100vw',
+        widths: featured ? featuredWidths : gridWidths,
+        sizes: featured ? featuredSizes : gridSizes,
         quality: 80,
         fit: 'cover',
         position: 'center',
@@ -121,96 +126,97 @@ const coverPreload =
         </Empty>
       </div>
     ) : (
-      <section
-        class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 xl:grid-cols-3"
-        aria-label="Event galleries"
-        data-reveal="fade"
-      >
-        {sortedGalleries.map((gallery, index) => (
-          <article
-            data-reveal="up"
-            style={`--reveal-delay: ${Math.min(index, 8) * 45}ms`}
+      <>
+        {featured && (
+          <a
+            href={`/galleries/${featured.id}/`}
+            class="group focus-visible:ring-ring mt-8 block focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none"
           >
-            <a
-              href={`/galleries/${gallery.id}/`}
-              class="group focus-visible:ring-ring block rounded-xl focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none"
-            >
-              <div class="bg-muted relative aspect-[4/3] overflow-hidden rounded-xl">
-                {!gallery.cover ? (
-                  <div class="text-muted-foreground flex size-full items-center justify-center">
-                    <Images className="size-10" aria-hidden="true" />
+            <div class="bg-muted aspect-[4/3] overflow-hidden sm:aspect-video lg:aspect-[21/9]">
+              <Image
+                {...coverImage(featured, 1920)}
+                alt={featured.coverAlt}
+                layout="constrained"
+                widths={featuredWidths}
+                sizes={featuredSizes}
+                quality={80}
+                priority
+                class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02] motion-reduce:transform-none motion-reduce:transition-none"
+              />
+            </div>
+            <h2 class="font-heading mt-4 text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-5xl">
+              {featured.title}
+            </h2>
+            <p class="text-muted-foreground mt-2 text-sm font-semibold sm:text-base">
+              {featured.photoCount}{' '}
+              {featured.photoCount === 1 ? 'photo' : 'photos'}
+              {featured.eventDate && ` · ${formatDate(featured.eventDate)}`}
+            </p>
+          </a>
+        )}
+        {others.length > 0 && (
+          <section
+            class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:gap-8 xl:grid-cols-3"
+            aria-label={featured ? 'More event galleries' : 'Event galleries'}
+            data-reveal="fade"
+          >
+            {others.map((gallery, index) => (
+              <article
+                data-reveal="up"
+                style={`--reveal-delay: ${Math.min(index, 8) * 45}ms`}
+              >
+                <a
+                  href={`/galleries/${gallery.id}/`}
+                  class="group focus-visible:ring-ring block rounded-xl focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none"
+                >
+                  <div class="bg-muted relative aspect-[4/3] overflow-hidden rounded-xl">
+                    {!gallery.cover ? (
+                      <div class="text-muted-foreground flex size-full items-center justify-center">
+                        <Images className="size-10" aria-hidden="true" />
+                      </div>
+                    ) : (
+                      <Image
+                        {...coverImage(gallery, 960)}
+                        alt={gallery.coverAlt}
+                        layout="constrained"
+                        widths={gridWidths}
+                        sizes={gridSizes}
+                        quality={80}
+                        loading={index < 3 ? 'eager' : 'lazy'}
+                        priority={!featured && index === 0}
+                        class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] motion-reduce:transform-none motion-reduce:transition-none"
+                      />
+                    )}
+                    {gallery.eventDate && (
+                      <span class="bg-background/85 text-foreground ring-foreground/10 absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold shadow-sm backdrop-blur sm:top-4 sm:right-4">
+                        <Calendar className="size-3" aria-hidden="true" />
+                        {formatDate(gallery.eventDate)}
+                      </span>
+                    )}
                   </div>
-                ) : gallery.isRemote ? (
-                  <Image
-                    src={gallery.cover as string}
-                    alt={gallery.coverAlt}
-                    width={Math.min(gallery.coverWidth, 960)}
-                    height={Math.round(
-                      (gallery.coverHeight *
-                        Math.min(gallery.coverWidth, 960)) /
-                        gallery.coverWidth,
-                    )}
-                    layout="constrained"
-                    widths={[480, 720, 960]}
-                    sizes="(min-width: 1280px) 30vw, (min-width: 640px) 48vw, 100vw"
-                    quality={80}
-                    loading={index < 3 ? 'eager' : 'lazy'}
-                    priority={index === 0}
-                    class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                ) : (
-                  <Image
-                    src={gallery.cover as ImageMetadata}
-                    alt={gallery.coverAlt}
-                    width={Math.min(
-                      (gallery.cover as ImageMetadata).width,
-                      960,
-                    )}
-                    layout="constrained"
-                    widths={[480, 720, 960]}
-                    sizes="(min-width: 1280px) 30vw, (min-width: 640px) 48vw, 100vw"
-                    quality={80}
-                    loading={index < 3 ? 'eager' : 'lazy'}
-                    priority={index === 0}
-                    class="size-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
-                  />
-                )}
-                {gallery.eventDate && (
-                  <span class="bg-background/85 text-foreground ring-foreground/10 absolute top-3 right-3 inline-flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold shadow-sm backdrop-blur sm:top-4 sm:right-4">
-                    <Calendar className="size-3" aria-hidden="true" />
-                    {formatDate(gallery.eventDate)}
-                  </span>
-                )}
-              </div>
-              <div class="mt-4 px-1">
-                <h2 class="font-heading text-foreground text-lg leading-snug font-extrabold">
-                  {gallery.title}
-                </h2>
-                <div class="text-muted-foreground mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
-                  <Badge variant="secondary">{gallery.category}</Badge>
-                  {gallery.photoCount === 0 && (
-                    <Badge variant="outline">Coming soon</Badge>
-                  )}
-                  {gallery.photoCount > 0 && (
-                    <span class="font-semibold">
-                      {gallery.photoCount}{' '}
-                      {gallery.photoCount === 1 ? 'photo' : 'photos'}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </a>
-          </article>
-        ))}
-      </section>
+                  <div class="mt-4 px-1">
+                    <h2 class="font-heading text-foreground text-lg leading-snug font-extrabold">
+                      {gallery.title}
+                    </h2>
+                    <div class="text-muted-foreground mt-2.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+                      <Badge variant="secondary">{gallery.category}</Badge>
+                      {gallery.photoCount === 0 && (
+                        <Badge variant="outline">Coming soon</Badge>
+                      )}
+                      {gallery.photoCount > 0 && (
+                        <span class="font-semibold">
+                          {gallery.photoCount}{' '}
+                          {gallery.photoCount === 1 ? 'photo' : 'photos'}
+                        </span>
+                      )}
+                    </div>
+                  </div>
+                </a>
+              </article>
+            ))}
+          </section>
+        )}
+      </>
     )}
   </main>
-  <footer class="mx-auto flex w-full max-w-screen-2xl justify-center px-4 pt-12 pb-6">
-    <a
-      href="/admin/galleries/"
-      class="text-muted-foreground hover:text-foreground focus-visible:ring-ring rounded-sm text-[0.6875rem] underline-offset-4 hover:underline focus-visible:ring-2 focus-visible:outline-none"
-    >
-      Admin dashboard
-    </a>
-  </footer>
 </BaseLayout>

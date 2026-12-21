@@ -1,6 +1,9 @@
 ---
 import '@/styles.css'
 import { serviceDirectory } from '@/lib/service-directory'
+import galleries from '@/assets/technical-work/ayoubabed-site.png'
+import school from '@/assets/technical-work/school-os.webp'
+import masjids from '@/assets/technical-work/tampa-bay-masjids.png'
 import image from '@/assets/technical-work/yahala-site.png'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PageContainer from '@/components/layout/PageContainer.astro'
@@ -17,14 +20,60 @@ const description =
   canonicalUrl={new URL(path, Astro.site).href}
   activeNav="services"
 >
-  <PageContainer>
+  <PageContainer width="wide">
     <ServiceDetail
       service={service}
       description={description}
       image={image}
-      projectHref="/portfolio/#technical-work"
-      projectLabel="Explore websites and apps"
+      imageAlt="Ya Hala USA homepage with the Ya Hala with Haithum banner"
+      imagePosition="50% 0%"
+      proof={{ label: 'Ya Hala USA website', href: '/portfolio/ya-hala/' }}
+      workTitle="See what I’ve built"
+      work={[
+        {
+          title: 'Tampa Bay Masjids',
+          line: 'Daily and Jumu‘ah times for local masjids, with search, a map and directions.',
+          href: 'https://masjids.ourjamaah.org',
+          image: masjids,
+          alt: 'Tampa Bay Masjids page with a prayer-time arc and a table of Jumu‘ah times',
+        },
+        {
+          title: 'Event galleries',
+          line: 'Guests of my events find and download their own photos on this site, and can upload theirs.',
+          href: '/galleries/',
+          image: galleries,
+          alt: 'Event galleries page with photo cards and dates',
+        },
+        {
+          title: 'School OS',
+          line: 'An open-source app schools can host themselves, for attendance, grades and messages to families. In alpha.',
+          href: 'https://github.com/Today20092/school-os',
+          image: school,
+          alt: 'School OS demo showing a teacher’s class schedule, attendance buttons and parent messages',
+        },
+      ]}
+      handlesTitle="What I build"
+      handles={[
+        [
+          'Websites',
+          'Designed and built around what your visitors came to do.',
+        ],
+        [
+          'Fresh content',
+          'Episodes, views or schedules that update on their own.',
+        ],
+        ['Photo delivery', 'Galleries where people find and download photos.'],
+        ['Custom apps', 'Tools for a job your current software doesn’t cover.'],
+      ]}
       prompt="Who will use it, what do they need to do, and what do you use today?"
     />
+    <p class="border-t py-8">
+      <a
+        class="link inline-flex min-h-11 items-center"
+        href="/portfolio/#technical-work"
+      >
+        See all websites and apps
+      </a>
+    </p>
   </PageContainer>
 </BaseLayout>

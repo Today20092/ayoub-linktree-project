@@ -43,7 +43,7 @@ The test reads `import`, `export … from`, `import()` and `<script src>` in `.a
 
 Use `src/lib/service-directory.ts` for ordered service names, links and summaries. The services page pairs each key with its image. Keep prices and booking rules in the offer modules.
 
-Video production and web development use `ServiceDetail` for their introduction, proof project and quote request. They share `src/components/ProjectInquiry.astro` with Contact. Pass the service key for a preselected inquiry or omit it for the project picker. The form prepares an email draft locally. Podcast and event pages retain their specialized pricing tools and use `ServiceHero`.
+Video production and web development use `ServiceDetail` for their introduction, proof projects, scope list and quote request. Items with a `youtubeId` play in place. They share `src/components/ProjectInquiry.astro` with Contact. Pass the service key for a preselected inquiry or omit it for the project picker. The form prepares an email draft locally. Podcast and event pages retain their specialized pricing tools and use `ServiceHero`.
 
 ## Moving markup safely
 

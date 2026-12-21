@@ -41,6 +41,8 @@ const portfolio = defineCollection({
       src: portfolioAsset,
       alt: z.string(),
       caption: z.string().optional(),
+      /** Shares a row with the image next to it, and widens the whole set. */
+      half: z.boolean().default(false),
     })
     const remotePortfolioImage = z.object({
       src: z.url(),

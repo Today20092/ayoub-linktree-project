@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets'
 import BrandIcon from '@/components/BrandIcon.astro'
-import { ArrowUpRight, Download, Play } from 'lucide-react'
+import { ArrowRight, ArrowUpRight, Download, Play } from 'lucide-react'
 
 import ayoubabedShot from '@/assets/technical-work/ayoubabed-site.png'
 import bayaanShot from '@/assets/technical-work/bayaan-academy-site.png'
@@ -26,6 +26,9 @@ const cleanSlate = {
     ['Release', '1.0.0 stable'],
   ],
 }
+
+/** The homepage shows a selection; the portfolio lists everything. */
+const { compact = false } = Astro.props as { compact?: boolean }
 
 // Projects with a page to look at get a screenshot; the rest are a plain list.
 const featured = [
@@ -275,7 +278,7 @@ const textLink =
   </article>
 
   <ul class="mt-14 grid gap-x-6 gap-y-10 sm:grid-cols-2">
-    {featured.map((project, index) => (
+    {(compact ? featured.slice(0, 2) : featured).map((project, index) => (
       <li
         id={project.anchor}
         class="scroll-mt-20"
@@ -318,60 +321,72 @@ const textLink =
     ))}
   </ul>
 
-  <a
-    href="/portfolio/ya-hala-workflow/"
-    class:list={[
-      'group border-border hover:bg-muted/50 mt-14 flex items-center justify-between gap-4 rounded-2xl border px-5 py-4 transition-colors sm:px-6 sm:py-5',
-      focusRing,
-    ]}
-  >
-    <span class="min-w-0">
-      <strong class="font-heading text-foreground block text-lg leading-6 font-extrabold tracking-tight text-balance">
-        Ya Hala case study: from log footage to the final grade
-      </strong>
-      <span class="text-muted-foreground mt-1 block text-sm leading-6">
-        How these tools fit one real shoot: false color on set, a color-managed
-        Resolve timeline, and scripted cleanup.
-      </span>
-    </span>
-    <ArrowUpRight
-      size={22}
-      aria-hidden="true"
-      className="text-muted-foreground group-hover:text-foreground shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
-    />
-  </a>
+  {compact ? (
+    <a
+      href="/portfolio/#technical-work"
+      class:list={[textLink, 'mt-8 text-base']}
+    >
+      See all websites and apps
+      <ArrowRight size={18} aria-hidden="true" />
+    </a>
+  ) : (
+    <>
+      <a
+        href="/portfolio/ya-hala-workflow/"
+        class:list={[
+          'group border-border hover:bg-muted/50 mt-14 flex items-center justify-between gap-4 rounded-2xl border px-5 py-4 transition-colors sm:px-6 sm:py-5',
+          focusRing,
+        ]}
+      >
+        <span class="min-w-0">
+          <strong class="font-heading text-foreground block text-lg leading-6 font-extrabold tracking-tight text-balance">
+            Ya Hala case study: from log footage to the final grade
+          </strong>
+          <span class="text-muted-foreground mt-1 block text-sm leading-6">
+            How these tools fit one real shoot: false color on set, a
+            color-managed Resolve timeline, and scripted cleanup.
+          </span>
+        </span>
+        <ArrowUpRight
+          size={22}
+          aria-hidden="true"
+          className="text-muted-foreground group-hover:text-foreground shrink-0 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 motion-reduce:transition-none"
+        />
+      </a>
 
-  <h3 class="font-heading text-foreground mt-12 text-lg font-extrabold">
-    More tools and contributions
-  </h3>
-  <ul class="divide-border border-border mt-3 divide-y border-y">
-    {tools.map((tool) => {
-      const Row = tool.url ? 'a' : 'div'
-      return (
-        <li>
-          <Row
-            {...(tool.url && {
-              href: tool.url,
-              target: '_blank',
-              rel: 'noopener noreferrer',
-            })}
-            class:list={[
-              'group grid min-h-11 gap-x-6 gap-y-1 px-2 py-3 transition-colors sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:items-baseline',
-              tool.url && ['hover:bg-muted/50', focusRing],
-            ]}
-          >
-            <strong class="text-foreground text-sm font-bold wrap-anywhere underline decoration-transparent underline-offset-4 group-hover:decoration-current">
-              {tool.name}
-            </strong>
-            <span class="text-muted-foreground text-sm leading-6">
-              {tool.line}
-            </span>
-            <small class="text-muted-foreground text-xs font-semibold tracking-wider uppercase sm:text-right">
-              {tool.kind}
-            </small>
-          </Row>
-        </li>
-      )
-    })}
-  </ul>
+      <h3 class="font-heading text-foreground mt-12 text-lg font-extrabold">
+        More tools and contributions
+      </h3>
+      <ul class="divide-border border-border mt-3 divide-y border-y">
+        {tools.map((tool) => {
+          const Row = tool.url ? 'a' : 'div'
+          return (
+            <li>
+              <Row
+                {...(tool.url && {
+                  href: tool.url,
+                  target: '_blank',
+                  rel: 'noopener noreferrer',
+                })}
+                class:list={[
+                  'group grid min-h-11 gap-x-6 gap-y-1 px-2 py-3 transition-colors sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:items-baseline',
+                  tool.url && ['hover:bg-muted/50', focusRing],
+                ]}
+              >
+                <strong class="text-foreground text-sm font-bold wrap-anywhere underline decoration-transparent underline-offset-4 group-hover:decoration-current">
+                  {tool.name}
+                </strong>
+                <span class="text-muted-foreground text-sm leading-6">
+                  {tool.line}
+                </span>
+                <small class="text-muted-foreground text-xs font-semibold tracking-wider uppercase sm:text-right">
+                  {tool.kind}
+                </small>
+              </Row>
+            </li>
+          )
+        })}
+      </ul>
+    </>
+  )}
 </section>

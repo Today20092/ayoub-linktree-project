@@ -14,6 +14,7 @@ export const eventPortraitProofGalleryUrl =
 export const eventPortraitProofProjects: ReadonlySet<string> = new Set([
   'portraits',
   'muslim-business-chamber-2026',
+  'bayaan-academy',
 ])
 
 export const eventPortraitTitle =

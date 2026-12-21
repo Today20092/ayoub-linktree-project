@@ -182,9 +182,7 @@ try {
       })
     })
     const allDownload = page.waitForEvent('download')
-    await page
-      .getByRole('button', { name: 'Download ZIP', exact: true })
-      .click()
+    await page.locator('[data-gallery-download="all"]').click()
     const allArchive = await allDownload
     archiveRequest ??= new URL(allArchive.url())
     assert.equal(

@@ -381,6 +381,7 @@ export default function FaceFinder({
       {matches.length > 0 && (
         <Button
           type="button"
+          data-gallery-download="matches"
           onClick={() => {
             document.getElementById(galleryId)?.dispatchEvent(
               new CustomEvent('gallery:download-matches', {
@@ -390,7 +391,7 @@ export default function FaceFinder({
           }}
         >
           <Download data-icon="inline-start" aria-hidden="true" />
-          Download ZIP ({matches.length})
+          Download my matches ({matches.length})
         </Button>
       )}
 

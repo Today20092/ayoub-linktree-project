@@ -27,10 +27,11 @@ function renderGallery(images = [image], downloadAllUrl?: string) {
 }
 
 test('download all is offered with and without a prebuilt archive', () => {
-  assert.match(renderGallery(), />Download ZIP<\/button>/)
+  assert.match(renderGallery(), />Download all photos \(1\)<\/button>/)
+  assert.match(renderGallery(), /data-gallery-download="all"/)
   assert.match(
     renderGallery([image], 'https://photos.ayoubabed.xyz/events/test.zip'),
-    />Download ZIP<\/button>/,
+    />Download all photos<\/button>/,
   )
-  assert.doesNotMatch(renderGallery([]), /Download ZIP/)
+  assert.doesNotMatch(renderGallery([]), /Download all photos/)
 })

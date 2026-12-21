@@ -87,7 +87,8 @@ const galleryHeroImage = gallery.heroImage
 const heroDimensions = galleryHeroImage
   ? imageDimensions(galleryHeroImage.width, galleryHeroImage.height, 1280)
   : undefined
-const heroSizes = '(min-width: 1024px) 56rem, 100vw'
+// Phones crop the 3:2 cover to a tall box, so the source must be wider than the screen.
+const heroSizes = '(min-width: 1024px) 56rem, (min-width: 640px) 100vw, 160vw'
 // Uploaded R2 heroes use GalleryImage's custom optimizer, not Astro asset URLs.
 const heroPreload =
   galleryHeroImage && heroDimensions && !galleryMediaKey(galleryHeroImage.src)
@@ -217,6 +218,31 @@ const formatDate = (date: Date) => formatUtcDate(date)
       </p>
     </header>
 
+    {faceManifest && (
+      <details class="gallery-search border-primary group mx-auto mt-4 max-w-4xl rounded-xl border-2">
+        <summary class="bg-primary text-primary-foreground focus-visible:ring-ring focus-visible:ring-offset-background grid min-h-16 cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-lg px-4 py-3 group-open:rounded-b-none focus-visible:ring-2 focus-visible:ring-offset-4 focus-visible:outline-none">
+          <Search className="size-6" aria-hidden="true" />
+          <span class="flex min-w-0 flex-col gap-1">
+            <span class="text-lg font-extrabold">Find your photos</span>
+            <span class="text-sm">
+              Use a selfie to see the photos you’re in
+            </span>
+          </span>
+          <ChevronDown
+            className="size-5 transition-transform group-open:rotate-180 motion-reduce:transition-none"
+            aria-hidden="true"
+          />
+        </summary>
+        <FaceFinder
+          client:only="react"
+          eventSlug={eventSlug}
+          indexVersion={faceManifest.version}
+          model={faceManifest.model}
+          galleryId={galleryId}
+        />
+      </details>
+    )}
+
     {professionalCount > 0 && (
       <figure
         class="gallery-cover mx-auto mt-4 max-w-4xl overflow-hidden rounded-xl sm:mt-8 sm:rounded-2xl"
@@ -237,7 +263,7 @@ const formatDate = (date: Date) => formatUtcDate(date)
                   height={dimensions.height}
                   layout="constrained"
                   widths={[360, 720, 960, 1280]}
-                  sizes="(min-width: 1024px) 56rem, 100vw"
+                  sizes={heroSizes}
                   quality={85}
                   priority
                   class="bg-muted block aspect-[3/2] size-full object-cover"
@@ -249,38 +275,13 @@ const formatDate = (date: Date) => formatUtcDate(date)
                 src={flyer as ImageMetadata}
                 alt={galleryImageAlt}
                 widths={[720, 1080, 1440, 1920]}
-                sizes="(min-width: 1024px) 56rem, 100vw"
+                sizes={heroSizes}
                 quality={85}
                 priority
                 class="bg-muted block aspect-[3/2] size-full object-cover"
               />
             )}
       </figure>
-    )}
-
-    {faceManifest && (
-      <details class="gallery-search border-border group mx-auto mt-4 max-w-4xl border-y">
-        <summary class="focus-visible:ring-ring grid min-h-14 cursor-pointer list-none grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-3 rounded-sm py-3 text-sm font-bold focus-visible:ring-2 focus-visible:outline-none">
-          <Search className="size-4" aria-hidden="true" />
-          <span class="flex min-w-0 flex-col gap-1">
-            <span>Find your photos</span>
-            <span class="text-muted-foreground text-xs font-normal">
-              Use a selfie
-            </span>
-          </span>
-          <ChevronDown
-            className="size-4 transition-transform group-open:rotate-180"
-            aria-hidden="true"
-          />
-        </summary>
-        <FaceFinder
-          client:only="react"
-          eventSlug={eventSlug}
-          indexVersion={faceManifest.version}
-          model={faceManifest.model}
-          galleryId={galleryId}
-        />
-      </details>
     )}
 
     {totalPhotoCount === 0 && flyer ? (
@@ -344,9 +345,12 @@ const formatDate = (date: Date) => formatUtcDate(date)
 </BaseLayout>
 
 <style>
-  .gallery-cover :global(img) {
-    max-height: 8rem;
-    object-position: center 20%;
+  @media (width < 40rem) {
+    .gallery-cover :global(img) {
+      height: 48svh;
+      aspect-ratio: auto;
+      object-position: center 20%;
+    }
   }
   .gallery-search :global(summary::-webkit-details-marker) {
     display: none;
@@ -354,8 +358,7 @@ const formatDate = (date: Date) => formatUtcDate(date)
   .gallery-search :global(section) {
     margin-top: 0;
     border: 0;
-    padding-top: 0.5rem;
-    padding-bottom: 1.5rem;
+    padding: 0.5rem 1rem 1.5rem;
   }
   .gallery-search :global(button) {
     max-width: 100%;
@@ -363,11 +366,5 @@ const formatDate = (date: Date) => formatUtcDate(date)
     height: auto;
     padding-block: 0.5rem;
     white-space: normal;
-  }
-  @media (min-width: 640px) {
-    .gallery-cover :global(img) {
-      max-height: none;
-      object-position: center;
-    }
   }
 </style>

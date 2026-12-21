@@ -97,7 +97,7 @@ const heroImageHeight =
   'height' in heroImageAsset
     ? heroImageAsset.height
     : projectData.imageHeight
-const heroDisplayWidth = Math.min(heroImageWidth, 1280)
+const heroDisplayWidth = Math.min(heroImageWidth, 1600)
 const heroDisplayHeight = Math.round(
   (heroImageHeight * heroDisplayWidth) / heroImageWidth,
 )
@@ -106,8 +106,7 @@ const heroPreload = await getImage({
   width: projectData.heroVideo ? 1280 : heroDisplayWidth,
   height: projectData.heroVideo ? 720 : heroDisplayHeight,
   widths: projectData.heroVideo ? [640, 960, 1280] : [640, 960, 1280, 1600],
-  sizes:
-    '(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)',
+  sizes: '(min-width: 1536px) 1472px, 100vw',
   layout: 'full-width',
   fit: 'cover',
   position: 'center',
@@ -185,7 +184,7 @@ const hasDetails = Boolean(
   />
   <PageContainer width="portfolio">
     <MotionPreview />
-    <header class="mx-auto max-w-4xl" data-reveal="fade">
+    <header data-reveal="fade">
       <Breadcrumb>
         <BreadcrumbList className="gap-x-3 gap-y-2">
           <BreadcrumbItem>
@@ -200,11 +199,9 @@ const hasDetails = Boolean(
       </Breadcrumb>
     </header>
 
-    <article class="pt-8 pb-12 sm:pt-12 lg:pb-20">
-      <header class="mx-auto max-w-4xl pb-8 sm:pb-10">
-        <h1 class="font-heading max-w-3xl text-3xl leading-tight font-extrabold tracking-tight text-balance sm:text-4xl lg:text-5xl">
-          {projectData.title}
-        </h1>
+    <article class="pt-4 pb-12 sm:pt-6 lg:pb-20">
+      <header class="pb-8 sm:pb-10">
+        <h1 class="display-hero max-w-5xl">{projectData.title}</h1>
         <p class="text-muted-foreground mt-4 max-w-3xl text-lg leading-8">
           {projectData.summary}
         </p>
@@ -253,7 +250,8 @@ const hasDetails = Boolean(
 
       <div
         id="project-work"
-        class="mx-auto max-w-4xl scroll-mt-24"
+        class="scroll-mt-24"
+        style={`max-width: max(56rem, calc(88svh * ${projectData.heroVideo ? 16 / 9 : heroImageWidth / heroImageHeight}))`}
         data-motion-hero
       >
         {projectData.heroVideo ? (
@@ -272,7 +270,7 @@ const hasDetails = Boolean(
             height={heroDisplayHeight}
             layout="full-width"
             widths={[640, 960, 1280, 1600]}
-            sizes="(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+            sizes="(min-width: 1536px) 1472px, 100vw"
             quality={70}
             priority
             class="bg-muted block h-auto w-full"
@@ -285,7 +283,7 @@ const hasDetails = Boolean(
             height={heroDisplayHeight}
             layout="full-width"
             widths={[640, 960, 1280, 1600]}
-            sizes="(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+            sizes="(min-width: 1536px) 1472px, 100vw"
             quality={70}
             priority
             class="bg-muted block h-auto w-full"
