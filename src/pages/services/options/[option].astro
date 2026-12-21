@@ -1,0 +1,56 @@
+---
+// Draft review only: delete this route once one option becomes /services/.
+import '@/styles.css'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageContainer from '@/components/layout/PageContainer.astro'
+import Choose from '@/components/sections/services/options/Choose.astro'
+import Compare from '@/components/sections/services/options/Compare.astro'
+import PriceList from '@/components/sections/services/options/PriceList.astro'
+
+export const prerender = true
+export const getStaticPaths = () =>
+  ['a', 'b', 'c'].map((option) => ({ params: { option } }))
+const { option } = Astro.params
+const Option = { a: Compare, b: Choose, c: PriceList }[option]!
+const links = [
+  ['/services/', 'Current'],
+  ['/services/options/a/', 'A'],
+  ['/services/options/b/', 'B'],
+  ['/services/options/c/', 'C'],
+]
+---
+
+<BaseLayout
+  title={`Services option ${option.toUpperCase()} | Ayoub Abedrabbo`}
+  description="Draft layout for the services page."
+  canonicalUrl={new URL('/services/', Astro.site).href}
+  robots="noindex"
+  disableAnalytics
+  activeNav="services"
+>
+  <PageContainer width="wide" class="py-8 sm:py-12">
+    <nav
+      aria-label="Draft options"
+      class="bg-foreground text-background mb-8 flex w-fit rounded-xl p-1 text-sm font-semibold"
+    >
+      {links.map(([href, label]) => (
+        <a
+          href={href}
+          aria-current={href.endsWith(`/${option}/`) ? 'page' : undefined}
+          class="focus-visible:ring-ring aria-[current=page]:bg-background aria-[current=page]:text-foreground inline-flex min-h-11 min-w-11 items-center justify-center rounded-lg px-3 outline-none focus-visible:ring-3"
+        >
+          {label}
+        </a>
+      ))}
+    </nav>
+    <Option />
+    <div class="mt-8 flex flex-wrap gap-x-8 text-sm sm:mt-10">
+      <a class="link inline-flex min-h-11 items-center" href="/contact/">
+        Not sure which one fits? Tell me about it
+      </a>
+      <a class="link inline-flex min-h-11 items-center" href="/galleries/">
+        Looking for your event photos?
+      </a>
+    </div>
+  </PageContainer>
+</BaseLayout>
