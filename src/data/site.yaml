@@ -101,6 +101,16 @@ socialLinks:
     darkColor: 'oklch(0.55 0.1 255)'
     darkColor2: 'oklch(0.42 0.08 260)'
     darkColor3: 'oklch(0.18 0.04 260)'
+  - id: harbor
+    url: https://harbor.social/18e728d8f7e45347438d7896331ca12b85f17c2ed8691b54eadd5c13b9cfa324
+    label: Harbor
+    description: 'Alias: ayoub@ayoubabed.xyz'
+    color: 'oklch(0.66 0.21 45)'
+    color2: 'oklch(0.78 0.15 55)'
+    color3: 'oklch(0.32 0.1 45)'
+    darkColor: 'oklch(0.72 0.18 48)'
+    darkColor2: 'oklch(0.62 0.2 45)'
+    darkColor3: 'oklch(0.24 0.08 45)'
   - id: tiktok
     url: https://www.tiktok.com/@ayoubabedrabbo
     label: TikTok

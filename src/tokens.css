@@ -51,6 +51,7 @@
   --brand-facebook: #0866ff;
   --brand-discord: #5865f2;
   --brand-youtube: #e60000;
+  --brand-harbor: #d45800;
 
   scroll-padding-bottom: var(--gallery-selection-height, 0px);
   scrollbar-gutter: stable;
@@ -119,6 +120,7 @@
   --brand-facebook: #599aff;
   --brand-discord: #929bff;
   --brand-youtube: #ff4545;
+  --brand-harbor: #ff8a3d;
   --background: var(--palette-2);
   --foreground: var(--palette-16);
   --card: var(--palette-7);
