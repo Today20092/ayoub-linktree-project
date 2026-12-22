@@ -4,8 +4,8 @@ name: Dependabot auto-merge
 # the required checks pass. Majors wait for a person. update-type is the highest
 # change in the PR, so a group containing a major is skipped.
 # Gradle updates are skipped: the required `verify` check does not build Android.
-# A merge made with GITHUB_TOKEN creates no push event; production deploys are
-# manual (`pnpm run deploy:prod`), so no follow-up run is needed.
+# A merge made with GITHUB_TOKEN starts no GitHub Actions run. Cloudflare Workers
+# Builds publishes pushes to `master` separately.
 
 on: pull_request
 
