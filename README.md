@@ -99,7 +99,8 @@ storage, follow [Local production-build audit](docs/production-audit.md).
 GitHub is the source of truth. Open pull requests from short-lived branches straight into `master`, as described in [the Git workflow](docs/branch-workflow.md). Choose versions as described in [the versioning policy](docs/releasing.md).
 
 - `pnpm run deploy` and `pnpm run deploy:preview` deploy the isolated preview website.
-- `pnpm run deploy:prod` deploys production from clean `master`.
+- Merging to `master` publishes production automatically through Cloudflare Workers Builds.
+- `pnpm run deploy:prod` is the manual fallback, from clean `master`.
 - Android tags `android-v*` build and publish an APK through `.github/workflows/android.yml`.
 
 Publishing an APK does not deploy the website. Deploy required backend changes and database migrations before distributing an app that depends on them. Preview upload testing must use the isolated bindings in `scripts/deploy-preview-worker.mjs`.

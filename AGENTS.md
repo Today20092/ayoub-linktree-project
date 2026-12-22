@@ -80,10 +80,10 @@ Report checks run and any failures or checks left unrun; a focused suite does no
 
 - GitHub is the source of truth. Local uncommitted code never goes to production.
 - Branch roles, integration, and promotion: [the Git workflow](docs/branch-workflow.md). Version and release preparation: [the versioning policy](docs/releasing.md).
-- End every code task with a commit and a pull request to `master`, then queue auto-merge as [the Git workflow](docs/branch-workflow.md#merging) describes. Tag or deploy only when the user explicitly asks.
+- End every code task with a commit and a pull request to `master`, then queue auto-merge as [the Git workflow](docs/branch-workflow.md#merging) describes. Merging publishes the website automatically. Tag or deploy by hand only when the user explicitly asks.
 - For Android or Android workflow changes, wait for the Android checks to pass before queuing auto-merge. GitHub's required `verify` check covers the website only.
 - When a commit is requested, leave out `.env`, `.env.production`, `.dev.vars`, `.gallery-prune.local.json`, and Android signing files. Keep signing material outside the repo, as described in `android/README.md`.
-- Production deploy only from clean `master`: `pnpm run deploy:prod`.
+- Cloudflare publishes production from each push to `master`. Apply needed production migrations before merging. Manual fallback, from clean `master` only: `pnpm run deploy:prod`.
 - Default deploy is preview-safe: `pnpm run deploy` (alias of `pnpm run deploy:preview`).
 - Environment URLs and usage are in [README production and preview](README.md#production-and-preview). Deployment scripts are authoritative for Worker and binding selection: `scripts/deploy-preview-worker.mjs`, `scripts/deploy-production-worker.mjs`, and `scripts/gallery-production-config.mjs`.
 - Admin/upload testing must use preview only after verifying the D1 database and both R2 buckets in `scripts/deploy-preview-worker.mjs` are the isolated preview resources. Check outstanding migrations for that database before testing.

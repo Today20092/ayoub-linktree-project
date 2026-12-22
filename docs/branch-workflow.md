@@ -6,7 +6,7 @@
 
 1. Work in a worktree the host manages, based on current `origin/master`. A T3 Code thread on the main checkout moves itself with `t3_worktree_handoff` before editing; the project's worktree script runs `pnpm install --frozen-lockfile`. Without host worktree tools, use `git worktree add` and install there. Agent branches use `codex/<scope>` or a short descriptive name.
 2. Commit work in progress instead of using `git stash`: stashes are shared by every worktree.
-3. End every code task with a commit and a pull request to `master`, without being asked, once the checks below pass. Opening a PR is safe: a merge does not deploy. A push is a backup, not a test result and not a release. External contributions use the same pull request flow and checks.
+3. End every code task with a commit and a pull request to `master`, without being asked, once the checks below pass. Opening a PR is safe, but a merge publishes the website. A push is a backup, not a test result and not a release. External contributions use the same pull request flow and checks.
 4. Watch the PR's checks and fix failures until they pass.
 
 ## Checks
@@ -27,7 +27,9 @@ After the merge, GitHub deletes the branch. Once its uncommitted files are kept 
 
 ## What a merge does
 
-Merging to `master` does not deploy the website. Production deploy is a separate command from a clean `master` checkout: `pnpm run deploy:prod`. Preview deploy is `pnpm run deploy`.
+Merging to `master` publishes the website. Cloudflare Workers Builds builds each push to `master` and deploys it to `https://ayoubabed.xyz`, usually within a few minutes. The owner confirmed on 2026-12-22 that this should stay automatic. Apply any production D1 migration the change needs before merging. After the merge, check the `Workers Builds` result on the merge commit and the live page.
+
+`pnpm run deploy:prod` from a clean `master` checkout is the manual fallback. Preview deploy is `pnpm run deploy`.
 
 Pushing `master` does not build the Android app. The Android workflow runs on a pull request that changes `android/**`, on `workflow_dispatch`, on pushes to `codex/android-gallery-uploader` that change `android/**`, and on tags `android-v*`. A tag `android-v*` builds the signed APK and publishes a GitHub Release. Version selection for that tag is in [the versioning policy](releasing.md).
 
