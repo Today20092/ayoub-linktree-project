@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const origin = process.env.GALLERY_TEST_URL ?? 'http://127.0.0.1:8788'
-const browser = await chromium.launch({ channel: 'msedge', headless: true })
+const browser = await chromium.launch({ headless: true })
 try {
   for (const outcome of ['success', 'failure', 'viewer-handoff']) {
     const page = await browser.newPage({

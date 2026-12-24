@@ -32,7 +32,7 @@ const css = (
   )
 ).join('\n')
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
-const browser = await chromium.launch({ channel: 'msedge', headless: true })
+const browser = await chromium.launch({ headless: true })
 try {
   const page = await browser.newPage({ reducedMotion: 'reduce' })
   page.setDefaultTimeout(5000)

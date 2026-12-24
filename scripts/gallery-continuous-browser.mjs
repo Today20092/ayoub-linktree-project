@@ -4,7 +4,7 @@ import { gzipSync } from 'node:zlib'
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const origin = process.env.GALLERY_TEST_URL ?? 'http://127.0.0.1:8791'
-const browser = await chromium.launch({ channel: 'msedge', headless: true })
+const browser = await chromium.launch({ headless: true })
 const report = []
 const openView = async (page) => {
   const trigger = page.locator('[data-gallery-view-toggle]')
