@@ -2,7 +2,7 @@ import assert from 'node:assert/strict'
 
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE || 'playwright')
 const origin = process.env.WEB_UI_TEST_URL ?? 'http://localhost:4321'
-const browser = await chromium.launch({ channel: 'msedge', headless: true })
+const browser = await chromium.launch({ headless: true })
 const context = await browser.newContext({
   colorScheme: 'light',
   reducedMotion: 'reduce',
