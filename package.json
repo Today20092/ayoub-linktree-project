@@ -39,7 +39,7 @@
     "test:structure": "node --test scripts/site-structure.test.mjs",
     "test:barber-tracker": "node --test scripts/barber-tracker.test.mjs",
     "test:ui": "tsx --test src/components/ui/migration.test.tsx src/lib/podcast-offer.test.ts",
-    "test:offers": "tsx --test src/lib/public-routes.test.ts src/lib/service-offer.test.ts src/lib/event-portrait-offer.test.ts src/lib/event-portrait-inquiry.test.ts src/lib/discovery.test.ts",
+    "test:offers": "tsx --test src/lib/public-routes.test.ts src/lib/service-offer.test.ts src/lib/event-portrait-offer.test.ts src/lib/event-portrait-inquiry.test.ts src/lib/project-inquiry.test.ts src/lib/discovery.test.ts",
     "verify": "pnpm run format:check && pnpm run test:structure && pnpm run test:offline && pnpm run test:gallery-prune && pnpm run check:design-system && pnpm run test:design-system && pnpm run test:ui && pnpm run test:offers && pnpm run test:barber-tracker && pnpm run test:faces && pnpm run test:galleries && pnpm run check && pnpm run build",
     "astro": "astro",
     "generate-types": "wrangler types",

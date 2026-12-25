@@ -10,6 +10,8 @@ interface __BaseEnv_Env {
   FACE_SEARCH_RATE_LIMITER: RateLimit
   GALLERY_PASSWORD_RATE_LIMITER: RateLimit
   GALLERY_UPLOAD_RATE_LIMITER: RateLimit
+  INQUIRY_RATE_LIMITER: RateLimit
+  EMAIL: SendEmail
   IMAGES: ImagesBinding
   GALLERY_ADMIN_EMAIL: 'ayoub.abedrabbo@gmail.com'
   GALLERY_ACCESS_TEAM_DOMAIN: 'https://ayoub-abedrabbo.cloudflareaccess.com'
@@ -24,6 +26,8 @@ declare namespace Cloudflare {
     FACE_SEARCH_RATE_LIMITER: RateLimit
     GALLERY_PASSWORD_RATE_LIMITER: RateLimit
     GALLERY_UPLOAD_RATE_LIMITER: RateLimit
+    INQUIRY_RATE_LIMITER: RateLimit
+    EMAIL: SendEmail
     IMAGES: ImagesBinding
     GALLERY_ADMIN_EMAIL: 'ayoub.abedrabbo@gmail.com'
     GALLERY_ACCESS_TEAM_DOMAIN: 'https://ayoub-abedrabbo.cloudflareaccess.com'

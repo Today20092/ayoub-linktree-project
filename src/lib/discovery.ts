@@ -1,3 +1,4 @@
+import { consultingOffer } from './consulting-offer'
 import { eventPortraitOffer } from './event-portrait-offer'
 import { podcastOffer } from './podcast-offer'
 import { publicRoutes } from './public-routes'
@@ -12,7 +13,7 @@ export {
 // Callers pass siteConfig.site; keeping the YAML import out lets tsx tests load this module.
 type DiscoverySite = Pick<SiteInfo, 'siteName' | 'pageDescription'>
 
-const serviceOffers = [eventPortraitOffer, podcastOffer]
+const serviceOffers = [eventPortraitOffer, podcastOffer, consultingOffer]
 
 const keyPages = publicRoutes.flatMap((route) =>
   route.keyPage ? [{ ...route.keyPage, path: route.path }] : [],
