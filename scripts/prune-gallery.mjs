@@ -314,8 +314,8 @@ async function main() {
 
     const updatedMdx = pruneGalleryMdx(originalMdx, resolution.selectedIndexes)
     await writeFile(mdxPath, updatedMdx)
-    await run(NPX, ['prettier', '--write', mdxPath])
-    await run(NPX, ['prettier', '--check', mdxPath])
+    await run(NPX, ['oxfmt', '--write', mdxPath])
+    await run(NPX, ['oxfmt', '--check', mdxPath])
     await run(NPM, ['run', 'check'])
     await run(NPM, ['run', 'build'])
 

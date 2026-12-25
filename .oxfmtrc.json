@@ -1,0 +1,25 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "singleQuote": true,
+  "semi": false,
+  "htmlWhitespaceSensitivity": "ignore",
+  "sortPackageJson": false,
+  "sortTailwindcss": {},
+  "astro": {},
+  "ignorePatterns": [
+    "node_modules",
+    "dist",
+    ".astro",
+    ".agents",
+    ".claude/skills",
+    "material-theme",
+    "src/data/latest-youtube-videos.json",
+    ".codex-remote-attachments/",
+    "worker-configuration.d.ts",
+    "pnpm-lock.yaml",
+    "android/.gradle/",
+    "android/**/build/",
+    "android/gradlew.bat"
+  ]
+}
