@@ -26,7 +26,7 @@ import { createPortal } from 'react-dom'
 import { MapPin, Minus, Plus, LocateFixed } from 'lucide-react'
 import type { Map as MapInstance } from 'maplibre-gl'
 import workerUrl from 'maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url'
-import 'maplibre-gl/dist/maplibre-gl.css'
+import stylesheetUrl from 'maplibre-gl/dist/maplibre-gl.css?url'
 import { Button } from './button'
 
 const zoom = 14
@@ -34,6 +34,19 @@ function currentStyle() {
   return document.documentElement.classList.contains('dark')
     ? 'https://tiles.openfreemap.org/styles/dark'
     : 'https://tiles.openfreemap.org/styles/positron'
+}
+
+// Astro puts any imported CSS, even import(), on every page that shares the route.
+// Linking it here keeps 71 KB off project pages without a map.
+function loadStylesheet() {
+  return new Promise<void>((resolve, reject) => {
+    const link = document.createElement('link')
+    link.rel = 'stylesheet'
+    link.href = stylesheetUrl
+    link.onload = () => resolve()
+    link.onerror = () => reject(new Error('Map stylesheet failed to load'))
+    document.head.appendChild(link)
+  })
 }
 
 type Props = { latitude: number; longitude: number; title: string }
@@ -63,7 +76,7 @@ export function LocationMap({ latitude, longitude, title }: Props) {
     setLoading(true)
     const timeout = window.setTimeout(fail, 20000)
     const initialize = async () => {
-      const lib = await import('maplibre-gl')
+      const [lib] = await Promise.all([import('maplibre-gl'), loadStylesheet()])
       if (!active) return
       lib.setWorkerUrl(workerUrl)
       const instance = new lib.Map({

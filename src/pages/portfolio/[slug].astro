@@ -101,12 +101,14 @@ const heroDisplayWidth = Math.min(heroImageWidth, 1600)
 const heroDisplayHeight = Math.round(
   (heroImageHeight * heroDisplayWidth) / heroImageWidth,
 )
+// The preload and the image must match, or the browser downloads the hero twice.
+const heroSizes = '(min-width: 1536px) 1472px, 100vw'
 const heroPreload = await getImage({
   src: heroImage,
   width: projectData.heroVideo ? 1280 : heroDisplayWidth,
   height: projectData.heroVideo ? 720 : heroDisplayHeight,
   widths: projectData.heroVideo ? [640, 960, 1280] : [640, 960, 1280, 1600],
-  sizes: '(min-width: 1536px) 1472px, 100vw',
+  sizes: heroSizes,
   layout: 'full-width',
   fit: 'cover',
   position: 'center',
@@ -171,7 +173,6 @@ const hasDetails = Boolean(
   ogType="article"
   robots="index,follow,max-image-preview:large"
   sitemapUrl={sitemapUrl}
-  preconnectHints={['https://i.ytimg.com']}
 >
   <link
     slot="head"
@@ -261,6 +262,7 @@ const hasDetails = Boolean(
             title={`${projectData.title} featured video`}
             poster={heroImage}
             priority
+            sizes={heroSizes}
             posterAlt={heroImageAlt}
           />
         ) : typeof heroImage === 'string' ? (
@@ -271,7 +273,7 @@ const hasDetails = Boolean(
             height={heroDisplayHeight}
             layout="full-width"
             widths={[640, 960, 1280, 1600]}
-            sizes="(min-width: 1536px) 1472px, 100vw"
+            sizes={heroSizes}
             quality={70}
             priority
             class="bg-muted block h-auto w-full"
@@ -284,7 +286,7 @@ const hasDetails = Boolean(
             height={heroDisplayHeight}
             layout="full-width"
             widths={[640, 960, 1280, 1600]}
-            sizes="(min-width: 1536px) 1472px, 100vw"
+            sizes={heroSizes}
             quality={70}
             priority
             class="bg-muted block h-auto w-full"

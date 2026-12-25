@@ -27,7 +27,6 @@ type Props = {
   twitterHandle?: string
   robots?: string
   sitemapUrl?: string
-  preconnectHints?: string[]
   structuredData?: Record<string, unknown>
   activeNav?: NavKey
   disableAnalytics?: boolean
@@ -52,7 +51,6 @@ const {
   robots:
     customRobots = 'index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1',
   sitemapUrl,
-  preconnectHints = [],
   structuredData,
   activeNav,
   disableAnalytics: customDisableAnalytics = false,
@@ -130,9 +128,6 @@ if (Astro.csp) {
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
     {sitemapUrl && <link rel="sitemap" href={sitemapUrl} />}
-    {preconnectHints.map((href) => (
-      <link rel="preconnect" href={href} />
-    ))}
     <Font cssVariable="--font-jakarta" preload={[{ style: 'normal' }]} />
 
     <slot name="head" />

@@ -142,22 +142,26 @@ const navItems = publicRoutes.flatMap((route) =>
 <script>
   // Hide the header while scrolling down; show it on any upward scroll.
   const header = document.querySelector<HTMLElement>('[data-site-header]')
-  let lastY = window.scrollY
-  window.addEventListener(
-    'scroll',
-    () => {
-      const y = window.scrollY
-      if (Math.abs(y - lastY) < 6) return // ignore jitter
-      const hide =
-        y > lastY &&
-        y > 80 &&
-        !menu?.open &&
-        !header?.contains(document.activeElement)
-      header?.toggleAttribute('data-hidden', hide)
-      lastY = y
-    },
-    { passive: true },
-  )
+  let lastY = 0
+  const onScroll = () => {
+    const y = window.scrollY
+    if (Math.abs(y - lastY) < 6) return // ignore jitter
+    const hide =
+      y > lastY &&
+      y > 80 &&
+      !menu?.open &&
+      !header?.contains(document.activeElement)
+    header?.toggleAttribute('data-hidden', hide)
+    lastY = y
+  }
+  const watchScroll = () => {
+    lastY = window.scrollY
+    window.addEventListener('scroll', onScroll, { passive: true })
+  }
+  // Reading scrollY forces a layout, so wait for the first frame. Photo grids lay
+  // out at startup anyway, and waiting there delayed the cover photo.
+  if (document.querySelector('[data-photo-grid]')) watchScroll()
+  else requestAnimationFrame(watchScroll)
 
   // Close the menu on outside click or Escape; <details> handles the rest natively.
   const menu = document.querySelector<HTMLDetailsElement>('[data-header-menu]')
