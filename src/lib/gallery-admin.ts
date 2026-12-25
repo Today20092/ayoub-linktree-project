@@ -38,7 +38,11 @@ export async function galleryAdminAuthorized(
 }
 
 export type GalleryAdminGate =
-  'skip' | 'allow' | 'forbidden' | 'forbidden-api' | 'not-found'
+  | 'skip'
+  | 'allow'
+  | 'forbidden'
+  | 'forbidden-api'
+  | 'not-found'
 
 // Single admin gate, applied by src/middleware.ts to /admin/** and /api/admin/**.
 export async function galleryAdminGate(

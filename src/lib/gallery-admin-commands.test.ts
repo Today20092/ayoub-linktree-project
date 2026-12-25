@@ -93,7 +93,8 @@ function createHarness(
     | undefined
   let savedEvent: SaveEventGalleryInput | undefined
   let savedInvite:
-    Pick<GalleryInvite, 'token' | 'event_slug' | 'guest_name'> | undefined
+    | Pick<GalleryInvite, 'token' | 'event_slug' | 'guest_name'>
+    | undefined
   let insertedPhoto: Omit<GalleryPhoto, 'created_at'> | undefined
 
   const dependencies: GalleryAdminCommandDependencies = {

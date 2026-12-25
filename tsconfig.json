@@ -2,6 +2,9 @@
   "extends": "astro/tsconfigs/base",
   "include": [".astro/types.d.ts", "**/*", "./worker-configuration.d.ts"],
   "exclude": ["dist", "public/face-models"],
+  "contentMappers": [
+    { "package": "@astrojs/ts-content-mapper", "extensions": [".astro"] }
+  ],
   "compilerOptions": {
     "strict": true,
     "jsx": "react-jsx",

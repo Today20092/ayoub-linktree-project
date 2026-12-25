@@ -43,7 +43,7 @@ const work = [
 
 <header>
   <div class="grid gap-8 pt-2 lg:grid-cols-[1fr_auto] lg:items-end lg:pt-6">
-    <h1 class="text-[clamp(1.75rem,9.4vw,2.75rem)] md:text-[clamp(2.75rem,6.1vw,5.5rem)] font-medium leading-[1.06] tracking-[-0.04em]">
+    <h1 class="text-[clamp(1.75rem,9.4vw,2.75rem)] leading-[1.06] font-medium tracking-[-0.04em] md:text-[clamp(2.75rem,6.1vw,5.5rem)]">
       I film conversations.
       <br />I photograph events.
       <br />I build software.
@@ -112,7 +112,7 @@ const work = [
           {i === 0 && (
             <svg
               aria-hidden="true"
-              class="finder pointer-events-none absolute inset-0 m-auto size-28 text-scrim-foreground"
+              class="finder text-scrim-foreground pointer-events-none absolute inset-0 m-auto size-28"
               viewBox="0 0 80 80"
               fill="none"
               stroke="currentColor"
@@ -137,7 +137,7 @@ const work = [
   <nav
     id="contact"
     aria-label="Connect with Ayoub"
-    class="border-y border-border mt-7 grid grid-cols-3 gap-y-3 pt-4 pb-1 text-sm lg:flex lg:flex-wrap lg:items-center lg:gap-x-5 lg:py-3"
+    class="border-border mt-7 grid grid-cols-3 gap-y-3 border-y pt-4 pb-1 text-sm lg:flex lg:flex-wrap lg:items-center lg:gap-x-5 lg:py-3"
   >
     <a
       href="/contact/"
@@ -166,7 +166,7 @@ const work = [
         )}
       </a>
     ))}
-    <div class="col-span-full flex flex-wrap items-center justify-evenly border-t border-border pt-1 lg:ml-auto lg:gap-5 lg:border-0 lg:pt-0">
+    <div class="border-border col-span-full flex flex-wrap items-center justify-evenly border-t pt-1 lg:ml-auto lg:gap-5 lg:border-0 lg:pt-0">
       <div class="flex grow items-center justify-evenly lg:grow-0">
         {socialLinks
           .filter((link) =>
@@ -177,7 +177,7 @@ const work = [
               href={link.url}
               aria-label={link.label}
               title={link.label}
-              class="size-11 inline-grid place-items-center hover:text-link"
+              class="hover:text-link inline-grid size-11 place-items-center"
             >
               <BrandIcon url={link.url} />
             </a>
@@ -186,7 +186,7 @@ const work = [
       <div class="flex grow items-center justify-evenly lg:grow-0 lg:gap-5">
         <a
           href="#elsewhere"
-          class="link-quiet inline-flex items-center min-h-11"
+          class="link-quiet inline-flex min-h-11 items-center"
         >
           All channels
         </a>
