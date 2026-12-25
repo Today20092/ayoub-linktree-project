@@ -73,7 +73,7 @@ const galleries = await galleryReader(env.GALLERY_DB).listAdmin()
           },
           index,
         ) => (
-          <Card className="transition-colors hover:bg-muted/30">
+          <Card className="hover:bg-muted/30 transition-colors">
             <a
               href={`/admin/galleries/${event.id}/`}
               class="focus-visible:ring-ring rounded-xl focus-visible:ring-2 focus-visible:outline-none"

@@ -41,7 +41,8 @@ export function createWebGallery(form: FormData) {
     }
     const flyer = form.get('flyer')
     let optimized:
-      Awaited<ReturnType<typeof dependencies.images.optimize>> | undefined
+      | Awaited<ReturnType<typeof dependencies.images.optimize>>
+      | undefined
     if (flyer instanceof File && flyer.size > 0) {
       if (!acceptedGalleryImage(flyer))
         return yield* Effect.fail(

@@ -61,7 +61,7 @@ const canonicalUrl = new URL('/contact/', Astro.site).toString()
       <h2 id="pricing-heading" class="text-xl font-semibold tracking-tight">
         Explore pricing
       </h2>
-      <ul class="mt-4 border-y border-border divide-y divide-border">
+      <ul class="border-border divide-border mt-4 divide-y border-y">
         {[
           {
             href: serviceDirectory.podcast.path + '#estimate',
@@ -79,16 +79,16 @@ const canonicalUrl = new URL('/contact/', Astro.site).toString()
           <li>
             <a
               href={href}
-              class="group flex items-center justify-between gap-4 py-5 focus-visible:ring-2 focus-visible:ring-ring"
+              class="group focus-visible:ring-ring flex items-center justify-between gap-4 py-5 focus-visible:ring-2"
             >
-              <Icon className="size-5 text-primary" aria-hidden="true" />
+              <Icon className="text-primary size-5" aria-hidden="true" />
               <span class="flex flex-1 flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between sm:gap-4">
                 <span class="font-medium">{name}</span>
-                <span class="text-link text-sm group-hover:underline underline-offset-4">
+                <span class="text-link text-sm underline-offset-4 group-hover:underline">
                   {action}
                 </span>
               </span>
-              <ArrowRight className="size-5 text-link" aria-hidden="true" />
+              <ArrowRight className="text-link size-5" aria-hidden="true" />
             </a>
           </li>
         ))}
@@ -96,24 +96,24 @@ const canonicalUrl = new URL('/contact/', Astro.site).toString()
     </section>
     <nav
       aria-label="Personal links"
-      class="mt-6 flex flex-wrap items-center gap-x-4 sm:gap-x-6 text-sm text-muted-foreground"
+      class="text-muted-foreground mt-6 flex flex-wrap items-center gap-x-4 text-sm sm:gap-x-6"
     >
       <a
-        class="inline-flex min-h-11 items-center gap-2 hover:text-foreground hover:underline underline-offset-4"
+        class="hover:text-foreground inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
         href="/AyoubA-Contact-Card.vcf"
       >
         <UserRoundPlus className="size-4" aria-hidden="true" />
         Save contact
       </a>
       <a
-        class="inline-flex min-h-11 items-center gap-2 hover:text-foreground hover:underline underline-offset-4"
+        class="hover:text-foreground inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
         href="/connect/"
       >
         <AtSign className="size-4" aria-hidden="true" />
         Socials
       </a>
       <a
-        class="inline-flex min-h-11 items-center gap-2 hover:text-foreground hover:underline underline-offset-4"
+        class="hover:text-foreground inline-flex min-h-11 items-center gap-2 underline-offset-4 hover:underline"
         href="/about/"
       >
         <UserRound className="size-4" aria-hidden="true" />

@@ -43,7 +43,7 @@ const control = cn(inputClassName, 'min-h-12 rounded-xl px-3 md:text-base')
       <legend class="mb-3 font-medium">Project type</legend>
       <div class="grid grid-cols-2 gap-2 sm:grid-cols-5">
         {services.map(({ name, Icon }) => (
-          <label class="flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-1 py-3 text-sm last:col-span-full hover:bg-muted has-checked:border-primary has-checked:bg-primary/10 has-checked:font-bold has-focus-visible:ring-2 has-focus-visible:ring-ring sm:flex-col sm:last:col-span-1">
+          <label class="hover:bg-muted has-checked:border-primary has-checked:bg-primary/10 has-focus-visible:ring-ring flex cursor-pointer items-center justify-center gap-2 rounded-xl border px-1 py-3 text-sm last:col-span-full has-checked:font-bold has-focus-visible:ring-2 sm:flex-col sm:last:col-span-1">
             <input
               class="sr-only"
               type="radio"
@@ -51,7 +51,7 @@ const control = cn(inputClassName, 'min-h-12 rounded-xl px-3 md:text-base')
               required
               value={name}
             />
-            <Icon className="size-5 text-primary" aria-hidden="true" />
+            <Icon className="text-primary size-5" aria-hidden="true" />
             {name}
           </label>
         ))}
@@ -123,7 +123,7 @@ const control = cn(inputClassName, 'min-h-12 rounded-xl px-3 md:text-base')
         Copy draft
       </button>
     </div>
-    <p class="mt-3 text-sm text-muted-foreground" role="status">
+    <p class="text-muted-foreground mt-3 text-sm" role="status">
       Review and send the draft in your email app.
     </p>
     <textarea
