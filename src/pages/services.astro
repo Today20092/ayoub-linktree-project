@@ -3,6 +3,7 @@ import '@/styles.css'
 import BaseLayout from '@/layouts/BaseLayout.astro'
 import PageContainer from '@/components/layout/PageContainer.astro'
 import ServiceStage from '@/components/sections/services/ServiceStage.astro'
+import { serviceDirectory } from '@/lib/service-directory'
 ---
 
 <BaseLayout
@@ -16,6 +17,12 @@ import ServiceStage from '@/components/sections/services/ServiceStage.astro'
     <div class="mt-8 flex flex-wrap gap-x-8 text-sm sm:mt-10">
       <a class="link inline-flex min-h-11 items-center" href="/contact/">
         Not sure which one fits? Tell me about it
+      </a>
+      <a
+        class="link inline-flex min-h-11 items-center"
+        href={serviceDirectory.calls.path}
+      >
+        Need advice, not a crew? Book a call
       </a>
       <a class="link inline-flex min-h-11 items-center" href="/galleries/">
         Looking for your event photos?

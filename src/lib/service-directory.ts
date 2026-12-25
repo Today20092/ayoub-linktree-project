@@ -1,3 +1,4 @@
+import { consultingOffer } from './consulting-offer'
 import { eventPortraitOffer } from './event-portrait-offer'
 import { podcastOffer } from './podcast-offer'
 
@@ -19,6 +20,11 @@ export const serviceDirectory = {
   web: {
     path: '/services/web-development/',
     title: 'Websites & apps',
+  },
+  calls: {
+    path: consultingOffer.path,
+    title: consultingOffer.name,
+    shortTitle: 'Calls',
   },
 } as const
 

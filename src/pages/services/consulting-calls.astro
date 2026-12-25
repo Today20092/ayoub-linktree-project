@@ -1,0 +1,100 @@
+---
+import '@/styles.css'
+import { ArrowRight } from 'lucide-react'
+import ProjectInquiry from '@/components/ProjectInquiry.astro'
+import BaseLayout from '@/layouts/BaseLayout.astro'
+import PageContainer from '@/components/layout/PageContainer.astro'
+import PageHeader from '@/components/layout/PageHeader.astro'
+import { buttonVariants } from '@/components/ui/button'
+import { consultingOffer, consultingTopics } from '@/lib/consulting-offer'
+import { formatUsd, offerStructuredData } from '@/lib/service-offer'
+
+const { name, path, startingPrices } = consultingOffer
+const prices = startingPrices
+  .map((line) => `${line.name} for ${formatUsd(line.price)}`)
+  .join(' or ')
+const description = `One-to-one video calls about your video, podcast or creator setup: gear, editing, storage and automation. ${prices}.`
+const canonicalUrl = new URL(path, Astro.site).href
+const steps = [
+  'Send the form with your question and times that suit you.',
+  'I confirm a time by email and send a payment link.',
+  'We meet on a video call. You leave with a plan you can act on.',
+]
+---
+
+<BaseLayout
+  title={name + ' | Ayoub Abedrabbo'}
+  description={description}
+  canonicalUrl={canonicalUrl}
+  activeNav="services"
+  structuredData={offerStructuredData(consultingOffer, canonicalUrl)}
+>
+  <PageContainer width="wide">
+    <div class="py-8 lg:py-12">
+      <a class="link inline-flex min-h-11 items-center" href="/services/">
+        All services
+      </a>
+      <PageHeader title={name} class="mt-2">
+        <Fragment slot="lead">
+          Stuck on gear, editing or your setup? Bring the question to a video
+          call and leave with a plan.
+        </Fragment>
+      </PageHeader>
+      <dl class="mt-8 grid max-w-xl grid-cols-2 gap-4">
+        {startingPrices.map((line) => (
+          <div class="rounded-xl border p-4 sm:p-5">
+            <dt class="text-muted-foreground text-sm">{line.name}</dt>
+            <dd class="font-heading mt-1 text-4xl font-semibold tracking-tight">
+              {formatUsd(line.price)}
+            </dd>
+          </div>
+        ))}
+      </dl>
+      <a
+        href="#inquiry"
+        class={buttonVariants({
+          size: 'lg',
+          className: 'mt-7 min-h-12 rounded-sm px-5 text-base font-bold',
+        })}
+      >
+        Book a call
+        <ArrowRight data-icon="inline-end" aria-hidden="true" />
+      </a>
+    </div>
+
+    <section
+      aria-labelledby="topics-title"
+      class="grid gap-8 border-t py-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:py-20"
+    >
+      <h2 id="topics-title" class="display-title">
+        What we can cover
+      </h2>
+      <dl class="divide-y">
+        {consultingTopics.map(([topic, detail]) => (
+          <div class="py-4 first:pt-0 sm:grid sm:grid-cols-[12rem_1fr] sm:gap-6">
+            <dt class="font-bold">{topic}</dt>
+            <dd class="text-muted-foreground leading-7">{detail}</dd>
+          </div>
+        ))}
+      </dl>
+    </section>
+
+    <section
+      id="inquiry"
+      class="grid scroll-mt-20 border-t py-12 lg:grid-cols-[1fr_1.4fr] lg:gap-16 lg:py-20"
+      aria-labelledby="book-title"
+    >
+      <div>
+        <h2 id="book-title" class="display-title">
+          Book a call
+        </h2>
+        <ol class="text-muted-foreground mt-4 max-w-prose list-decimal space-y-2 pl-5 leading-7">
+          {steps.map((step) => (
+            <li>{step}</li>
+          ))}
+        </ol>
+      </div>
+      <ProjectInquiry service="calls" prompt="What do you want help with?" />
+    </section>
+  </PageContainer>
+</BaseLayout>

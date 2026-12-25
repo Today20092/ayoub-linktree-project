@@ -7,6 +7,7 @@ import {
   UserRoundPlus,
   Camera,
   Mic,
+  Video,
   UserRound,
   AtSign,
 } from 'lucide-react'
@@ -74,6 +75,12 @@ const canonicalUrl = new URL('/contact/', Astro.site).toString()
             name: serviceDirectory.event.title,
             Icon: Camera,
             action: 'See rates and request coverage',
+          },
+          {
+            href: serviceDirectory.calls.path,
+            name: serviceDirectory.calls.title,
+            Icon: Video,
+            action: 'See prices and book a call',
           },
         ].map(({ href, name, action, Icon }) => (
           <li>

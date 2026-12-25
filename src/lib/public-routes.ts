@@ -79,6 +79,12 @@ export const publicRoutes: readonly PublicRoute[] = [
     cache: true,
   },
   {
+    path: serviceDirectory.calls.path,
+    label: serviceDirectory.calls.title,
+    sitemap: true,
+    cache: true,
+  },
+  {
     path: '/connect/',
     label: 'Connect',
     footer: true,
