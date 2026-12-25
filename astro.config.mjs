@@ -45,7 +45,8 @@ export default defineConfig({
         "object-src 'none'",
         "img-src 'self' data: blob: https://i.ytimg.com https://i1.ytimg.com https://photos.ayoubabed.xyz https://favicons.page",
         "font-src 'self' https://cdn.fontshare.com data:",
-        'frame-src https://www.youtube-nocookie.com',
+        // challenges.cloudflare.com: the Turnstile spam check on the inquiry form.
+        'frame-src https://www.youtube-nocookie.com https://challenges.cloudflare.com',
         "connect-src 'self' https://photos.ayoubabed.xyz https://cloudflareinsights.com https://tiles.openfreemap.org",
         'upgrade-insecure-requests',
       ],
@@ -54,6 +55,7 @@ export default defineConfig({
           "'self'",
           "'wasm-unsafe-eval'",
           'https://static.cloudflareinsights.com',
+          'https://challenges.cloudflare.com',
         ],
       },
       styleDirective: {
