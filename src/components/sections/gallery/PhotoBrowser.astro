@@ -58,6 +58,10 @@ const totalPhotoCount = allImages.length
 const pageCount = Math.max(1, Math.ceil(totalPhotoCount / GALLERY_PAGE_SIZE))
 const pagePath = (number: number) =>
   galleryPagePath(pathname, number, viewingToken)
+const eagerSizes = '(min-width: 768px) 20vw, 33vw'
+// On phones, state the tile width GalleryGridControls will set. 33vw picks a larger
+// file, which the browser starts, cancels and refetches while the cover waits.
+const lazySizes = '(min-width: 768px) 20vw, calc((100vw - 36px) / 3)'
 const lightboxPreview = allImages[0]
   ? imageDimensions(allImages[0].width, allImages[0].height, 720)
   : undefined
@@ -184,7 +188,7 @@ const lightboxPreview = allImages[0]
                   height={dimensions.height}
                   layout="full-width"
                   widths={[80, 160, 240, 480, 960]}
-                  sizes="(min-width: 768px) 20vw, 33vw"
+                  sizes={index < 5 ? eagerSizes : lazySizes}
                   quality={85}
                   loading={index < 5 ? 'eager' : 'lazy'}
                   decoding="async"
@@ -265,7 +269,7 @@ const lightboxPreview = allImages[0]
                     height={dimensions.height}
                     layout="full-width"
                     widths={[80, 160, 240, 480, 960]}
-                    sizes="(min-width: 768px) 20vw, 33vw"
+                    sizes={lazySizes}
                     quality={85}
                     loading="lazy"
                     decoding="async"

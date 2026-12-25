@@ -126,16 +126,13 @@ test('video controls keep their visible words in their accessible names', async 
   assert.match(html, /<span aria-hidden="true"[^>]*>▶<\/span>\s*Play/)
 })
 
-test('portfolio hero video posters describe their 896px container', async () => {
+test('portfolio hero video posters describe their full-width container', async () => {
   const html = await page('/portfolio/ya-hala/')
   const poster = (html.match(/<img\b[^>]*>/g) ?? []).find((tag) =>
     tag.includes('data-youtube-poster'),
   )
   assert.ok(poster)
-  assert.match(
-    poster,
-    /sizes="\(min-width: 960px\) 896px, \(min-width: 640px\) calc\(100vw - 48px\), calc\(100vw - 32px\)"/,
-  )
+  assert.match(poster, /sizes="\(min-width: 1536px\) 1472px, 100vw"/)
 })
 
 const schemas = (html) =>

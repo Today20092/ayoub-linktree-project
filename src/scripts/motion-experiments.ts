@@ -1,14 +1,15 @@
-import gsap from 'gsap'
-import { Flip } from 'gsap/Flip'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
 export function initializeMotionExperiments(enabled: boolean) {
-  gsap.registerPlugin(Flip, ScrollTrigger)
   const reduced = matchMedia('(prefers-reduced-motion: reduce)')
   const cards = Array.from(
     document.querySelectorAll<HTMLElement>('[data-project-filters]'),
   )
-  let filtering: gsap.core.Timeline | undefined
+  let filtering: Animation[] = []
+  const finishFiltering = () => filtering.forEach((item) => item.finish())
+  // Page coordinates, so a scroll change caused by filtering does not count as movement.
+  const pageRect = (card: HTMLElement) => {
+    const { left, top, width, height } = card.getBoundingClientRect()
+    return { left: left + scrollX, top: top + scrollY, width, height }
+  }
   const filters = document.querySelector<HTMLElement>(
     '[data-portfolio-filters]',
   )
@@ -17,8 +18,15 @@ export function initializeMotionExperiments(enabled: boolean) {
     .querySelectorAll<HTMLButtonElement>('[data-filter]')
     .forEach((button) => {
       button.addEventListener('click', () => {
-        filtering?.progress(1)
-        const state = enabled && !reduced.matches ? Flip.getState(cards) : null
+        finishFiltering()
+        const animate = enabled && !reduced.matches
+        const before = new Map(
+          animate
+            ? cards
+                .filter((card) => !card.hidden)
+                .map((card) => [card, pageRect(card)])
+            : [],
+        )
         cards.forEach((card) => {
           card.hidden =
             button.dataset.filter !== 'all' &&
@@ -38,23 +46,34 @@ export function initializeMotionExperiments(enabled: boolean) {
           )
         document.querySelector('[data-filter-count]')!.textContent =
           `${cards.filter((card) => !card.hidden).length} projects`
-        if (state) {
-          filtering = Flip.from(state, {
-            duration: 0.42,
-            ease: 'power3.out',
-            scale: true,
-            onEnter: (elements) =>
-              gsap.fromTo(
-                elements,
-                { opacity: 0 },
-                { opacity: 1, duration: 0.4, clearProps: 'opacity' },
+        if (!animate) return
+        const shown = cards
+          .filter((card) => !card.hidden)
+          .map((card) => ({
+            card,
+            from: before.get(card),
+            to: pageRect(card),
+          }))
+        filtering = shown.map(({ card, from, to }) =>
+          from
+            ? card.animate(
+                {
+                  transformOrigin: ['0 0', '0 0'],
+                  transform: [
+                    `translate(${from.left - to.left}px, ${from.top - to.top}px) scale(${from.width / to.width}, ${from.height / to.height})`,
+                    'none',
+                  ],
+                },
+                { duration: 420, easing: 'cubic-bezier(0.25, 1, 0.5, 1)' },
+              )
+            : card.animate(
+                { opacity: [0, 1] },
+                { duration: 400, easing: 'cubic-bezier(0.5, 1, 0.89, 1)' },
               ),
-            onComplete: () => ScrollTrigger.refresh(),
-          })
-        } else ScrollTrigger.refresh()
+        )
       })
     })
-  reduced.addEventListener('change', () => filtering?.progress(1))
+  reduced.addEventListener('change', finishFiltering)
 
   const panels = Array.from(
     document.querySelectorAll<HTMLElement>('[data-comparison-panel]'),
@@ -75,7 +94,6 @@ export function initializeMotionExperiments(enabled: boolean) {
       .forEach((button) => {
         button.addEventListener('click', () => {
           panels.forEach((panel, index) => {
-            gsap.killTweensOf(panel)
             panel.hidden = index !== Number(button.dataset.comparisonSelect)
             // Unload a hidden player so an episode cannot keep playing off screen.
             panel.querySelectorAll('iframe').forEach((frame) => {
@@ -87,19 +105,10 @@ export function initializeMotionExperiments(enabled: boolean) {
                 delete frame.dataset.pausedSrc
               }
             })
-            if (!panel.hidden)
-              gsap.fromTo(
-                panel,
-                {
-                  opacity: enabled && !reduced.matches ? 0 : 1,
-                  x: enabled && !reduced.matches ? 20 : 0,
-                },
-                {
-                  opacity: 1,
-                  x: 0,
-                  duration: enabled && !reduced.matches ? 0.5 : 0,
-                  clearProps: 'opacity,transform',
-                },
+            if (!panel.hidden && enabled && !reduced.matches)
+              panel.animate(
+                { opacity: [0, 1], transform: ['translateX(20px)', 'none'] },
+                { duration: 500, easing: 'cubic-bezier(0.5, 1, 0.89, 1)' },
               )
           })
           controls
@@ -107,62 +116,8 @@ export function initializeMotionExperiments(enabled: boolean) {
             .forEach((item) =>
               item.setAttribute('aria-pressed', String(item === button)),
             )
-          ScrollTrigger.refresh()
         })
       })
-  }
-
-  const walkthrough = document.querySelector<HTMLElement>('[data-walkthrough]')
-  if (walkthrough && enabled) {
-    gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
-      const progress = walkthrough.querySelector<HTMLElement>(
-        '[data-walkthrough-progress]',
-      )!
-      progress.hidden = false
-      walkthrough.dataset.walkthroughReady = 'true'
-      const steps = walkthrough.querySelectorAll('ol > li')
-      const labels = [
-        '01 / Plan',
-        '02 / Film and record',
-        '03 / Finished production',
-      ]
-      gsap.fromTo(
-        walkthrough.querySelector('[data-walkthrough-bar]'),
-        { scaleX: 0 },
-        {
-          scaleX: 1,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: walkthrough.querySelector('ol'),
-            start: 'top 65%',
-            end: 'bottom 65%',
-            scrub: 0.3,
-            onUpdate: (self) => {
-              walkthrough.querySelector(
-                '[data-walkthrough-label]',
-              )!.textContent =
-                labels[Math.min(2, Math.floor(self.progress * 3))]
-            },
-          },
-        },
-      )
-      steps.forEach((step) =>
-        gsap.from(step, {
-          x: 24,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: step,
-            start: 'top 90%',
-            end: 'top 55%',
-            scrub: true,
-          },
-        }),
-      )
-      return () => {
-        progress.hidden = true
-        delete walkthrough.dataset.walkthroughReady
-      }
-    })
   }
 
   // Name only the departing photograph. Clear it on back/forward cache restore.

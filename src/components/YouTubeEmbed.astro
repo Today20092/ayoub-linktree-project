@@ -8,6 +8,7 @@ type Props = {
   poster?: ImageMetadata | string
   posterAlt?: string
   priority?: boolean
+  sizes?: string
   class?: string
 }
 
@@ -17,6 +18,7 @@ const {
   poster = `https://i.ytimg.com/vi/${youtubeId}/mqdefault.jpg`,
   posterAlt = '',
   priority = false,
+  sizes = '(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)',
   class: className,
 } = Astro.props
 const remotePoster = typeof poster === 'string' ? poster : undefined
@@ -40,7 +42,7 @@ const localPoster = typeof poster === 'string' ? undefined : poster
       height={720}
       layout="full-width"
       widths={[640, 960, 1280]}
-      sizes="(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+      sizes={sizes}
       quality={80}
       priority={priority}
       class="absolute inset-0 size-full object-cover"
@@ -54,7 +56,7 @@ const localPoster = typeof poster === 'string' ? undefined : poster
       height={720}
       layout="full-width"
       widths={[640, 960, 1280]}
-      sizes="(min-width: 960px) 896px, (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
+      sizes={sizes}
       quality={80}
       priority={priority}
       class="absolute inset-0 size-full object-cover"
