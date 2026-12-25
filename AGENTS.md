@@ -58,11 +58,11 @@ Keep this file focused on working rules and task-specific pointers. Put operator
 - For built-Worker regression checks, follow `docs/production-audit.md`. Use isolated local fixtures and report any integration tests skipped because their prerequisites were unavailable.
 - Android changes: follow [Android build checks](android/README.md#github-builds-and-signing) and `.github/workflows/android.yml` for unit tests, lint, APK builds, and emulator tests. Website verification does not cover Android. Report physical-device checks separately from emulator results.
 - Documentation-only changes: format the changed Markdown and verify referenced paths and heading anchors. A website build is not required solely for documentation edits.
-- Format explicit changed paths with Prettier; use `--check` on the same paths to confirm. For example:
+- Format explicit changed paths with Oxfmt; use `--check` on the same paths to confirm. For example:
 
 ```bash
-pnpm exec prettier --write AGENTS.md
-pnpm exec prettier --check AGENTS.md
+pnpm exec oxfmt AGENTS.md
+pnpm exec oxfmt --check AGENTS.md
 ```
 
 Report checks run and any failures or checks left unrun; a focused suite does not replace `verify` for website changes.
