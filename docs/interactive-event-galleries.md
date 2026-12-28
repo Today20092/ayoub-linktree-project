@@ -89,6 +89,10 @@ or face-search index.
 
 Photographer uploads from the dashboard or Android app and trusted guest-invite uploads enter the direct gallery-photo flow. They do not wait in the password-based guest moderation queue. Uploaded public media is served through `/api/gallery-media/` from that environment's R2 bucket. Pending media requires authenticated access. Hidden and coming-soon statuses control gallery pages, not secrecy of previously published image URLs.
 
+### Permanently blurred photos
+
+`src/data/blurred-photos.json` lists R2 keys (folder, then filenames) that the site only serves as a blurred copy: thumbnails, full size, `/api/download/` and browser-built ZIPs. Add or remove a filename there to change it; originals in R2 are untouched. A gallery with listed photos must not set `downloadAllUrl`, because a prebuilt ZIP holds the originals. Direct `photos.ayoubabed.xyz` links bypass the Worker and are not blurred. Photos in `src/assets/` are blurred in the files themselves.
+
 ## Verification
 
 ```powershell
