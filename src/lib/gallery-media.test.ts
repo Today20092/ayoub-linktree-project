@@ -14,6 +14,8 @@ import {
   galleryThumbnailSrcset,
 } from './gallery-media'
 
+const noImages = {} as ImagesBinding
+
 test('responsive gallery image URLs have distinct widths and preserve originals', () => {
   const src = '/api/gallery-media/events/test/photos/photo.jpg/'
   const candidates = galleryThumbnailSrcset(src, 2400, 1600)!.split(', ')
@@ -118,7 +120,7 @@ test('uploaded photos and saved covers resolve against their own environment', a
       }
     },
   } as unknown as R2Bucket
-  const response = await readGalleryMedia(bucket, photo.src)
+  const response = await readGalleryMedia(bucket, noImages, photo.src)
   assert.equal(response.status, 200)
   assert.equal(response.headers.get('content-type'), 'image/jpeg')
   assert.deepEqual(
@@ -144,12 +146,13 @@ test('public media never reads pending files or arbitrary object keys', async ()
     '/api/gallery-media/events/test/photos/photo.svg',
   ]) {
     assert.equal(galleryMediaKey(path), undefined)
-    assert.equal((await readGalleryMedia(bucket, path)).status, 404)
+    assert.equal((await readGalleryMedia(bucket, noImages, path)).status, 404)
   }
   assert.equal(
     (
       await readGalleryMedia(
         { get: async () => null } as unknown as R2Bucket,
+        noImages,
         '/api/gallery-media/events/test/photos/missing.jpg',
       )
     ).status,
@@ -166,6 +169,7 @@ test('attempt-specific replacement flyers can be read through the public media r
         httpEtag: '"flyer"',
       }),
     } as unknown as R2Bucket,
+    noImages,
     '/api/gallery-media/events/test/flyer-fixed-attempt.jpg/',
   )
   assert.equal(response.status, 200)
@@ -174,4 +178,34 @@ test('attempt-specific replacement flyers can be read through the public media r
     new Uint8Array(await response.arrayBuffer()),
     new Uint8Array([255, 216]),
   )
+})
+
+test('listed photos only leave the server as a blurred copy', async () => {
+  const widths: (number | undefined)[] = []
+  const bucket = {
+    get: async () => ({ body: new Blob(['original']).stream() }),
+  } as unknown as R2Bucket
+  const images = {
+    input: () => ({
+      transform: ({ width }: { width?: number }) => {
+        widths.push(width)
+        return {
+          output: async () => ({ image: () => new Blob(['blurred']).stream() }),
+        }
+      },
+    }),
+  } as unknown as ImagesBinding
+  for (const key of [
+    'events/dawah-at-tampa-riverwalk/images/P1231749.JPG',
+    'events/dawah-at-tampa-riverwalk/photos/902acb67-dc09-400e-be5b-5bc102f2cc92.jpg',
+  ]) {
+    widths.length = 0
+    const response = await readGalleryMedia(
+      bucket,
+      images,
+      `/api/gallery-media/${key}/`,
+    )
+    assert.equal(await response.text(), 'blurred')
+    assert.deepEqual(widths, [32, 1600])
+  }
 })

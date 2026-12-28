@@ -2,6 +2,8 @@ import { Effect } from 'effect'
 import { matchesSharingToken } from './gallery-sharing'
 import { database, runGalleryUseCase } from './gallery-effect'
 import type { CollectionEntry } from 'astro:content'
+import { isBlurredPhoto } from './blurred-photos'
+import { galleryObjectUrl } from './gallery-media'
 import { eventGalleries } from '../data/event-galleries'
 import {
   getEventGallery,
@@ -130,9 +132,20 @@ export function createGalleryReaderEffects({
           > => 'filename' in image,
         )
       : []
-    return inlineImages.length > 0
-      ? inlineImages
-      : (eventGalleries[gallery.eventSlug] ?? [])
+    const staticImages =
+      inlineImages.length > 0
+        ? inlineImages
+        : (eventGalleries[gallery.eventSlug] ?? [])
+    // Legacy photos load straight from the CDN; blurred ones must go through the Worker.
+    return staticImages.map((image) => {
+      const key = new URL(
+        image.src,
+        'https://photos.ayoubabed.xyz',
+      ).pathname.slice(1)
+      return isBlurredPhoto(key)
+        ? { ...image, src: galleryObjectUrl(key) }
+        : image
+    })
   }
   function publicDetail(eventSlug: string, shareToken?: string) {
     return Effect.gen(function* () {

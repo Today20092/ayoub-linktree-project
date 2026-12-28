@@ -39,7 +39,7 @@ export const GET: APIRoute = async ({ url }) => {
   }
 
   const response = local
-    ? await readGalleryMedia(env.GALLERY_PUBLIC, sourceUrl.pathname)
+    ? await readGalleryMedia(env.GALLERY_PUBLIC, env.IMAGES, sourceUrl.pathname)
     : await fetch(sourceUrl)
   if (!response.ok || !response.body) {
     return new Response('Download unavailable', { status: response.status })

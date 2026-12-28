@@ -41,7 +41,7 @@ export function galleryMediaKey(path: string) {
   const key = path.startsWith(`${GALLERY_MEDIA_PATH}/`)
     ? path.slice(GALLERY_MEDIA_PATH.length + 1).replace(/\/$/, '')
     : ''
-  return /^events\/[a-z0-9-]+\/(?:(?:photos|guest)\/[a-zA-Z0-9-]+\.jpg|flyer(?:-[a-zA-Z0-9-]+)?\.jpg)$/.test(
+  return /^events\/[a-z0-9-]+\/(?:(?:photos|guest)\/[a-zA-Z0-9-]+\.jpg|images\/[\w-]+\.(?:jpg|JPG)|flyer(?:-[a-zA-Z0-9-]+)?\.jpg)$/.test(
     key,
   )
     ? key
