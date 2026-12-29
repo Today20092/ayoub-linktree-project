@@ -143,7 +143,7 @@ const videoMetadataFromWatchPage = async (videoId) => {
 
 const videosWithFallbackThumbnails = (videos) =>
   uniqueVideos(videos).map((video) => {
-    const { isShort, ...videoData } = video
+    const { isShort: _isShort, ...videoData } = video
 
     return {
       ...videoData,
@@ -222,7 +222,7 @@ const fetchLatestVideo = async (channel, previousLatestVideo) => {
     const latestVideo = await videoMetadataFromWatchPage(latestVideoId)
 
     if (latestVideo && !latestVideo.isShort) {
-      const { isShort, ...latestVideoData } = latestVideo
+      const { isShort: _isShort, ...latestVideoData } = latestVideo
 
       return [
         id,

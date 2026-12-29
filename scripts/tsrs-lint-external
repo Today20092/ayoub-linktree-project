@@ -1,0 +1,3 @@
+#!/bin/sh
+# oxlint starts this as its type-aware backend; tsrs needs --runExternalCode for the .astro content mapper in tsconfig.json.
+exec node "$(dirname "$0")/../node_modules/tsrs/bin/tsrs-lint" "$@" --runExternalCode

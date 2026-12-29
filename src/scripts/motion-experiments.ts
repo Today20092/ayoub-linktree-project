@@ -135,7 +135,7 @@ export function initializeMotionExperiments(enabled: boolean) {
       ?.querySelector('img')
     if (!image) return
     image.style.viewTransitionName = 'project-photo'
-    transition.finished.finally(() =>
+    void transition.finished.finally(() =>
       image.style.removeProperty('view-transition-name'),
     )
   })
