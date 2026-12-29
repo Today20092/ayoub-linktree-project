@@ -35,7 +35,7 @@ export function cacheControlForPage(
 
 export function escapeXml(value: string) {
   return value.replace(
-    /[<>&'\"]/g,
+    /[<>&'"]/g,
     (character) =>
       ({
         '<': '&lt;',
