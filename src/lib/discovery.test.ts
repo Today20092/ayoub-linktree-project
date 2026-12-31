@@ -79,11 +79,7 @@ for (const [name, render] of [
     assert.ok(text.includes(inquiryEmail))
     assert.equal(/ayoub@ayoubabed/i.test(text), false)
     assert.doesNotMatch(text, /- Phone:|(?:tel|sms):|streetAddress/)
-    // Delivery URLs stay on production while navigation follows the origin.
-    assert.ok(
-      text.includes(
-        'https://ayoubabed.xyz/galleries/angels-birthday-party-2026/',
-      ),
-    )
+    assert.ok(text.includes('https://example.test/galleries/'))
+    assert.doesNotMatch(text, /angels-birthday/)
   })
 }

@@ -72,10 +72,8 @@ test('agent-readable offer answers how to book without the page layout', () => {
   )
   assert.match(section, /mailto:inquiry@ayoubabed\.xyz/)
   assert.match(section, /does not reserve the date/)
-  assert.match(
-    section,
-    /https:\/\/ayoubabed\.xyz\/galleries\/angels-birthday-party-2026\//,
-  )
+  assert.match(section, /https:\/\/ayoubabed\.xyz\/galleries\/$/m)
+  assert.doesNotMatch(section, /angel/i)
   assert.match(section, /https:\/\/ayoubabed\.xyz\/portfolio\/portraits\//)
   assert.equal(/FAQ|\$300|streetAddress/.test(section), false)
 })

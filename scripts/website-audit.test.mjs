@@ -85,20 +85,14 @@ test('visible gallery card rows load eagerly with one high-priority cover', asyn
   }
 })
 
-test('photography proof links target the public delivery site from local builds too', async () => {
+test('photography proof links to the gallery list, never to a private gallery', async () => {
   const html = await page('/services/event-portraits/')
-  assert.match(
-    html,
-    /href="https:\/\/ayoubabed.xyz\/galleries\/angels-birthday-party-2026\/"/,
-  )
-  assert.doesNotMatch(html, /href="\/galleries\/angels-birthday-party-2026\/"/)
+  assert.match(html, /href="\/galleries\/"/)
+  assert.doesNotMatch(html, /angels-birthday/)
   for (const path of ['/index.md', '/llms.txt']) {
     const text = await page(path)
-    assert.ok(
-      text.includes(
-        'https://ayoubabed.xyz/galleries/angels-birthday-party-2026/',
-      ),
-    )
+    assert.ok(text.includes(`${siteOrigin}/galleries/`))
+    assert.doesNotMatch(text, /angels-birthday/)
     assert.ok(text.includes(`${siteOrigin}/services/event-portraits/`))
   }
 })

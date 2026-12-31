@@ -6,9 +6,7 @@ import {
 } from './service-offer'
 
 export const eventPortraitPath = '/services/event-portraits/'
-// Public proof is delivered from production, including on preview/local builds.
-export const eventPortraitProofGalleryUrl =
-  'https://ayoubabed.xyz/galleries/angels-birthday-party-2026/'
+export const eventPortraitProofGalleryUrl = '/galleries/'
 
 // Portfolio entries that prove the event photography offer (#99).
 export const eventPortraitProofProjects: ReadonlySet<string> = new Set([
@@ -56,7 +54,7 @@ export const eventPortraitOffer: ServiceOffer = {
     note: 'The page form opens an email draft with these fields. Sending it does not reserve the date; Ayoub replies to confirm availability.',
   },
   proof: [
-    { label: 'Live event gallery', href: eventPortraitProofGalleryUrl },
+    { label: 'Event galleries', href: eventPortraitProofGalleryUrl },
     { label: 'Portrait work', href: '/portfolio/portraits/' },
     {
       label: 'Workshop attendee portraits',

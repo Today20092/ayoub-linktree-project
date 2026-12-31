@@ -91,7 +91,7 @@ Photographer uploads from the dashboard or Android app and trusted guest-invite 
 
 ### Permanently blurred photos
 
-`src/data/blurred-photos.json` lists R2 keys (folder, then filenames) that the site only serves as a blurred copy: thumbnails, full size, `/api/download/` and browser-built ZIPs. Add or remove a filename there to change it; originals in R2 are untouched. A gallery with listed photos must not set `downloadAllUrl`, because a prebuilt ZIP holds the originals. Direct `photos.ayoubabed.xyz` links bypass the Worker and are not blurred. Photos in `src/assets/` are blurred in the files themselves.
+`src/data/blurred-photos.json` lists R2 keys (folder, then filenames) that the site only serves as a blurred copy: thumbnails, full size, `/api/download/` and browser-built ZIPs. Add or remove a filename there to change it; originals in R2 are untouched. A gallery with listed photos must not set `downloadAllUrl`, because a prebuilt ZIP holds the originals. Direct `photos.ayoubabed.xyz` links bypass the Worker and are not blurred. Photos in `src/assets/` are blurred in the files themselves. Unlisted client galleries stay clear, so their photos are not in the list; add them before making such a gallery public.
 
 ## Verification
 

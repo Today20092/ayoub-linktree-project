@@ -5,7 +5,7 @@ import type { ImageMetadata } from 'astro'
 import site from '@/assets/technical-work/yahala-site.png'
 import portrait from '@/assets/ayoub-portrait.jpg'
 import birthday from '@/assets/portraits/angel-birthday-cover.jpg'
-import { eventPortraitProofGalleryUrl } from '@/lib/event-portrait-offer'
+import { eventPortraitPath } from '@/lib/event-portrait-offer'
 import ShareSite from '@/components/ShareSite.astro'
 import BrandIcon from '@/components/BrandIcon.astro'
 import type { ActionLink, SocialLink } from '@/lib/site-config'
@@ -28,9 +28,9 @@ const work = [
   },
   {
     src: birthday,
-    name: 'Angel’s birthday',
+    name: 'Birthday party',
     role: 'Event photography',
-    url: eventPortraitProofGalleryUrl,
+    url: eventPortraitPath,
   },
   {
     src: site,
