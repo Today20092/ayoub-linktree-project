@@ -35,8 +35,8 @@ export const offers = {
     href: serviceDirectory.event.path,
     image: event,
     focus: '50% 40%',
-    alt: 'Angel laughing with his family around a birthday cake',
-    proof: 'Angel’s birthday party',
+    alt: 'A man laughing with his family around a birthday cake',
+    proof: 'Event galleries',
     proofHref: eventPortraitProofGalleryUrl,
   },
   video: {
