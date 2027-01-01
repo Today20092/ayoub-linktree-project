@@ -89,9 +89,12 @@ try {
     await page
       .getByRole('button', { name: 'Natural layout', exact: true })
       .click()
-    await page
-      .getByRole('button', { name: 'Larger photos', exact: true })
-      .click()
+    // Phones already open at the largest size.
+    const larger = page.getByRole('button', {
+      name: 'Larger photos',
+      exact: true,
+    })
+    if (await larger.isEnabled()) await larger.click()
     await page
       .locator('[data-gallery-open="0"]')
       .locator('..')
