@@ -21,6 +21,7 @@ export type GuestRequestReader = {
   ): Effect.Effect<{ title: string } | undefined, GalleryFailure>
   getUploadContext(slug: string): Effect.Effect<
     | {
+        gallery?: { dynamicEvent?: { is_unlisted?: number | boolean } | null }
         settings?: {
           upload_token?: string | null
           uploads_enabled: number | boolean
@@ -70,8 +71,10 @@ export function guestUploadRequest(
         galleryFailure(403, 'This upload link is not valid.'),
       )
     const uploadToken = new URL(request.url).searchParams.get('upload')
+    let autoPublish = false
     if (!invite) {
-      const settings = (yield* reader.getUploadContext(eventSlug))?.settings
+      const context = yield* reader.getUploadContext(eventSlug)
+      const settings = context?.settings
       if (!settings?.uploads_enabled)
         return yield* Effect.fail(
           galleryFailure(403, 'Uploads are not open for this gallery.'),
@@ -80,6 +83,8 @@ export function guestUploadRequest(
         return yield* Effect.fail(
           galleryFailure(401, 'Ask the host for a valid submission link.'),
         )
+      // Only people with a private link can see an unlisted gallery, so its guest photos skip approval.
+      autoPublish = Boolean(context?.gallery?.dynamicEvent?.is_unlisted)
     }
     const clientAddress =
       request.headers.get('cf-connecting-ip') ?? 'local-development'
@@ -135,6 +140,7 @@ export function guestUploadRequest(
         eventTitle: gallery.title,
         file,
         invite,
+        autoPublish,
       }),
       (failure) =>
         Effect.fail(

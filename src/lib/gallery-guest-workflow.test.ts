@@ -28,11 +28,11 @@ function harness(invite = false) {
     insertPublic: async () => {
       rows.push('published')
     },
-    insertPending: async () => {
+    insertGuest: async () => {
       rows.push('pending')
     },
     findPublic: async () => rows.includes('published'),
-    findPending: async () => rows.includes('pending'),
+    findGuest: async () => rows.includes('pending'),
     markInviteUsed: async () => {},
     log: () => {},
   }
@@ -81,7 +81,7 @@ test('invite bookkeeping failure cannot delete a published guest photo', async (
 
 test('failed guest metadata publication compensates bytes without masking original failure', async () => {
   const state = harness()
-  state.services.insertPending = async () => {
+  state.services.insertGuest = async () => {
     throw new Error('insert failed')
   }
   state.services.delete = async () => {

@@ -15,7 +15,12 @@ function fixture() {
   >()
   const pending = new Set<string>()
   const published = new Set<string>()
-  const state = { visible: true, enabled: true, allowed: true }
+  const state = {
+    visible: true,
+    enabled: true,
+    allowed: true,
+    unlisted: false,
+  }
   const settings = {
     uploads_enabled: 1,
     upload_token: 'a'.repeat(64),
@@ -31,6 +36,7 @@ function fixture() {
         Effect.sync(() =>
           state.visible
             ? {
+                gallery: { dynamicEvent: { is_unlisted: state.unlisted } },
                 settings: {
                   ...settings,
                   uploads_enabled: state.enabled ? 1 : 0,
@@ -64,11 +70,11 @@ function fixture() {
       insertPublic: async (photo) => {
         published.add(photo.id)
       },
-      insertPending: async (photo) => {
-        pending.add(photo.id)
+      insertGuest: async (photo, isPublished) => {
+        ;(isPublished ? published : pending).add(photo.id)
       },
       findPublic: async (id) => published.has(id),
-      findPending: async (id) => pending.has(id),
+      findGuest: async (id) => pending.has(id) || published.has(id),
       markInviteUsed: async () => {},
       log: () => {},
     },
@@ -133,6 +139,27 @@ test('guest upload boundary preserves submission-link scope, visibility, setting
   state.visible = false
   assert.equal((await run(valid)).status, 404)
   assert.equal(objects.size, 2)
+})
+
+test('submission-link photos skip approval only in an unlisted gallery', async () => {
+  const { dependencies, request, state, objects, pending, published } =
+    fixture()
+  state.unlisted = true
+  const upload = (token: string) =>
+    guestUploadRequest(request(token), 'event', dependencies)
+  assert.equal((await upload('b'.repeat(64))).status, 401)
+  assert.equal(objects.size, 0)
+  assert.deepEqual(await (await upload('a'.repeat(64))).json(), {
+    id: 'guest-1',
+    status: 'published',
+  })
+  assert.equal(published.size, 1)
+  assert.equal(pending.size, 0)
+  // The guest key keeps the owner's Remove button working for these photos.
+  assert.deepEqual(
+    [...objects].map(([key, object]) => [key, object.public]),
+    [['events/event/guest/guest-1.jpg', true]],
+  )
 })
 
 test('guest upload boundary rejects malformed forms and oversize headers without publishing', async () => {
