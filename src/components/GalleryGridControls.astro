@@ -6,16 +6,13 @@ const { count } = Astro.props
 ---
 
 <div
-  class="gallery-toolbar border-border bg-background mb-2 flex flex-wrap items-center gap-3 border-b py-3"
+  class="gallery-toolbar mb-2 flex flex-wrap items-center gap-2 py-3"
   data-gallery-controls
 >
-  <div class="w-full sm:w-auto sm:self-start">
-    <h2 class="text-sm font-bold">
-      {count}
-      {count === 1 ? ' photo' : ' photos'}
-    </h2>
-    <p class="text-muted-foreground text-xs">Tap a photo to open</p>
-  </div>
+  <h2 class="text-base font-bold">
+    {count}
+    {count === 1 ? ' photo' : ' photos'}
+  </h2>
   <GalleryPreferences client:load />
   <span class="sr-only" role="status" data-gallery-size-status></span>
 </div>
@@ -54,8 +51,8 @@ const { count } = Astro.props
       const status = toolbar.querySelector<HTMLElement>(
         '[data-gallery-size-status]',
       )!
-      let columns = window.innerWidth >= 768 ? 5 : 3
-      let view: 'grid' | 'masonry' = 'grid'
+      let columns = window.innerWidth >= 768 ? 5 : 2
+      let view: 'grid' | 'masonry' = 'masonry'
       const preferencesKey = `event-gallery:${gallery.id}:layout`
       try {
         const saved = parseGalleryPreferences(
@@ -224,7 +221,7 @@ const { count } = Astro.props
     display: none;
   }
   [data-gallery-browser] {
-    --gallery-columns: 3;
+    --gallery-columns: 2;
     overflow-anchor: none;
     scroll-margin-top: 12rem;
   }
@@ -249,16 +246,14 @@ const { count } = Astro.props
   [data-gallery-view='masonry'] [data-photo-grid] {
     grid-auto-rows: 1px;
     grid-auto-flow: row;
-    align-items: start;
   }
   [data-gallery-view='masonry'] [data-photo-grid] > figure {
     grid-row-end: span var(--masonry-span, 1);
   }
+  /* Filling the reserved rows trims under 3px and keeps every gap equal. */
   [data-gallery-view='masonry'] [data-gallery-open] {
+    height: 100%;
     aspect-ratio: auto;
-  }
-  [data-gallery-view='masonry'] [data-photo-grid] img {
-    height: auto;
   }
   [data-gallery-favorite] {
     top: 0;
@@ -310,9 +305,18 @@ const { count } = Astro.props
     padding-block: 0.5rem;
     white-space: normal;
   }
+  [data-gallery-controls] [data-slot='toggle-group'] {
+    border-radius: var(--radius-xl);
+    background: var(--muted);
+  }
+  [data-gallery-controls] [data-slot='toggle']:not([data-pressed]) {
+    color: var(--muted-foreground);
+  }
   [data-gallery-controls] [data-slot='toggle'][data-pressed] {
-    background: var(--foreground);
-    color: var(--background);
+    border-color: var(--muted-foreground);
+    background: var(--background);
+    color: var(--foreground);
+    font-weight: 600;
   }
   [data-gallery-controls] [data-slot='toggle'][data-pressed] svg {
     opacity: 1;
