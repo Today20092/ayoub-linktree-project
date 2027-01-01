@@ -1,25 +1,23 @@
 import * as React from 'react'
-import { Grid2X2, Columns3, ChevronDown, Minus, Plus } from 'lucide-react'
+import { Grid2X2, Columns3, Minus, Plus, SlidersHorizontal } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { galleryColumns } from '@/lib/gallery-grid'
 import { ToggleGroup, ToggleGroupItem } from '@/components/ui/toggle-group'
-import { cn } from '@/lib/utils'
 
 export default function GalleryPreferences() {
   const root = React.useRef<HTMLDivElement>(null)
   const viewTrigger = React.useRef<HTMLButtonElement>(null)
   const [optionsOpen, setOptionsOpen] = React.useState(false)
   const optionsId = React.useId()
-  const [view, setView] = React.useState('grid')
+  const [view, setView] = React.useState('masonry')
   const [order, setOrder] = React.useState('oldest')
   const [sizes, setSizes] = React.useState({ columns: 3, min: 2, max: 7 })
-  const layoutDescription = React.useId()
 
   React.useEffect(() => {
     const gallery = root.current?.closest<HTMLElement>('[data-gallery-browser]')
     if (!gallery) return
     const sync = () => {
-      setView(gallery.dataset.galleryView ?? 'grid')
+      setView(gallery.dataset.galleryView ?? 'masonry')
       setOrder(gallery.dataset.galleryOrder ?? 'oldest')
       const levels = galleryColumns(gallery.clientWidth)
       setSizes({
@@ -45,7 +43,7 @@ export default function GalleryPreferences() {
   return (
     <div
       ref={root}
-      className="flex w-full max-w-full min-w-0 flex-wrap items-center gap-2 sm:w-0 sm:flex-1"
+      className="contents"
       onKeyDown={(event) => {
         if (event.key === 'Escape' && optionsOpen) {
           setOptionsOpen(false)
@@ -53,9 +51,8 @@ export default function GalleryPreferences() {
         }
       }}
     >
-      <span className="text-sm font-semibold">Sort</span>
       <ToggleGroup
-        className="max-w-full flex-wrap"
+        className="ml-auto"
         value={[order]}
         onValueChange={(values) => change('order', values)}
         aria-label="Photo order"
@@ -67,50 +64,46 @@ export default function GalleryPreferences() {
         ref={viewTrigger}
         data-gallery-view-toggle
         variant="outline"
-        className="min-h-11"
+        className="aria-expanded:bg-muted min-h-11 max-[22.5rem]:w-11"
         aria-expanded={optionsOpen}
         aria-controls={optionsId}
         onClick={() => setOptionsOpen(!optionsOpen)}
       >
-        View
-        <ChevronDown
-          data-icon="inline-end"
-          className={cn(optionsOpen && 'rotate-180')}
-          aria-hidden="true"
-        />
+        <SlidersHorizontal data-icon="inline-start" aria-hidden="true" />
+        <span className="max-[22.5rem]:sr-only">View</span>
       </Button>
       <div
         id={optionsId}
         data-gallery-view-options
         hidden={!optionsOpen}
-        className="max-w-full min-w-0 basis-full"
+        className="min-w-0 basis-full"
       >
-        <div className="bg-muted mt-2 flex w-fit max-w-full flex-col gap-3 rounded-lg p-3">
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-center gap-x-4 gap-y-2 sm:flex sm:justify-end">
+          <span className="text-muted-foreground text-sm" aria-hidden="true">
+            Layout
+          </span>
           <ToggleGroup
-            className="max-w-full flex-wrap"
+            className="w-full sm:w-auto"
             value={[view]}
             onValueChange={(values) => change('view', values)}
             aria-label="Gallery view"
-            aria-describedby={layoutDescription}
           >
-            <ToggleGroupItem value="grid">
-              <Grid2X2 aria-hidden="true" />
-              Grid
-            </ToggleGroupItem>
-            <ToggleGroupItem value="masonry">
-              <Columns3 aria-hidden="true" />
+            <ToggleGroupItem value="masonry" className="flex-auto">
+              <Columns3 className="max-[22.5rem]:hidden" aria-hidden="true" />
               Natural layout
             </ToggleGroupItem>
+            <ToggleGroupItem value="grid" className="flex-auto">
+              <Grid2X2 className="max-[22.5rem]:hidden" aria-hidden="true" />
+              Grid
+            </ToggleGroupItem>
           </ToggleGroup>
-          <p id={layoutDescription} className="text-muted-foreground text-xs">
-            Natural layout: keep original photo proportions.
-          </p>
-          <div
-            className="flex flex-wrap items-center gap-2"
-            role="group"
-            aria-label="Photo size"
+          <span
+            className="text-muted-foreground text-sm sm:ml-4"
+            aria-hidden="true"
           >
-            <span className="text-sm font-semibold">Photo size</span>
+            Photo size
+          </span>
+          <div className="flex gap-2" role="group" aria-label="Photo size">
             {(['smaller', 'larger'] as const).map((direction) => {
               const Icon = direction === 'smaller' ? Minus : Plus
               return (
@@ -118,7 +111,7 @@ export default function GalleryPreferences() {
                   key={direction}
                   variant="outline"
                   size="icon"
-                  className="size-11"
+                  className="h-11 flex-1 sm:w-11 sm:flex-none"
                   data-gallery-size={direction}
                   aria-label={
                     direction === 'smaller' ? 'Smaller photos' : 'Larger photos'

@@ -84,9 +84,11 @@ Gallery sort and layout controls use Cnippet's `@cnippet/toggle-group` and
 Local adaptations use the site's semantic colors, 44px control heights, and
 the existing gallery events for remembered layout and asynchronous ordering.
 
-**Sort** stays visible. **View** is an inline disclosure containing Grid,
-**Natural layout**, and photo-size controls. Natural layout keeps original photo
-proportions; the stored value remains `masonry` for preference compatibility.
+Photo order stays visible beside the photo count. **View** is an inline disclosure
+containing **Natural layout**, Grid, and photo-size controls. Galleries open in
+Natural layout, two columns wide on phones and five on larger screens, unless the
+visitor saved another choice. It keeps original photo proportions; the stored value
+remains `masonry` for preference compatibility.
 The View button stays in the same place when options expand below it, exposes
 its expanded state and panel relationship, and retains focus on activation.
 Escape closes the disclosure and returns focus to View.
