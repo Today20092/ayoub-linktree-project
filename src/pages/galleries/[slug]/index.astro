@@ -19,10 +19,12 @@ import {
   BreadcrumbSeparator,
 } from '../../../components/ui/breadcrumb'
 import { Badge } from '../../../components/ui/badge'
+import { buttonVariants } from '../../../components/ui/button'
 import { formatUtcDate } from '../../../lib/format-date'
 import BaseLayout from '../../../layouts/BaseLayout.astro'
 import { faceManifests } from '../../../lib/face-manifests'
 import { loadPublicGallery } from '../../../lib/gallery-read'
+import { gallerySubmissionPath } from '../../../lib/gallery-sharing'
 import {
   GALLERY_PAGE_SIZE,
   galleryPage,
@@ -60,6 +62,14 @@ const pathname = `/galleries/${eventSlug}/`
 const viewingToken = gallery.isUnlisted
   ? (Astro.url.searchParams.get('share') ?? undefined)
   : undefined
+
+// The owner turned submissions on, so anyone holding the private link may send photos.
+const submissionPath =
+  gallery.isUnlisted &&
+  gallerySettings?.uploads_enabled &&
+  gallerySettings.upload_token
+    ? gallerySubmissionPath(eventSlug, gallerySettings.upload_token)
+    : undefined
 
 const galleryId = `gallery-${eventSlug}`
 const galleryUrl = new URL(`/galleries/${eventSlug}/`, Astro.site).toString()
@@ -216,6 +226,18 @@ const formatDate = (date: Date) => formatUtcDate(date)
       <p class="text-muted-foreground mt-3 max-w-2xl text-sm leading-relaxed sm:text-base">
         {summary}
       </p>
+      {submissionPath && (
+        <a
+          href={submissionPath}
+          class={buttonVariants({
+            variant: 'outline',
+            className: 'mt-4 min-h-11',
+          })}
+        >
+          <ImageUp className="size-4" aria-hidden="true" />
+          Add your photos
+        </a>
+      )}
     </header>
 
     {faceManifest && (
