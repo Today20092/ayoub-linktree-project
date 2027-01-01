@@ -48,7 +48,7 @@
     "test:design-system": "node scripts/design-system-selftest.mjs && node --test src/components/ThemeBoot.test.mjs"
   },
   "dependencies": {
-    "@astrojs/cloudflare": "^14.4.11",
+    "@astrojs/cloudflare": "^15.0.0",
     "@astrojs/mdx": "^8.2.1",
     "@astrojs/react": "^7.1.11",
     "@astrojs/sitemap": "^3.7.8",
