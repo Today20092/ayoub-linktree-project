@@ -1,6 +1,6 @@
 import {
   insertGalleryPhoto,
-  insertPendingGuestPhoto,
+  insertGuestPhoto,
   markGalleryInviteUsed,
 } from './gallery-data'
 import { optimizedGalleryImage } from './gallery-upload'
@@ -8,6 +8,7 @@ import { Context, Effect, Layer } from 'effect'
 import {
   adminPhotoKey,
   pendingGuestKey,
+  publishedGuestKey,
   type GalleryPhoto,
 } from './gallery-data'
 import {
@@ -32,17 +33,20 @@ export type GuestUploadServices = {
   ): Promise<unknown>
   delete(isPublic: boolean, key: string): Promise<unknown>
   insertPublic(photo: Omit<GalleryPhoto, 'created_at'>): Promise<unknown>
-  insertPending(photo: {
-    id: string
-    event_slug: string
-    object_key: string
-    original_filename: string
-    width: number
-    height: number
-    alt: string
-  }): Promise<unknown>
+  insertGuest(
+    photo: {
+      id: string
+      event_slug: string
+      object_key: string
+      original_filename: string
+      width: number
+      height: number
+      alt: string
+    },
+    published: boolean,
+  ): Promise<unknown>
   findPublic(id: string): Promise<boolean>
-  findPending(id: string): Promise<boolean>
+  findGuest(id: string): Promise<boolean>
   markInviteUsed(token: string): Promise<unknown>
   log(entry: Record<string, unknown>): void
 }
@@ -56,15 +60,18 @@ export function guestUploadWorkflow(input: {
   eventTitle: string
   file: File
   invite?: { token: string; guest_name: string }
+  autoPublish?: boolean
 }) {
   return Effect.gen(function* () {
     const services = yield* GuestUpload
     const image = yield* imageProcessing(() => services.optimize(input.file))
     const id = services.createId()
-    const isPublic = Boolean(input.invite)
-    const key = isPublic
+    const isPublic = Boolean(input.invite || input.autoPublish)
+    const key = input.invite
       ? adminPhotoKey(input.eventSlug, id)
-      : pendingGuestKey(input.eventSlug, id)
+      : isPublic
+        ? publishedGuestKey(input.eventSlug, id)
+        : pendingGuestKey(input.eventSlug, id)
     return yield* Effect.uninterruptible(
       Effect.gen(function* () {
         const photo = {
@@ -95,12 +102,12 @@ export function guestUploadWorkflow(input: {
                 source: 'guest',
               }),
             )
-          else yield* database(() => services.insertPending(photo))
+          else yield* database(() => services.insertGuest(photo, isPublic))
         })
         yield* Effect.catch(publish, (failure) =>
           Effect.gen(function* () {
             const committed = yield* database(() =>
-              isPublic ? services.findPublic(id) : services.findPending(id),
+              input.invite ? services.findPublic(id) : services.findGuest(id),
             )
             if (!committed) {
               yield* quietCleanup(
@@ -153,8 +160,8 @@ export function createGuestUploadServices(bindings: {
         key,
       ),
     insertPublic: (photo) => insertGalleryPhoto(bindings.GALLERY_DB, photo),
-    insertPending: (photo) =>
-      insertPendingGuestPhoto(bindings.GALLERY_DB, photo),
+    insertGuest: (photo, published) =>
+      insertGuestPhoto(bindings.GALLERY_DB, photo, published),
     findPublic: async (id) =>
       Boolean(
         await bindings.GALLERY_DB.prepare(
@@ -163,7 +170,7 @@ export function createGuestUploadServices(bindings: {
           .bind(id)
           .first(),
       ),
-    findPending: async (id) =>
+    findGuest: async (id) =>
       Boolean(
         await bindings.GALLERY_DB.prepare(
           'SELECT id FROM guest_photos WHERE id = ?',

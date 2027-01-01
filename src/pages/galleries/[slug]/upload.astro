@@ -31,8 +31,11 @@ const canonicalUrl = new URL(
   `/galleries/${eventSlug}/upload/`,
   Astro.site,
 ).toString()
+const autoPublish = Boolean(gallery.dynamicEvent?.is_unlisted)
 const title = `Share photos from ${gallery.title}`
-const description = `Submit guest photos from ${gallery.title} for review and inclusion in the event gallery.`
+const description = autoPublish
+  ? `Add your photos from ${gallery.title} to the event gallery.`
+  : `Submit guest photos from ${gallery.title} for review and inclusion in the event gallery.`
 const ogImage = gallery.flyer?.src ?? gallery.featuredImageSrc
 ---
 
@@ -47,7 +50,9 @@ const ogImage = gallery.flyer?.src ?? gallery.featuredImageSrc
 >
   <GuestUploadShell eyebrow="Guest photos" title="Share what you captured">
     <Fragment slot="lead">
-      {`Add your photos from ${gallery.title}. Every submission is reviewed before it appears in the public gallery.`}
+      {autoPublish
+        ? `Add your photos from ${gallery.title}. They appear in the gallery right after upload.`
+        : `Add your photos from ${gallery.title}. Every submission is reviewed before it appears in the public gallery.`}
     </Fragment>
 
     <GuestUpload
@@ -56,6 +61,7 @@ const ogImage = gallery.flyer?.src ?? gallery.featuredImageSrc
       eventTitle={gallery.title}
       enabled={Boolean(settings?.uploads_enabled)}
       submissionToken={submissionToken ?? undefined}
+      autoPublish={autoPublish}
     />
   </GuestUploadShell>
 </BaseLayout>

@@ -29,6 +29,7 @@ type GuestUploadProps = {
   submissionToken?: string
   inviteToken?: string
   guestName?: string
+  autoPublish?: boolean
 }
 
 async function responseError(response: Response) {
@@ -55,6 +56,7 @@ export default function GuestUpload({
   submissionToken,
   inviteToken,
   guestName,
+  autoPublish = Boolean(inviteToken),
 }: GuestUploadProps) {
   const [items, setItems] = React.useState<UploadItem[]>([])
   const [uploading, setUploading] = React.useState(false)
@@ -140,8 +142,8 @@ export default function GuestUpload({
         <CardHeader>
           <CardTitle>Ask the host for a submission link</CardTitle>
           <CardDescription>
-            Anyone with the submission link can send photos for approval. A
-            gallery viewing link does not allow uploads.
+            Anyone with the submission link can send photos. A gallery viewing
+            link does not allow uploads.
           </CardDescription>
         </CardHeader>
       </Card>
@@ -167,7 +169,7 @@ export default function GuestUpload({
             <Upload className="size-7" aria-hidden="true" />
             <span className="font-semibold">Choose photos</span>
             <span className="text-muted-foreground text-xs">
-              {inviteToken
+              {autoPublish
                 ? `Photos publish to ${eventTitle} after upload`
                 : `Photos are reviewed before appearing in ${eventTitle}`}
             </span>
@@ -250,7 +252,9 @@ export default function GuestUpload({
                 ? 'Uploading…'
                 : completed
                   ? 'Retry remaining photos'
-                  : 'Submit for review'}
+                  : autoPublish
+                    ? 'Add to gallery'
+                    : 'Submit for review'}
             </Button>
           </CardContent>
         </Card>

@@ -421,15 +421,17 @@ export async function listHiddenPhotos(
   return result.results
 }
 
-export async function insertPendingGuestPhoto(
+export async function insertGuestPhoto(
   database: D1Database,
   photo: PendingGuestPhoto,
+  published: boolean,
 ) {
   await database
     .prepare(
       `INSERT INTO guest_photos
-       (id, event_slug, object_key, original_filename, width, height, alt)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+       (id, event_slug, object_key, original_filename, width, height, alt,
+        status, published_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, CASE WHEN ? THEN unixepoch() END)`,
     )
     .bind(
       photo.id,
@@ -439,6 +441,8 @@ export async function insertPendingGuestPhoto(
       photo.width,
       photo.height,
       photo.alt,
+      published ? 'published' : 'pending',
+      published ? 1 : 0,
     )
     .run()
 }

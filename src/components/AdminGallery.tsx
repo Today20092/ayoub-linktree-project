@@ -1021,8 +1021,9 @@ export default function AdminGallery({
           <CardHeader>
             <CardTitle>Guest upload access</CardTitle>
             <CardDescription>
-              Anyone with the submission link can send photos for approval.
-              Viewing links do not allow uploads.
+              {sharing.unlisted
+                ? 'Anyone with the viewing or submission link can add photos. They appear right away, without approval.'
+                : 'Anyone with the submission link can send photos for approval. Viewing links do not allow uploads.'}
             </CardDescription>
           </CardHeader>
           <CardContent>

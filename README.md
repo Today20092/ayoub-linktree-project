@@ -48,7 +48,7 @@ The feature watches for new JPEG arrivals after a session starts, then queues th
 
 Uploading does not change visibility. A hidden gallery can receive photos before publication. Visibility controls gallery pages; it is not private-file access control for images already in the public bucket.
 
-The website runs on an Astro Cloudflare Worker. D1 stores gallery metadata, moderation state, device permissions, and upload receipts. R2 stores images. Cloudflare Images processes uploads. Password-based guest submissions wait in a private bucket until approved. Photographer and trusted-invite uploads use the direct upload flow.
+The website runs on an Astro Cloudflare Worker. D1 stores gallery metadata, moderation state, device permissions, and upload receipts. R2 stores images. Cloudflare Images processes uploads. Guest submissions to a public gallery wait in a private bucket until approved; an unlisted gallery publishes them straight away. Photographer and trusted-invite uploads use the direct upload flow.
 
 New uploaded images use `/api/gallery-media/` on the selected website, so preview reads preview storage and production reads production storage. Legacy manifest photos may still use `photos.ayoubabed.xyz`.
 
