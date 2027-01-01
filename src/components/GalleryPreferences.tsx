@@ -64,7 +64,7 @@ export default function GalleryPreferences() {
         ref={viewTrigger}
         data-gallery-view-toggle
         variant="outline"
-        className="aria-expanded:bg-muted min-h-11 min-w-11"
+        className="aria-expanded:bg-muted min-h-11 max-[22.5rem]:w-11"
         aria-expanded={optionsOpen}
         aria-controls={optionsId}
         onClick={() => setOptionsOpen(!optionsOpen)}
